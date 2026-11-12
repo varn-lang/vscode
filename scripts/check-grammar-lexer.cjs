@@ -71,7 +71,7 @@ function expectation(kind) {
     if (kind === "RegularExpression") return ["a regular expression", (s) => has(s, /^string\.regexp|^punctuation\.definition\.string/)];
     if (kind === "DocComment") return ["a comment", (s) => has(s, /^comment/)];
     if (kind === "Identifier") {
-        return ["not a keyword, literal, string or comment", (s) => !has(s, /^(keyword\.control|storage|constant\.numeric|constant\.language|string|comment)/)];
+        return ["not a keyword, number, string or comment (Infinity and NaN are language constants)", (s) => !has(s, /^(keyword\.control|storage|constant\.numeric|string|comment)/)];
     }
     if (OPERATORS.has(kind)) {
         return ["an operator", (s) => has(s, /^(keyword\.operator|keyword\.generator|punctuation|variable\.language\.wildcard)/)];

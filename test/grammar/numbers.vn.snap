@@ -28,4 +28,16 @@
     "f" meta.var.expr.const.vn variable.other.constant.vn
     "=" keyword.operator.assignment.vn
     "1.5e-3" constant.numeric.decimal.vn
-7: 
+7: const unbounded = Infinity;
+    "const" meta.var.expr.const.vn storage.type.vn
+    "unbounded" meta.var.expr.const.vn variable.other.constant.vn
+    "=" keyword.operator.assignment.vn
+    "Infinity" constant.language.vn
+    ";" punctuation.terminator.statement.vn
+8: const missing = NaN;
+    "const" meta.var.expr.const.vn storage.type.vn
+    "missing" meta.var.expr.const.vn variable.other.constant.vn
+    "=" keyword.operator.assignment.vn
+    "NaN" constant.language.vn
+    ";" punctuation.terminator.statement.vn
+9: 

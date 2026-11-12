@@ -685,7 +685,7 @@
 
 		"constant": {
 			"name": "constant.language.vn",
-			"match": "(?<![._$[:alnum:]])(true|false|null)(?![_$[:alnum:]])"
+			"match": "(?<![._$[:alnum:]])(true|false|null|Infinity|NaN)(?![_$[:alnum:]])"
 		},
 
 		"___________________LITERALS___________________": { "comment": "section marker" },

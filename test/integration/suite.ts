@@ -285,7 +285,10 @@ test("semantic tokens classify declarations and references", async () => {
     assert.equal(tokenAt(tokens, 29, "limit").type, "variable");
     assert.ok(tokenAt(tokens, 29, "limit").modifiers.includes("readonly"), "a const is read-only");
     assert.equal(tokenAt(tokens, 31, "Green").type, "enumMember");
-    assert.equal(tokenAt(tokens, 33, "true").type, "keyword");
+    assert.equal(tokenAt(tokens, 33, "true").type, "number");
+    assert.equal(tokenAt(tokens, 54, "Infinity").type, "number");
+    assert.equal(tokenAt(tokens, 55, "NaN").type, "number");
+    assert.equal(tokenAt(tokens, 56, "false").type, "number");
     assert.equal(tokenAt(tokens, 4, "Color").type, "enum");
     assert.equal(tokenAt(tokens, 16, "area").type, "method");
     assert.equal(tokenAt(tokens, 30, "unit").type, "method");

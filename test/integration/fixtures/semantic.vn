@@ -52,3 +52,6 @@ class Gen { *items(): int { yield 1 } }
 const field = Person::name;
 import { MarkdownNodeKind } from "std:markdown";
 const kindOfNode = MarkdownNodeKind.Heading;
+const limitless = Infinity;
+const notNumber = NaN;
+const off = false;
