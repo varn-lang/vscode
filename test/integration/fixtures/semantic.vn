@@ -56,3 +56,7 @@ const limitless = Infinity;
 const notNumber = NaN;
 const off = false;
 const nothing = null;
+type Segment = { from: Point; to: Point }
+const ranged = { from: 1, as: 2, of: 3 };
+import { a } from "std:test";
+function span(from: int, to: int): int { return to - from }

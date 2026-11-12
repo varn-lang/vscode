@@ -351,6 +351,18 @@ test("semantic tokens classify match patterns, generator methods and reflection 
     assert.equal(tokenAt(tokens, 51, "name").type, "property");
 });
 
+test("contextual keywords are identifiers where the grammar says so", async () => {
+    await activate();
+    const tokens = await semanticTokensOf("semantic.vn");
+    assert.equal(tokenAt(tokens, 58, "from").type, "property");
+    assert.equal(tokenAt(tokens, 59, "from").type, "property");
+    assert.equal(tokenAt(tokens, 59, "as").type, "property");
+    assert.equal(tokenAt(tokens, 59, "of").type, "property");
+    assert.equal(tokenAt(tokens, 60, "from").type, "keyword", "from stays a keyword in an import");
+    const spanLine = tokens.filter((token) => token.line === 61 && token.text === "from");
+    assert.ok(spanLine.length > 0 && spanLine.every((token) => token.type === "parameter"), "from is a parameter in a signature and in the body");
+});
+
 test("semantic tokens carry declaration, static and readonly modifiers", async () => {
     await activate();
     const tokens = await semanticTokensOf("semantic.vn");

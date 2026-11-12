@@ -663,7 +663,7 @@
 		"word-operator": {
 			"comment": "keyword_kind operator-like keywords used in expressions.",
 			"name": "keyword.operator.expression.vn",
-			"match": "(?<![._$[:alnum:]])(typeof|instanceof|delete|is|in|of|as)(?![_$[:alnum:]])"
+			"match": "(?<![._$[:alnum:]])(typeof|instanceof|delete|is|in|of|as)(?![_$[:alnum:]])(?!\\s*\\??:(?!:))"
 		},
 
 		"variable-language": {
@@ -847,7 +847,7 @@
 			"comment": "`expr as Type` cast. The `as` used in imports is handled inside #import-declaration.",
 			"patterns": [
 				{
-					"match": "(?<![._$[:alnum:]])(as)(?![_$[:alnum:]])\\s+([_$[:alpha:]][_$[:alnum:]]*)",
+					"match": "(?<![._$[:alnum:]])(as)(?![_$[:alnum:]])(?!\\s*\\??:(?!:))\\s+([_$[:alpha:]][_$[:alnum:]]*)",
 					"captures": {
 						"1": { "name": "keyword.control.cast.vn" },
 						"2": { "name": "entity.name.type.vn" }

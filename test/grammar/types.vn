@@ -8,3 +8,8 @@ type Cache<V> = {
 }
 type Pair = [int, str]
 const next = 1
+type Segment = { from: Point; to: Point }
+type Flags = { as: str; of: int; in: bool; is: bool; type: str; get: int; set: int; on: int; out: int; readonly: bool; async: bool }
+const edge = { from: 1, as: 2, type: "x", of: 3 };
+const copy = edge.from + edge.as + edge.type;
+function span(from: int, to: int): int { return to - from }
