@@ -104,18 +104,6 @@ test("diagnostics from the server carry the vn source", async () => {
     );
 });
 
-test("the bytecode virtual document renders", async () => {
-    await activate();
-    const source = workspaceFile("hello.vn");
-    const virtual = vscode.Uri.parse(`vn-bytecode:hello.vn.vn-bc?${encodeURIComponent(source.toString())}`);
-    const text = await until("bytecode text", async () => {
-        const document = await vscode.workspace.openTextDocument(virtual);
-        const content = document.getText();
-        return content.startsWith("//") ? undefined : content;
-    });
-    assert.ok(text.length > 20, "bytecode is not empty");
-});
-
 test("the stdlib is browsable through the vn-std file system", async () => {
     await activate();
     const fs = vscode.workspace.fs;
@@ -159,20 +147,135 @@ test("the sidebar views open without error", async () => {
     }
 });
 
-test("the visual inspector webview loads its script and renders the graph", async () => {
+async function openIrDocument(command: string): Promise<vscode.TextDocument> {
+    await activate();
+    await vscode.commands.executeCommand(command, workspaceFile("hello.vn"));
+    const scheme = command === "vn.showSSA" ? "vn-ssa" : "vn-bytecode";
+    return until(`the ${scheme} document`, () =>
+        vscode.workspace.textDocuments.find((document) => document.uri.scheme === scheme && document.getText().length > 20),
+    );
+}
+
+async function symbolsOf(document: vscode.TextDocument): Promise<vscode.DocumentSymbol[]> {
+    return until("document symbols", async () => {
+        const symbols = await vscode.commands.executeCommand<vscode.DocumentSymbol[]>("vscode.executeDocumentSymbolProvider", document.uri);
+        return symbols && symbols.length > 0 ? symbols : undefined;
+    });
+}
+
+test("the bytecode opens in a native editor with its own language, outline and definitions", async () => {
+    const document = await openIrDocument("vn.showBytecode");
+    assert.equal(document.languageId, "vn-bytecode");
+    assert.match(document.getText(), /^fn <module> /);
+    const symbols = await symbolsOf(document);
+    assert.ok(
+        symbols.some((symbol) => symbol.name === "greet" && symbol.kind === vscode.SymbolKind.Function),
+        `functions in the outline: ${symbols.map((symbol) => symbol.name).join(", ")}`,
+    );
+    const lines = document.getText().split("\n");
+    const useLine = lines.findIndex((line) => /LoadStaticFn\s+r\d+ = #0/.test(line));
+    assert.ok(useLine >= 0, "the module loads the function constant #0");
+    const column = lines[useLine].indexOf("#0") + 1;
+    const definitions = await vscode.commands.executeCommand<vscode.Location[]>(
+        "vscode.executeDefinitionProvider",
+        document.uri,
+        new vscode.Position(useLine, column),
+    );
+    assert.equal(definitions.length, 1, "the constant has one definition");
+    assert.match(document.lineAt(definitions[0].range.start.line).text, /^\s+#0\s/);
+});
+
+test("the SSA opens in a native editor with blocks, folding, references and hovers", async () => {
+    const document = await openIrDocument("vn.showSSA");
+    assert.equal(document.languageId, "vn-ssa");
+    const symbols = await symbolsOf(document);
+    const greet = symbols.find((symbol) => symbol.name === "greet");
+    assert.ok(greet, "greet is in the outline");
+    assert.ok(
+        greet.children.some((child) => child.name === "b0"),
+        "its blocks are children in the outline",
+    );
+    const folding = await vscode.commands.executeCommand<vscode.FoldingRange[]>("vscode.executeFoldingRangeProvider", document.uri);
+    assert.ok(folding.length >= symbols.length, "every function can be folded");
+    const lines = document.getText().split("\n");
+    const greetStart = lines.findIndex((line) => line.startsWith("fn greet:"));
+    const useLine = lines.findIndex((line, index) => index > greetStart && /add\.str v\d+, v0/.test(line));
+    assert.ok(useLine > greetStart, "greet adds its parameter");
+    const column = lines[useLine].lastIndexOf("v0") + 1;
+    const definitions = await vscode.commands.executeCommand<vscode.Location[]>(
+        "vscode.executeDefinitionProvider",
+        document.uri,
+        new vscode.Position(useLine, column),
+    );
+    assert.equal(definitions[0]?.range.start.line, greetStart + 1, "a parameter is defined by the block that declares it");
+    const references = await vscode.commands.executeCommand<vscode.Location[]>(
+        "vscode.executeReferenceProvider",
+        document.uri,
+        new vscode.Position(useLine, column),
+    );
+    assert.ok(references.length >= 2, "the parameter is declared and used");
+    const operationColumn = lines[useLine].indexOf("add.str") + 1;
+    const hovers = await vscode.commands.executeCommand<vscode.Hover[]>(
+        "vscode.executeHoverProvider",
+        document.uri,
+        new vscode.Position(useLine, operationColumn),
+    );
+    const hoverText = hovers
+        .flatMap((hover) => hover.contents)
+        .map((content) => (typeof content === "string" ? content : content.value))
+        .join("\n");
+    assert.match(hoverText, /concatenation/i, `the hover explains the operation, got: ${hoverText}`);
+});
+
+test("the compiler tree lists the functions of the file", async () => {
     const extension = await activate();
     const api = extension.exports as VnExtensionApi;
-    const rendered = new Promise<number>((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error("the inspector never reported a render")), 60_000);
-        const subscription = api.inspector.onDidRender((functions) => {
+    await until("the language server", async () => {
+        const hovers = await vscode.commands.executeCommand<vscode.Hover[]>("vscode.executeHoverProvider", workspaceFile("hello.vn"), new vscode.Position(0, 10));
+        return hovers && hovers.length > 0 ? true : undefined;
+    });
+    await api.ir.loadTree(workspaceFile("hello.vn").toString());
+    assert.ok(api.ir.functionLabels().includes("greet"), `functions in the tree: ${api.ir.functionLabels().join(", ")}`);
+});
+
+test("the source and the IR editors highlight each other", async () => {
+    const extension = await activate();
+    const api = extension.exports as VnExtensionApi;
+    const document = await openIrDocument("vn.showBytecode");
+    const source = await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(workspaceFile("hello.vn")), {
+        viewColumn: vscode.ViewColumn.One,
+    });
+
+    const toIr = new Promise<number[]>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error("a source selection never reached the bytecode editor")), 30_000);
+        const subscription = api.ir.onDidSync((event) => {
+            if (event.direction !== "source-to-ir" || event.lines.length === 0) return;
             clearTimeout(timer);
             subscription.dispose();
-            resolve(functions);
+            resolve(event.lines);
         });
     });
-    await vscode.commands.executeCommand("vn.openVisualInspector", workspaceFile("hello.vn"));
-    const functions = await rendered;
-    assert.ok(functions > 0, `the graph drew ${functions} function(s)`);
+    source.selection = new vscode.Selection(4, 0, 4, 0);
+    const irLines = await toIr;
+    assert.ok(
+        irLines.every((line) => /^\s+\d{4}\s+5\s/.test(document.lineAt(line).text)),
+        "only the instructions of source line 5 are highlighted",
+    );
+
+    const irEditor = await vscode.window.showTextDocument(document, { viewColumn: vscode.ViewColumn.Beside, preserveFocus: false });
+    const target = document.getText().split("\n").findIndex((line) => /^\s+\d{4}\s+2\s+StrConcat/.test(line));
+    assert.ok(target >= 0, "the bytecode has an instruction of source line 2");
+    const toSource = new Promise<number[]>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error("an IR selection never reached the source editor")), 30_000);
+        const subscription = api.ir.onDidSync((event) => {
+            if (event.direction !== "ir-to-source") return;
+            clearTimeout(timer);
+            subscription.dispose();
+            resolve(event.lines);
+        });
+    });
+    irEditor.selection = new vscode.Selection(target, 0, target, 0);
+    assert.deepEqual(await toSource, [1], "a bytecode instruction highlights its source line");
 });
 
 test("the Get Started walkthrough opens", async () => {

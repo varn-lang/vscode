@@ -3,11 +3,18 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-const managerSource = fs.readFileSync(path.join(root, "src", "manager.ts"), "utf8");
+function sourcesUnder(dir) {
+    return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) return sourcesUnder(full);
+        return entry.name.endsWith(".ts") ? [fs.readFileSync(full, "utf8")] : [];
+    });
+}
+const managerSource = sourcesUnder(path.join(root, "src")).join("\n");
 
 const contributes = manifest.contributes;
 const declared = contributes.commands.map((entry) => entry.command);
-const registered = [...managerSource.matchAll(/registerCmd\(\s*"([^"]+)"/g)].map((match) => match[1]);
+const registered = [...managerSource.matchAll(/(?:registerCmd|registerCommand)\(\s*"([^"]+)"/g)].map((match) => match[1]);
 
 const problems = [];
 

@@ -3,7 +3,6 @@ import * as path from "node:path";
 import { resolveTargetFile, runInOutputChannel, resolveCliPath, formatTerminalCommand } from "./base.js";
 import { reportMissingBinary } from "../binary.js";
 import { updateBuildModeStatusBar } from "../status.js";
-import { VnVisualInspectorPanel } from "../views/visual_debugger.js";
 
 type TargetUri = vscode.Uri | string | undefined;
 
@@ -88,11 +87,6 @@ function runWithDebugPhase(context: vscode.ExtensionContext, uri: TargetUri, pha
     runInOutputChannel(run.cliPath, ["debug", run.file, "-p", phases.join(",")], run.cwd, `${label}: ${run.name}`);
 }
 
-/** Show the bytecode disassembly of a file (vn debug -p bytecode). */
-function runBytecode(context: vscode.ExtensionContext, uri: TargetUri): void {
-    runWithDebugPhase(context, uri, ["bytecode"], "Bytecode");
-}
-
 /** Benchmark a Varn file (vn bench). */
 function runBench(context: vscode.ExtensionContext, uri: TargetUri): void {
     const run = prepare(context, uri);
@@ -108,35 +102,6 @@ async function runWithPhases(context: vscode.ExtensionContext, uri: TargetUri): 
         placeHolder: "Select debug phases to enable",
     });
     if (selected && selected.length > 0) runWithDebugPhase(context, uri, selected, "Debug");
-}
-
-async function openInViewer(uri: TargetUri, viewType: string): Promise<void> {
-    const file = resolveTargetFile(toUri(uri));
-    if (!file) return;
-    const fileUri = toUri(uri) ?? vscode.Uri.file(file);
-    await vscode.commands.executeCommand("vscode.openWith", fileUri, viewType, {
-        viewColumn: vscode.ViewColumn.Beside,
-        preview: true,
-    });
-}
-
-/** Open the live synchronized Bytecode viewer beside the current editor. */
-async function openBytecodeViewer(_context: vscode.ExtensionContext, uri: TargetUri): Promise<void> {
-    await openInViewer(uri, "vn.bytecode");
-}
-
-/** Open the live synchronized SSA / HIR viewer beside the current editor. */
-async function openSSAViewer(_context: vscode.ExtensionContext, uri: TargetUri): Promise<void> {
-    await openInViewer(uri, "vn.ssa");
-}
-
-async function diffBytecode(_context: vscode.ExtensionContext, uri: TargetUri): Promise<void> {
-    const file = resolveTargetFile(toUri(uri));
-    if (!file) return;
-    const fileUri = toUri(uri) ?? vscode.Uri.file(file);
-    const name = path.basename(file);
-    const virtualUri = vscode.Uri.parse(`vn-bytecode:${name}.vn-bc?${encodeURIComponent(fileUri.toString())}`);
-    await vscode.commands.executeCommand("vscode.diff", fileUri, virtualUri, `Diff ${name} ↔ Bytecode`);
 }
 
 /**
@@ -170,26 +135,14 @@ async function toggleBuildMode(): Promise<void> {
     void vscode.window.showInformationMessage(`Varn build mode switched to: ${next.toUpperCase()}`);
 }
 
-/** Open the graphical CFG and interactive debug inspector. */
-function openVisualInspector(context: vscode.ExtensionContext, uri: TargetUri): void {
-    const file = resolveTargetFile(toUri(uri));
-    const fileUri = file ? vscode.Uri.file(file) : vscode.window.activeTextEditor?.document.uri;
-    VnVisualInspectorPanel.createOrShow(context.extensionUri, fileUri);
-}
-
 export {
     runVnFile,
     runCheck,
     runBuild,
     runWithDebugPhase,
-    runBytecode,
     runBench,
     runWithPhases,
     toggleBuildMode,
-    openBytecodeViewer,
-    openSSAViewer,
-    diffBytecode,
-    openVisualInspector,
     runTest,
     runBenchmark,
 };

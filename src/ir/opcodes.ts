@@ -1,0 +1,61 @@
+import type { IrKind } from "./model.js";
+
+const SSA_OPERATIONS: Record<string, string> = {
+    const: "A constant value.",
+    int: "Integer constant.",
+    str: "String constant.",
+    float: "Floating point constant.",
+    bool: "Boolean constant.",
+    null: "The null value.",
+    global: "Reads a module level binding by slot.",
+    storeglobal: "Writes a module level binding by slot.",
+    "native-global": "Reads a native (runtime provided) binding by slot.",
+    call: "Calls a function value with the given arguments.",
+    callmethod: "Calls a method on a receiver by name.",
+    closure: "Creates a function value from the SSA function `tir#N`.",
+    makeclass: "Creates a class value and its super class link.",
+    declarelayout: "Declares the field layout (slot per field) of a class.",
+    definemethod: "Adds a method to a class value.",
+    defineaccessor: "Adds a getter or a setter to a class value.",
+    cast: "Converts a value to another type; `Dynamic(Declared)` crosses into the dynamic boundary.",
+    await: "Suspends the task until the awaited value is ready.",
+    branch: "Terminator: jumps to the first block when the condition is true, to the second when it is false.",
+    jump: "Terminator: jumps to a block and passes the values for its parameters.",
+    return: "Terminator: returns from the function, with or without a value.",
+    switch: "Terminator: jumps to the block that matches the value.",
+    throw: "Terminator: raises the value as an error.",
+    unreachable: "Terminator: control never gets here.",
+    "add.int": "Integer addition, checked for overflow.",
+    "add.str": "String concatenation.",
+    "add.float": "Floating point addition.",
+    "sub.int": "Integer subtraction, checked for overflow.",
+    "mul.int": "Integer multiplication, checked for overflow.",
+    "div.int": "Integer division.",
+    "lt.int": "Integer less than.",
+    "le.int": "Integer less than or equal.",
+    "gt.int": "Integer greater than.",
+    "ge.int": "Integer greater than or equal.",
+    "eq.int": "Integer equality.",
+    "ne.int": "Integer inequality.",
+};
+
+const BYTECODE_INSTRUCTIONS: Record<string, string> = {
+    LoadConst: "Loads a constant of the function into a register.",
+    LoadNull: "Loads null into a register.",
+    LoadModule: "Loads a module by its specifier into a register.",
+    LoadStaticFn: "Loads a function constant into a register.",
+    LoadNativeGlobalIdx: "Loads a native binding by slot into a register.",
+    DefineGlobalIdx: "Stores a register into a module level slot.",
+    GetProperty: "Reads a property of a value; `icN` is its inline cache.",
+    SetProperty: "Writes a property of a value.",
+    Move: "Copies one register into another.",
+    Call: "Calls the function in a register with the registers of the argument range.",
+    Return: "Returns the register to the caller.",
+    StrConcat: "Concatenates two strings.",
+    Jump: "Continues at another address.",
+    JumpIfFalse: "Continues at another address when the register is false.",
+};
+
+export function describeOperation(kind: IrKind, name: string): string | undefined {
+    return (kind === "ssa" ? SSA_OPERATIONS : BYTECODE_INSTRUCTIONS)[name];
+}

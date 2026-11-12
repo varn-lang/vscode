@@ -78,6 +78,11 @@
           "id": "vn-ast",
           "name": "AST Explorer",
           "contextualTitle": "Varn"
+        },
+        {
+          "id": "vn-ir",
+          "name": "Compiler IR",
+          "contextualTitle": "Varn"
         }
       ]
     },
@@ -92,6 +97,28 @@
           ".vn"
         ],
         "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "vn-ssa",
+        "aliases": [
+          "Varn SSA",
+          "vn-ssa"
+        ],
+        "extensions": [
+          ".vn-ssa"
+        ],
+        "configuration": "./language-configuration-ir.json"
+      },
+      {
+        "id": "vn-bytecode",
+        "aliases": [
+          "Varn Bytecode",
+          "vn-bytecode"
+        ],
+        "extensions": [
+          ".vn-bc"
+        ],
+        "configuration": "./language-configuration-ir.json"
       }
     ],
     "grammars": [
@@ -99,6 +126,16 @@
         "language": "vn",
         "scopeName": "source.vn",
         "path": "./syntaxes/vn.tmLanguage.json"
+      },
+      {
+        "language": "vn-ssa",
+        "scopeName": "source.vn-ssa",
+        "path": "./syntaxes/vn-ssa.tmLanguage.json"
+      },
+      {
+        "language": "vn-bytecode",
+        "scopeName": "source.vn-bytecode",
+        "path": "./syntaxes/vn-bytecode.tmLanguage.json"
       }
     ],
     "semanticTokenScopes": [
@@ -258,28 +295,6 @@
         }
       }
     ],
-    "customEditors": [
-      {
-        "viewType": "vn.bytecode",
-        "displayName": "Varn Bytecode",
-        "selector": [
-          {
-            "filenamePattern": "*.vn"
-          }
-        ],
-        "priority": "option"
-      },
-      {
-        "viewType": "vn.ssa",
-        "displayName": "Varn SSA",
-        "selector": [
-          {
-            "filenamePattern": "*.vn"
-          }
-        ],
-        "priority": "option"
-      }
-    ],
     "commands": [
       {
         "command": "vn.restartServer",
@@ -330,6 +345,18 @@
         "title": "Show Bytecode",
         "category": "Varn",
         "icon": "$(file-binary)"
+      },
+      {
+        "command": "vn.showSSA",
+        "title": "Show SSA",
+        "category": "Varn",
+        "icon": "$(symbol-structure)"
+      },
+      {
+        "command": "vn.showCompilerIR",
+        "title": "Show Compiler IR (Functions, Blocks, Instructions)",
+        "category": "Varn",
+        "icon": "$(type-hierarchy)"
       },
       {
         "command": "vn.showAst",
@@ -428,24 +455,6 @@
       {
         "command": "vn.selectEditorRange",
         "title": "Select Editor Range"
-      },
-      {
-        "command": "vn.openBytecodeViewer",
-        "title": "Open Bytecode Viewer (Side-by-Side)",
-        "category": "Varn",
-        "icon": "$(file-binary)"
-      },
-      {
-        "command": "vn.openSSAViewer",
-        "title": "Open SSA Viewer (Side-by-Side)",
-        "category": "Varn",
-        "icon": "$(symbol-structure)"
-      },
-      {
-        "command": "vn.openVisualInspector",
-        "title": "Open Graphical CFG & Debug Inspector",
-        "category": "Varn",
-        "icon": "$(graph)"
       },
       {
         "command": "vn.diffBytecode",
@@ -599,14 +608,14 @@
           "group": "vn@7"
         },
         {
-          "command": "vn.openVisualInspector",
+          "command": "vn.showSSA",
           "when": "resourceLangId == vn",
           "group": "vn@8"
         }
       ],
       "editor/title": [
         {
-          "command": "vn.openVisualInspector",
+          "command": "vn.showCompilerIR",
           "when": "resourceLangId == vn",
           "group": "navigation@10"
         }
@@ -680,15 +689,7 @@
           "when": "editorLangId == vn"
         },
         {
-          "command": "vn.openBytecodeViewer",
-          "when": "editorLangId == vn"
-        },
-        {
-          "command": "vn.openSSAViewer",
-          "when": "editorLangId == vn"
-        },
-        {
-          "command": "vn.openVisualInspector",
+          "command": "vn.showSSA",
           "when": "editorLangId == vn"
         },
         {
@@ -706,6 +707,10 @@
         {
           "command": "vn.runMain",
           "when": "false"
+        },
+        {
+          "command": "vn.showCompilerIR",
+          "when": "true"
         }
       ]
     },
@@ -752,6 +757,12 @@
           ],
           "default": "release",
           "description": "Preferred build mode for `vn` binaries when auto-detecting from the workspace target directory."
+        },
+        "vn.ir.syncSelection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight the instructions of the selected source line in the open bytecode and SSA editors, and the source line of the selected instruction.",
+          "scope": "window"
         }
       }
     },
@@ -817,13 +828,12 @@
           {
             "id": "vn.inspect",
             "title": "See what the compiler makes",
-            "description": "Bytecode, SSA, the control-flow graph and the standard library.\n[Show Bytecode](command:vn.showBytecode)\n[Open Bytecode Viewer](command:vn.openBytecodeViewer)",
+            "description": "Bytecode, SSA, the control-flow graph and the standard library.\n[Show Bytecode](command:vn.showBytecode)\n[Show SSA](command:vn.showSSA)",
             "media": {
               "markdown": "media/walkthrough/inspect.md"
             },
             "completionEvents": [
-              "onCommand:vn.showBytecode",
-              "onCommand:vn.openBytecodeViewer"
+              "onCommand:vn.showBytecode"
             ]
           },
           {

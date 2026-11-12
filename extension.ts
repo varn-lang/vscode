@@ -1,13 +1,10 @@
-import type { Event, ExtensionContext } from "vscode";
+import type { ExtensionContext } from "vscode";
+import type { VnIrApi } from "./src/ir/index.js";
 import { ExtensionManager } from "./src/manager.js";
-import { VnVisualInspectorPanel } from "./src/views/visual_debugger.js";
 
 /** What other code, including the integration tests, may observe of the extension. */
 export interface VnExtensionApi {
-    inspector: {
-        /** Fires with the number of functions drawn each time the inspector webview renders data. */
-        onDidRender: Event<number>;
-    };
+    ir: VnIrApi;
 }
 
 let manager: ExtensionManager | undefined;
@@ -15,7 +12,8 @@ let manager: ExtensionManager | undefined;
 export async function activate(context: ExtensionContext): Promise<VnExtensionApi> {
     manager = new ExtensionManager(context);
     await manager.start();
-    return { inspector: { onDidRender: VnVisualInspectorPanel.onDidRender } };
+    if (!manager.ir) throw new Error("the compiler IR integration did not start");
+    return { ir: manager.ir };
 }
 
 export async function deactivate(): Promise<void> {

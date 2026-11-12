@@ -3,7 +3,6 @@ import {
     runVnFile,
     runCheck,
     runBuild,
-    runBytecode,
     runBench,
     runWithPhases,
     runWithDebugPhase,
@@ -73,7 +72,7 @@ function execHubAction(action: HubAction, ctx: vscode.ExtensionContext): unknown
         case "buildFile":
             return runBuild(ctx, undefined);
         case "showBytecode":
-            return runBytecode(ctx, undefined);
+            return vscode.commands.executeCommand("vn.showBytecode");
         case "showAst":
             return runWithDebugPhase(ctx, undefined, ["ast"], "AST");
         case "benchFile":

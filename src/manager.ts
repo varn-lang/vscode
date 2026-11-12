@@ -20,15 +20,10 @@ import {
     runVnFile,
     runCheck,
     runBuild,
-    runBytecode,
     runBench,
     runWithPhases,
     runWithDebugPhase,
     toggleBuildMode,
-    openBytecodeViewer,
-    openSSAViewer,
-    diffBytecode,
-    openVisualInspector,
     runTest,
     runBenchmark,
 } from "./commands/execution.js";
@@ -36,11 +31,9 @@ import {
 import { runPkgInstall, runPkgUpdate, runPkgAdd, runPkgRemove } from "./commands/packages.js";
 import { runRepl, runDoctor, runCacheClean, runInitProject, runInstaller } from "./commands/utilities.js";
 
-import { registerVirtualDocumentProviders } from "./providers/virtual_documents.js";
+import { diffBytecode, registerIr, showIr, type VnIrApi } from "./ir/index.js";
 import { registerTaskProvider } from "./tasks.js";
 import { registerTestController } from "./testing/test_controller.js";
-import { registerVisualInspectorSerializer } from "./views/visual_debugger.js";
-import { registerInspectEditors } from "./editors/inspect.js";
 import { VnStdFileSystemProvider, registerStdlibFeatures, openStdModule } from "./features/stdlibFs.js";
 
 type CommandTarget = vscode.Uri | string | undefined;
@@ -51,6 +44,7 @@ export class ExtensionManager {
     private lspPath: string | undefined;
     private watchers: fs.FSWatcher[] = [];
     private reloadTimer: ReturnType<typeof setTimeout> | null = null;
+    ir: VnIrApi | undefined;
 
     constructor(private readonly context: vscode.ExtensionContext) {
         context.subscriptions.push({
@@ -235,11 +229,10 @@ export class ExtensionManager {
     private startCommands(): void {
         const ctx = this.context;
 
-        const virtualDocs = registerVirtualDocumentProviders();
+        const ir = registerIr();
+        this.ir = ir.api;
         const taskProvider = registerTaskProvider(ctx);
         const testController = registerTestController(ctx);
-        const visualSerializer = registerVisualInspectorSerializer(ctx.extensionUri);
-        const inspectEditors = registerInspectEditors(ctx);
         const stdFs = new VnStdFileSystemProvider();
         const stdlibFeatures = registerStdlibFeatures(ctx, stdFs);
 
@@ -249,11 +242,9 @@ export class ExtensionManager {
         ): vscode.Disposable => vscode.commands.registerCommand(name, handler);
 
         this.pushDisposable(
-            virtualDocs,
+            ir.disposable,
             taskProvider,
             testController,
-            visualSerializer,
-            inspectEditors,
             stdlibFeatures,
 
             registerCmd("vn.openStdModule", () => openStdModule()),
@@ -309,12 +300,9 @@ export class ExtensionManager {
             ),
             registerCmd("vn.checkFile", (uri?: CommandTarget) => runCheck(ctx, uri)),
             registerCmd("vn.buildFile", (uri?: CommandTarget) => runBuild(ctx, uri)),
-            registerCmd("vn.showBytecode", (uri?: CommandTarget) => runBytecode(ctx, uri)),
-            registerCmd("vn.openBytecodeViewer", (uri?: CommandTarget) => openBytecodeViewer(ctx, uri)),
-            registerCmd("vn.showSSA", (uri?: CommandTarget) => runWithDebugPhase(ctx, uri, ["bytecode"], "SSA")),
-            registerCmd("vn.openSSAViewer", (uri?: CommandTarget) => openSSAViewer(ctx, uri)),
-            registerCmd("vn.diffBytecode", (uri?: CommandTarget) => diffBytecode(ctx, uri)),
-            registerCmd("vn.openVisualInspector", (uri?: CommandTarget) => openVisualInspector(ctx, uri)),
+            registerCmd("vn.showBytecode", (uri?: CommandTarget) => showIr("bytecode", uri)),
+            registerCmd("vn.showSSA", (uri?: CommandTarget) => showIr("ssa", uri)),
+            registerCmd("vn.diffBytecode", (uri?: CommandTarget) => diffBytecode(uri)),
             registerCmd("vn.showAst", (uri?: CommandTarget) => runWithDebugPhase(ctx, uri, ["ast"], "AST")),
             registerCmd("vn.showTokens", (uri?: CommandTarget) => runWithDebugPhase(ctx, uri, ["tokens"], "Tokens")),
             registerCmd("vn.benchFile", (uri?: CommandTarget) => runBench(ctx, uri)),
