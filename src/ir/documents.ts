@@ -3,7 +3,7 @@ import * as vscode from "vscode";
 import { errorMessage } from "../utils.js";
 import { fetchCfg, fetchIrText } from "./data.js";
 import { invert, mapToSource } from "./linemap.js";
-import { EXTENSIONS, SCHEMES, parseIr, sourceOf, type IrFunction, type IrKind } from "./model.js";
+import { EXTENSIONS, KIND_TITLES, SCHEMES, parseIr, sourceOf, type IrFunction, type IrKind } from "./model.js";
 
 export interface IrDocument {
     kind: IrKind;
@@ -31,7 +31,7 @@ export class IrDocumentStore implements vscode.TextDocumentContentProvider, vsco
     readonly onDidUpdate = this.storeChanged.event;
 
     constructor() {
-        const schedule = (document: vscode.TextDocument): void => {
+        const schedule = (document: vscode.TextDocument, saved: boolean): void => {
             if (document.uri.scheme !== "file" && document.uri.scheme !== "untitled") return;
             if (!document.fileName.endsWith(".vn")) return;
             const key = document.uri.toString();
@@ -41,15 +41,15 @@ export class IrDocumentStore implements vscode.TextDocumentContentProvider, vsco
                 key,
                 setTimeout(() => {
                     this.timers.delete(key);
-                    this.refreshFor(key);
+                    this.refreshFor(key, saved);
                 }, 500),
             );
         };
         this.subscriptions.push(
             this.changed,
             this.storeChanged,
-            vscode.workspace.onDidSaveTextDocument(schedule),
-            vscode.workspace.onDidChangeTextDocument((event) => schedule(event.document)),
+            vscode.workspace.onDidSaveTextDocument((document) => schedule(document, true)),
+            vscode.workspace.onDidChangeTextDocument((event) => schedule(event.document, false)),
         );
     }
 
@@ -57,9 +57,13 @@ export class IrDocumentStore implements vscode.TextDocumentContentProvider, vsco
         return this.documents.get(typeof uri === "string" ? uri : uri.toString());
     }
 
-    refreshFor(sourceUri: string): void {
+    /** Machine code and Cranelift IR cost a native compilation, so they only follow saves. */
+    refreshFor(sourceUri: string, saved: boolean): void {
         for (const document of vscode.workspace.textDocuments) {
-            if (sourceOf(document.uri)?.sourceUri === sourceUri) this.changed.fire(document.uri);
+            const link = sourceOf(document.uri);
+            if (link?.sourceUri !== sourceUri) continue;
+            if (!saved && (link.kind === "machine" || link.kind === "clif")) continue;
+            this.changed.fire(document.uri);
         }
     }
 
@@ -79,7 +83,7 @@ export class IrDocumentStore implements vscode.TextDocumentContentProvider, vsco
             this.storeChanged.fire(document);
             return text;
         } catch (error) {
-            return `; Could not generate the ${link.kind === "ssa" ? "SSA" : "bytecode"}:\n; ${errorMessage(error)}`;
+            return `; Could not generate the ${KIND_TITLES[link.kind]}:\n; ${errorMessage(error)}`;
         }
     }
 

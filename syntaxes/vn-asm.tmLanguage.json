@@ -1,0 +1,57 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "Varn Machine Code",
+	"scopeName": "source.vn-asm",
+	"patterns": [
+		{ "include": "#comment" },
+		{ "include": "#function-header" },
+		{ "include": "#instruction" }
+	],
+	"repository": {
+		"comment": {
+			"match": ";.*$",
+			"name": "comment.line.semicolon.vn-asm"
+		},
+		"function-header": {
+			"match": "^(fn)\\s+(<[^>]+>|.+?)\\s+(\\[)([^\\]]*)(\\])\\s*$",
+			"captures": {
+				"1": { "name": "keyword.declaration.function.vn-asm" },
+				"2": { "name": "entity.name.function.vn-asm" },
+				"3": { "name": "punctuation.definition.tag.begin.vn-asm" },
+				"4": { "name": "storage.modifier.vn-asm" },
+				"5": { "name": "punctuation.definition.tag.end.vn-asm" }
+			}
+		},
+		"instruction": {
+			"begin": "^\\s+([0-9a-f]{4,})\\s+(\\d+|-)\\s{2}",
+			"beginCaptures": {
+				"1": { "name": "constant.numeric.address.vn-asm" },
+				"2": { "name": "constant.numeric.line.vn-asm" }
+			},
+			"end": "$",
+			"patterns": [
+				{ "include": "#control" },
+				{ "include": "#mnemonic" },
+				{ "include": "#operands" }
+			]
+		},
+		"control": {
+			"match": "\\b(j[a-z]{1,3}|jmp|call|ret|leave|ud2|syscall|int3)\\b",
+			"name": "keyword.control.vn-asm"
+		},
+		"mnemonic": {
+			"match": "\\G[a-z][a-z0-9]*\\b",
+			"name": "support.function.mnemonic.vn-asm"
+		},
+		"operands": {
+			"patterns": [
+				{ "match": "\\b(?:qword|dword|word|byte|xmmword)\\s+ptr\\b", "name": "storage.type.vn-asm" },
+				{ "match": "\\b(?:r(?:[0-9]|1[0-5])[dwb]?|[re]?[abcd]x|[abcd][lh]|[re]?[sd]il?|[re]?[sb]pl?|[re]ip|xmm(?:[0-9]|1[0-5]))\\b", "name": "variable.other.register.vn-asm" },
+				{ "match": "-?\\b0x[0-9a-fA-F]+\\b", "name": "constant.numeric.hex.vn-asm" },
+				{ "match": "-?\\b\\d+\\b", "name": "constant.numeric.vn-asm" },
+				{ "match": "[\\[\\]+*\\-]", "name": "keyword.operator.vn-asm" },
+				{ "match": ",", "name": "punctuation.separator.vn-asm" }
+			]
+		}
+	}
+}

@@ -1,4 +1,4 @@
-export type IrKind = "ssa" | "bytecode";
+export type IrKind = "ssa" | "bytecode" | "machine" | "clif";
 
 export interface IrBlock {
     id: string;
@@ -15,19 +15,27 @@ export interface IrFunction {
     blocks: IrBlock[];
 }
 
-export const SCHEMES: Record<IrKind, string> = { ssa: "vn-ssa", bytecode: "vn-bytecode" };
-export const EXTENSIONS: Record<IrKind, string> = { ssa: "vn-ssa", bytecode: "vn-bc" };
-export const LANGUAGES: Record<IrKind, string> = { ssa: "vn-ssa", bytecode: "vn-bytecode" };
+export const SCHEMES: Record<IrKind, string> = { ssa: "vn-ssa", bytecode: "vn-bytecode", machine: "vn-asm", clif: "vn-clif" };
+export const EXTENSIONS: Record<IrKind, string> = { ssa: "vn-ssa", bytecode: "vn-bc", machine: "vn-asm", clif: "vn-clif" };
+export const LANGUAGES: Record<IrKind, string> = { ssa: "vn-ssa", bytecode: "vn-bytecode", machine: "vn-asm", clif: "vn-clif" };
+export const KIND_TITLES: Record<IrKind, string> = { ssa: "SSA", bytecode: "bytecode", machine: "machine code", clif: "Cranelift IR" };
+
+export function kindOfLanguage(languageId: string): IrKind | undefined {
+    return (Object.keys(LANGUAGES) as IrKind[]).find((kind) => LANGUAGES[kind] === languageId);
+}
 
 const SSA_FUNCTION = /^fn\s+(<[^>]+>|.+?):(?:\s+\[([^\]]*)\])?\s*$/;
 const BYTECODE_FUNCTION = /^fn\s+(<[^>]+>|.+?)\s+\(arity \d+, registers \d+, upvalues \d+\)(?:\s+\[([^\]]*)\])?/;
+const NATIVE_FUNCTION = /^fn\s+(<[^>]+>|.+?)\s+\[([^\]]*)\]\s*$/;
 const SSA_BLOCK = /^\s*(b\d+)\(/;
 const BYTECODE_SECTION = /^\s+(constants|code)\b/;
+const CLIF_BLOCK = /^\s*(?:@[0-9a-fA-F]+\s+)?(block\d+)\b(?=\(|:)/;
+const MACHINE_SECTION = /^\s+;\s+(function body|entry wrapper)\b/;
 
 export function parseIr(kind: IrKind, lines: readonly string[]): IrFunction[] {
     const functions: IrFunction[] = [];
-    const functionPattern = kind === "ssa" ? SSA_FUNCTION : BYTECODE_FUNCTION;
-    const blockPattern = kind === "ssa" ? SSA_BLOCK : BYTECODE_SECTION;
+    const functionPattern = { ssa: SSA_FUNCTION, bytecode: BYTECODE_FUNCTION, machine: NATIVE_FUNCTION, clif: NATIVE_FUNCTION }[kind];
+    const blockPattern = { ssa: SSA_BLOCK, bytecode: BYTECODE_SECTION, machine: MACHINE_SECTION, clif: CLIF_BLOCK }[kind];
 
     lines.forEach((text, line) => {
         const header = functionPattern.exec(text);
@@ -73,7 +81,7 @@ export interface IrToken {
     end: number;
 }
 
-const TOKEN = /tir#\d+|#\d+|\b(?:global|native)@\d+|@\d+|\bic\d+\b|\b[vbr]\d+\b|[A-Za-z_][\w.]*/g;
+const TOKEN = /tir#\d+|#\d+|0x[0-9a-fA-F]+|\b(?:global|native)@\d+|@\d+|\bic\d+\b|\b(?:block|sig|fn|gv|ss)\d+\b|\b[vbr]\d+\b|[A-Za-z_][\w.]*/g;
 
 export function tokenAt(text: string, character: number): IrToken | undefined {
     for (const match of text.matchAll(TOKEN)) {

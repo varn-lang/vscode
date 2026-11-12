@@ -9,8 +9,10 @@ export async function executeServerCommand(command: string, sourceUri: string): 
 }
 
 export async function fetchIrText(kind: IrKind, sourceUri: string): Promise<string> {
-    const result = await executeServerCommand(kind === "ssa" ? "vn.showSSA" : "vn.showBytecode", sourceUri);
-    return typeof result === "string" ? result : JSON.stringify(result, null, 2);
+    const commands: Record<IrKind, string> = { ssa: "vn.showSSA", bytecode: "vn.showBytecode", machine: "vn.showMachineCode", clif: "vn.showClif" };
+    const result = await executeServerCommand(commands[kind], sourceUri);
+    if (typeof result !== "string") throw new Error("the language server returned nothing: open the file and fix its errors first");
+    return result;
 }
 
 export async function fetchCfg(sourceUri: string): Promise<CfgData | undefined> {

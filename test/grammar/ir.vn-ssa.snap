@@ -1,7 +1,7 @@
 1: ; Varn TIR/SSA Module: sample.vn
     "; Varn TIR/SSA Module: sample.vn" comment.line.semicolon.vn-ssa
-2: ; 5 SSA function(s)
-    "; 5 SSA function(s)" comment.line.semicolon.vn-ssa
+2: ; 2 SSA function(s)
+    "; 2 SSA function(s)" comment.line.semicolon.vn-ssa
 3: 
 4: fn <module>:
     "fn" keyword.declaration.function.vn-ssa
@@ -10,880 +10,84 @@
 5:   b0():
     "b0" entity.name.label.vn-ssa
     "():" (none)
-6:     v0: ref = makeclass Counter super=None
+6:     v0: ref = native-global @0
     "v0" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "ref" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "makeclass" support.function.opcode.vn-ssa
-    " Counter " (none)
-    "super" keyword.other.vn-ssa
-    "=" (none)
-    "None" constant.language.vn-ssa
-7:     declarelayout v0 {total@0}
-    "declarelayout" support.function.opcode.vn-ssa
-    "v0" variable.other.value.vn-ssa
-    " {total" (none)
-    "@0" variable.other.global.vn-ssa
-    "}" (none)
-8:     v1: ref = closure tir#2
-    "v1" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "ref" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "closure" support.function.opcode.vn-ssa
-    "tir#2" constant.other.reference.vn-ssa
-9:     definemethod v0.add = v1 (static=false)
-    "definemethod" support.function.opcode.vn-ssa
-    "v0" variable.other.value.vn-ssa
-    "." (none)
-    "add" variable.other.property.vn-ssa
-    " = " (none)
-    "v1" variable.other.value.vn-ssa
-    " (" (none)
-    "static" keyword.other.vn-ssa
-    "=" (none)
-    "false" constant.language.vn-ssa
-    ")" (none)
-10:     v2: ref = closure tir#3
-    "v2" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "ref" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "closure" support.function.opcode.vn-ssa
-    "tir#3" constant.other.reference.vn-ssa
-11:     definemethod v0.constructor = v2 (static=false)
-    "definemethod" support.function.opcode.vn-ssa
-    "v0" variable.other.value.vn-ssa
-    "." (none)
-    "constructor" variable.other.property.vn-ssa
-    " = " (none)
-    "v2" variable.other.value.vn-ssa
-    " (" (none)
-    "static" keyword.other.vn-ssa
-    "=" (none)
-    "false" constant.language.vn-ssa
-    ")" (none)
-12:     storeglobal @1 = v0
-    "storeglobal" support.function.opcode.vn-ssa
-    "@1" variable.other.global.vn-ssa
-    " = " (none)
-    "v0" variable.other.value.vn-ssa
-13:     v3: ref = global @1
-    "v3" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "ref" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "global" support.function.opcode.vn-ssa
-    "@1" variable.other.global.vn-ssa
-14:     v4: class = alloc v3
-    "v4" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "class" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "alloc" support.function.opcode.vn-ssa
-    "v3" variable.other.value.vn-ssa
-15:     v5: int = int 0
-    "v5" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "0" constant.numeric.vn-ssa
-16:     setfixed v4[0] = v5
-    "setfixed" support.function.opcode.vn-ssa
-    "v4" variable.other.value.vn-ssa
-    "[" (none)
-    "0" constant.numeric.vn-ssa
-    "] = " (none)
-    "v5" variable.other.value.vn-ssa
-17:     v6: ref = native-global @0
-    "v6" variable.other.definition.vn-ssa
     ":" punctuation.separator.type.vn-ssa
     "ref" entity.name.type.vn-ssa
     "=" keyword.operator.assignment.vn-ssa
     "native" support.function.opcode.vn-ssa
     "-global " (none)
     "@0" variable.other.global.vn-ssa
-18:     v7: int = int 3
-    "v7" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "3" constant.numeric.vn-ssa
-19:     v8: int = getfixed v4[0]
-    "v8" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "getfixed" support.function.opcode.vn-ssa
-    "v4" variable.other.value.vn-ssa
-    "[" (none)
-    "0" constant.numeric.vn-ssa
-    "]" (none)
-20:     v9: int = add.int v8, v7
-    "v9" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "add.int" support.function.opcode.vn-ssa
-    "v8" variable.other.value.vn-ssa
-    ", " (none)
-    "v7" variable.other.value.vn-ssa
-21:     setfixed v4[0] = v9
-    "setfixed" support.function.opcode.vn-ssa
-    "v4" variable.other.value.vn-ssa
-    "[" (none)
-    "0" constant.numeric.vn-ssa
-    "] = " (none)
-    "v9" variable.other.value.vn-ssa
-22:     v10: int = getfixed v4[0]
-    "v10" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "getfixed" support.function.opcode.vn-ssa
-    "v4" variable.other.value.vn-ssa
-    "[" (none)
-    "0" constant.numeric.vn-ssa
-    "]" (none)
-23:     jump b1
-    "jump" support.function.opcode.vn-ssa
-    "b1" entity.name.label.vn-ssa
-24:   b1():
-    "b1" entity.name.label.vn-ssa
-    "():" (none)
-25:     v11: int = int 0
-    "v11" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "0" constant.numeric.vn-ssa
-26:     v12: bool = lt.int v10, v11
-    "v12" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "bool" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "lt.int" support.function.opcode.vn-ssa
-    "v10" variable.other.value.vn-ssa
-    ", " (none)
-    "v11" variable.other.value.vn-ssa
-27:     branch v12, b3, b4
-    "branch" support.function.opcode.vn-ssa
-    "v12" variable.other.value.vn-ssa
-    ", " (none)
-    "b3" entity.name.label.vn-ssa
-    ", " (none)
-    "b4" entity.name.label.vn-ssa
-28:   b2(v19: str):
-    "b2" entity.name.label.vn-ssa
-    "(" (none)
-    "v19" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "str" entity.name.type.vn-ssa
-    "):" (none)
-29:     v20 = cast v19 as Dynamic(Declared)
-    "v20" variable.other.definition.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "cast" support.function.opcode.vn-ssa
-    "v19" variable.other.value.vn-ssa
-    "as" keyword.other.vn-ssa
-    " Dynamic(Declared)" (none)
-30:     v21: int = int 1
-    "v21" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "1" constant.numeric.vn-ssa
-31:     v22: int = int 2
-    "v22" variable.other.definition.vn-ssa
+7:     v1: int = int 2
+    "v1" variable.other.definition.vn-ssa
     ":" punctuation.separator.type.vn-ssa
     "int" entity.name.type.vn-ssa
     "=" keyword.operator.assignment.vn-ssa
     "int" support.function.opcode.vn-ssa
     "2" constant.numeric.vn-ssa
-32:     v23: int = int 3
-    "v23" variable.other.definition.vn-ssa
+8:     v2: int = int 3
+    "v2" variable.other.definition.vn-ssa
     ":" punctuation.separator.type.vn-ssa
     "int" entity.name.type.vn-ssa
     "=" keyword.operator.assignment.vn-ssa
     "int" support.function.opcode.vn-ssa
     "3" constant.numeric.vn-ssa
-33:     v24: array = array(v21, v22, v23)
-    "v24" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "array" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "array" support.function.opcode.vn-ssa
-    "(" (none)
-    "v21" variable.other.value.vn-ssa
-    ", " (none)
-    "v22" variable.other.value.vn-ssa
-    ", " (none)
-    "v23" variable.other.value.vn-ssa
-    ")" (none)
-34:     v25: int = int 0
-    "v25" variable.other.definition.vn-ssa
+9:     v3: int = add.int v1, v2
+    "v3" variable.other.definition.vn-ssa
     ":" punctuation.separator.type.vn-ssa
     "int" entity.name.type.vn-ssa
     "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "0" constant.numeric.vn-ssa
-35:     v26: int = int -1
-    "v26" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "-1" constant.numeric.vn-ssa
-36:     jump b10(v26, v24, v25)
-    "jump" support.function.opcode.vn-ssa
-    "b10" entity.name.label.vn-ssa
-    "(" (none)
-    "v26" variable.other.value.vn-ssa
+    "add.int" support.function.opcode.vn-ssa
+    "v1" variable.other.value.vn-ssa
     ", " (none)
-    "v24" variable.other.value.vn-ssa
-    ", " (none)
-    "v25" variable.other.value.vn-ssa
-    ")" (none)
-37:   b3():
-    "b3" entity.name.label.vn-ssa
-    "():" (none)
-38:     v13: str = str "negative"
-    "v13" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "str" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "str" support.function.opcode.vn-ssa
-    "\"negative\"" string.quoted.double.vn-ssa
-39:     jump b2(v13)
-    "jump" support.function.opcode.vn-ssa
-    "b2" entity.name.label.vn-ssa
-    "(" (none)
-    "v13" variable.other.value.vn-ssa
-    ")" (none)
-40:   b4():
-    "b4" entity.name.label.vn-ssa
-    "():" (none)
-41:     jump b5
-    "jump" support.function.opcode.vn-ssa
-    "b5" entity.name.label.vn-ssa
-42:   b5():
-    "b5" entity.name.label.vn-ssa
-    "():" (none)
-43:     v14: int = int 0
-    "v14" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "0" constant.numeric.vn-ssa
-44:     v15: bool = eq.int v10, v14
-    "v15" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "bool" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "eq.int" support.function.opcode.vn-ssa
-    "v10" variable.other.value.vn-ssa
-    ", " (none)
-    "v14" variable.other.value.vn-ssa
-45:     branch v15, b6, b7
-    "branch" support.function.opcode.vn-ssa
-    "v15" variable.other.value.vn-ssa
-    ", " (none)
-    "b6" entity.name.label.vn-ssa
-    ", " (none)
-    "b7" entity.name.label.vn-ssa
-46:   b6():
-    "b6" entity.name.label.vn-ssa
-    "():" (none)
-47:     v17: str = str "zero"
-    "v17" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "str" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "str" support.function.opcode.vn-ssa
-    "\"zero\"" string.quoted.double.vn-ssa
-48:     jump b8(v17)
-    "jump" support.function.opcode.vn-ssa
-    "b8" entity.name.label.vn-ssa
-    "(" (none)
-    "v17" variable.other.value.vn-ssa
-    ")" (none)
-49:   b7():
-    "b7" entity.name.label.vn-ssa
-    "():" (none)
-50:     v18: str = str "positive"
-    "v18" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "str" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "str" support.function.opcode.vn-ssa
-    "\"positive\"" string.quoted.double.vn-ssa
-51:     jump b8(v18)
-    "jump" support.function.opcode.vn-ssa
-    "b8" entity.name.label.vn-ssa
-    "(" (none)
-    "v18" variable.other.value.vn-ssa
-    ")" (none)
-52:   b8(v16: str):
-    "b8" entity.name.label.vn-ssa
-    "(" (none)
-    "v16" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "str" entity.name.type.vn-ssa
-    "):" (none)
-53:     jump b2(v16)
-    "jump" support.function.opcode.vn-ssa
-    "b2" entity.name.label.vn-ssa
-    "(" (none)
-    "v16" variable.other.value.vn-ssa
-    ")" (none)
-54:   b9():
-    "b9" entity.name.label.vn-ssa
-    "():" (none)
-55:     v38 = cast v37 as Dynamic(Declared)
-    "v38" variable.other.definition.vn-ssa
+    "v2" variable.other.value.vn-ssa
+10:     v4 = cast v3 as Dynamic(Declared)
+    "v4" variable.other.definition.vn-ssa
     "=" keyword.operator.assignment.vn-ssa
     "cast" support.function.opcode.vn-ssa
-    "v37" variable.other.value.vn-ssa
+    "v3" variable.other.value.vn-ssa
     "as" keyword.other.vn-ssa
     " Dynamic(Declared)" (none)
-56:     v39: void = call v6(v20, v38)
-    "v39" variable.other.definition.vn-ssa
+11:     v5: void = call v0(v4)
+    "v5" variable.other.definition.vn-ssa
     ":" punctuation.separator.type.vn-ssa
     "void" entity.name.type.vn-ssa
     "=" keyword.operator.assignment.vn-ssa
     "call" support.function.opcode.vn-ssa
-    "v6" variable.other.value.vn-ssa
-    "(" (none)
-    "v20" variable.other.value.vn-ssa
-    ", " (none)
-    "v38" variable.other.value.vn-ssa
-    ")" (none)
-57:     return
-    "return" support.function.opcode.vn-ssa
-58:   b10(v28: int, v31: array, v35: int):
-    "b10" entity.name.label.vn-ssa
-    "(" (none)
-    "v28" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    ", " (none)
-    "v31" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "array" entity.name.type.vn-ssa
-    ", " (none)
-    "v35" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "):" (none)
-59:     v27: bool = bool true
-    "v27" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "bool" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "bool" support.function.opcode.vn-ssa
-    "true" constant.language.vn-ssa
-60:     branch v27, b11, b12(v35)
-    "branch" support.function.opcode.vn-ssa
-    "v27" variable.other.value.vn-ssa
-    ", " (none)
-    "b11" entity.name.label.vn-ssa
-    ", " (none)
-    "b12" entity.name.label.vn-ssa
-    "(" (none)
-    "v35" variable.other.value.vn-ssa
-    ")" (none)
-61:   b11():
-    "b11" entity.name.label.vn-ssa
-    "():" (none)
-62:     v29: int = int 1
-    "v29" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "1" constant.numeric.vn-ssa
-63:     v30: int = add.int v28, v29
-    "v30" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "add.int" support.function.opcode.vn-ssa
-    "v28" variable.other.value.vn-ssa
-    ", " (none)
-    "v29" variable.other.value.vn-ssa
-64:     v32: int = arrlen v31
-    "v32" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "arrlen" support.function.opcode.vn-ssa
-    "v31" variable.other.value.vn-ssa
-65:     v33: bool = lt.int v30, v32
-    "v33" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "bool" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "lt.int" support.function.opcode.vn-ssa
-    "v30" variable.other.value.vn-ssa
-    ", " (none)
-    "v32" variable.other.value.vn-ssa
-66:     branch v33, b13, b14
-    "branch" support.function.opcode.vn-ssa
-    "v33" variable.other.value.vn-ssa
-    ", " (none)
-    "b13" entity.name.label.vn-ssa
-    ", " (none)
-    "b14" entity.name.label.vn-ssa
-67:   b12(v37: int):
-    "b12" entity.name.label.vn-ssa
-    "(" (none)
-    "v37" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "):" (none)
-68:     jump b9
-    "jump" support.function.opcode.vn-ssa
-    "b9" entity.name.label.vn-ssa
-69:   b13():
-    "b13" entity.name.label.vn-ssa
-    "():" (none)
-70:     jump b15
-    "jump" support.function.opcode.vn-ssa
-    "b15" entity.name.label.vn-ssa
-71:   b14():
-    "b14" entity.name.label.vn-ssa
-    "():" (none)
-72:     jump b12(v35)
-    "jump" support.function.opcode.vn-ssa
-    "b12" entity.name.label.vn-ssa
-    "(" (none)
-    "v35" variable.other.value.vn-ssa
-    ")" (none)
-73:   b15():
-    "b15" entity.name.label.vn-ssa
-    "():" (none)
-74:     v34: int = arraygetindex v31[v30]
-    "v34" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "arraygetindex" support.function.opcode.vn-ssa
-    "v31" variable.other.value.vn-ssa
-    "[" (none)
-    "v30" variable.other.value.vn-ssa
-    "]" (none)
-75:     v36: int = add.int v35, v34
-    "v36" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "add.int" support.function.opcode.vn-ssa
-    "v35" variable.other.value.vn-ssa
-    ", " (none)
-    "v34" variable.other.value.vn-ssa
-76:     jump b10(v30, v31, v36)
-    "jump" support.function.opcode.vn-ssa
-    "b10" entity.name.label.vn-ssa
-    "(" (none)
-    "v30" variable.other.value.vn-ssa
-    ", " (none)
-    "v31" variable.other.value.vn-ssa
-    ", " (none)
-    "v36" variable.other.value.vn-ssa
-    ")" (none)
-77: 
-78: fn classify:
-    "fn" keyword.declaration.function.vn-ssa
-    "classify" entity.name.function.vn-ssa
-    ":" punctuation.separator.vn-ssa
-79:   b0(v0: int):
-    "b0" entity.name.label.vn-ssa
-    "(" (none)
-    "v0" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "):" (none)
-80:     v1: int = int 0
-    "v1" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "0" constant.numeric.vn-ssa
-81:     v2: bool = lt.int v0, v1
-    "v2" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "bool" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "lt.int" support.function.opcode.vn-ssa
     "v0" variable.other.value.vn-ssa
-    ", " (none)
-    "v1" variable.other.value.vn-ssa
-82:     branch v2, b1, b2
-    "branch" support.function.opcode.vn-ssa
-    "v2" variable.other.value.vn-ssa
-    ", " (none)
-    "b1" entity.name.label.vn-ssa
-    ", " (none)
-    "b2" entity.name.label.vn-ssa
-83:   b1():
-    "b1" entity.name.label.vn-ssa
-    "():" (none)
-84:     v3: str = str "negative"
-    "v3" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "str" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "str" support.function.opcode.vn-ssa
-    "\"negative\"" string.quoted.double.vn-ssa
-85:     return v3
-    "return" support.function.opcode.vn-ssa
-    "v3" variable.other.value.vn-ssa
-86:   b2():
-    "b2" entity.name.label.vn-ssa
-    "():" (none)
-87:     jump b3
-    "jump" support.function.opcode.vn-ssa
-    "b3" entity.name.label.vn-ssa
-88:   b3():
-    "b3" entity.name.label.vn-ssa
-    "():" (none)
-89:     v4: int = int 0
-    "v4" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "0" constant.numeric.vn-ssa
-90:     v5: bool = eq.int v0, v4
-    "v5" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "bool" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "eq.int" support.function.opcode.vn-ssa
-    "v0" variable.other.value.vn-ssa
-    ", " (none)
+    "(" (none)
     "v4" variable.other.value.vn-ssa
-91:     branch v5, b4, b5
-    "branch" support.function.opcode.vn-ssa
-    "v5" variable.other.value.vn-ssa
-    ", " (none)
-    "b4" entity.name.label.vn-ssa
-    ", " (none)
-    "b5" entity.name.label.vn-ssa
-92:   b4():
-    "b4" entity.name.label.vn-ssa
-    "():" (none)
-93:     v7: str = str "zero"
-    "v7" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "str" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "str" support.function.opcode.vn-ssa
-    "\"zero\"" string.quoted.double.vn-ssa
-94:     jump b6(v7)
-    "jump" support.function.opcode.vn-ssa
-    "b6" entity.name.label.vn-ssa
-    "(" (none)
-    "v7" variable.other.value.vn-ssa
     ")" (none)
-95:   b5():
-    "b5" entity.name.label.vn-ssa
-    "():" (none)
-96:     v8: str = str "positive"
-    "v8" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "str" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "str" support.function.opcode.vn-ssa
-    "\"positive\"" string.quoted.double.vn-ssa
-97:     jump b6(v8)
-    "jump" support.function.opcode.vn-ssa
-    "b6" entity.name.label.vn-ssa
-    "(" (none)
-    "v8" variable.other.value.vn-ssa
-    ")" (none)
-98:   b6(v6: str):
-    "b6" entity.name.label.vn-ssa
-    "(" (none)
-    "v6" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "str" entity.name.type.vn-ssa
-    "):" (none)
-99:     return v6
+12:     return
     "return" support.function.opcode.vn-ssa
-    "v6" variable.other.value.vn-ssa
-100: 
-101: fn sum:
+13: 
+14: fn add:
     "fn" keyword.declaration.function.vn-ssa
-    "sum" entity.name.function.vn-ssa
+    "add" entity.name.function.vn-ssa
     ":" punctuation.separator.vn-ssa
-102:   b0(v0: array):
+15:   b0(v0: int, v1: int):
     "b0" entity.name.label.vn-ssa
     "(" (none)
     "v0" variable.other.definition.vn-ssa
     ":" punctuation.separator.type.vn-ssa
-    "array" entity.name.type.vn-ssa
-    "):" (none)
-103:     v1: int = int 0
+    "int" entity.name.type.vn-ssa
+    ", " (none)
     "v1" variable.other.definition.vn-ssa
     ":" punctuation.separator.type.vn-ssa
     "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "0" constant.numeric.vn-ssa
-104:     v2: int = int -1
+    "):" (none)
+16:     v2: int = add.int v0, v1
     "v2" variable.other.definition.vn-ssa
     ":" punctuation.separator.type.vn-ssa
     "int" entity.name.type.vn-ssa
     "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "-1" constant.numeric.vn-ssa
-105:     jump b1(v2, v0, v1)
-    "jump" support.function.opcode.vn-ssa
-    "b1" entity.name.label.vn-ssa
-    "(" (none)
+    "add.int" support.function.opcode.vn-ssa
+    "v0" variable.other.value.vn-ssa
+    ", " (none)
+    "v1" variable.other.value.vn-ssa
+17:     return v2
+    "return" support.function.opcode.vn-ssa
     "v2" variable.other.value.vn-ssa
-    ", " (none)
-    "v0" variable.other.value.vn-ssa
-    ", " (none)
-    "v1" variable.other.value.vn-ssa
-    ")" (none)
-106:   b1(v4: int, v7: array, v11: int):
-    "b1" entity.name.label.vn-ssa
-    "(" (none)
-    "v4" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    ", " (none)
-    "v7" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "array" entity.name.type.vn-ssa
-    ", " (none)
-    "v11" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "):" (none)
-107:     v3: bool = bool true
-    "v3" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "bool" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "bool" support.function.opcode.vn-ssa
-    "true" constant.language.vn-ssa
-108:     branch v3, b2, b3(v11)
-    "branch" support.function.opcode.vn-ssa
-    "v3" variable.other.value.vn-ssa
-    ", " (none)
-    "b2" entity.name.label.vn-ssa
-    ", " (none)
-    "b3" entity.name.label.vn-ssa
-    "(" (none)
-    "v11" variable.other.value.vn-ssa
-    ")" (none)
-109:   b2():
-    "b2" entity.name.label.vn-ssa
-    "():" (none)
-110:     v5: int = int 1
-    "v5" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "1" constant.numeric.vn-ssa
-111:     v6: int = add.int v4, v5
-    "v6" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "add.int" support.function.opcode.vn-ssa
-    "v4" variable.other.value.vn-ssa
-    ", " (none)
-    "v5" variable.other.value.vn-ssa
-112:     v8: int = arrlen v7
-    "v8" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "arrlen" support.function.opcode.vn-ssa
-    "v7" variable.other.value.vn-ssa
-113:     v9: bool = lt.int v6, v8
-    "v9" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "bool" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "lt.int" support.function.opcode.vn-ssa
-    "v6" variable.other.value.vn-ssa
-    ", " (none)
-    "v8" variable.other.value.vn-ssa
-114:     branch v9, b4, b5
-    "branch" support.function.opcode.vn-ssa
-    "v9" variable.other.value.vn-ssa
-    ", " (none)
-    "b4" entity.name.label.vn-ssa
-    ", " (none)
-    "b5" entity.name.label.vn-ssa
-115:   b3(v13: int):
-    "b3" entity.name.label.vn-ssa
-    "(" (none)
-    "v13" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "):" (none)
-116:     return v13
-    "return" support.function.opcode.vn-ssa
-    "v13" variable.other.value.vn-ssa
-117:   b4():
-    "b4" entity.name.label.vn-ssa
-    "():" (none)
-118:     jump b6
-    "jump" support.function.opcode.vn-ssa
-    "b6" entity.name.label.vn-ssa
-119:   b5():
-    "b5" entity.name.label.vn-ssa
-    "():" (none)
-120:     jump b3(v11)
-    "jump" support.function.opcode.vn-ssa
-    "b3" entity.name.label.vn-ssa
-    "(" (none)
-    "v11" variable.other.value.vn-ssa
-    ")" (none)
-121:   b6():
-    "b6" entity.name.label.vn-ssa
-    "():" (none)
-122:     v10: int = arraygetindex v7[v6]
-    "v10" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "arraygetindex" support.function.opcode.vn-ssa
-    "v7" variable.other.value.vn-ssa
-    "[" (none)
-    "v6" variable.other.value.vn-ssa
-    "]" (none)
-123:     v12: int = add.int v11, v10
-    "v12" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "add.int" support.function.opcode.vn-ssa
-    "v11" variable.other.value.vn-ssa
-    ", " (none)
-    "v10" variable.other.value.vn-ssa
-124:     jump b1(v6, v7, v12)
-    "jump" support.function.opcode.vn-ssa
-    "b1" entity.name.label.vn-ssa
-    "(" (none)
-    "v6" variable.other.value.vn-ssa
-    ", " (none)
-    "v7" variable.other.value.vn-ssa
-    ", " (none)
-    "v12" variable.other.value.vn-ssa
-    ")" (none)
-125: 
-126: fn Counter.add:
-    "fn" keyword.declaration.function.vn-ssa
-    "Counter.add" entity.name.function.vn-ssa
-    ":" punctuation.separator.vn-ssa
-127:   b0(v0: int):
-    "b0" entity.name.label.vn-ssa
-    "(" (none)
-    "v0" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "):" (none)
-128:     v1: class = this
-    "v1" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "class" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "this" support.function.opcode.vn-ssa
-129:     v2: int = getfixed v1[0]
-    "v2" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "getfixed" support.function.opcode.vn-ssa
-    "v1" variable.other.value.vn-ssa
-    "[" (none)
-    "0" constant.numeric.vn-ssa
-    "]" (none)
-130:     v3: int = add.int v2, v0
-    "v3" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "add.int" support.function.opcode.vn-ssa
-    "v2" variable.other.value.vn-ssa
-    ", " (none)
-    "v0" variable.other.value.vn-ssa
-131:     v4: class = this
-    "v4" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "class" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "this" support.function.opcode.vn-ssa
-132:     setfixed v4[0] = v3
-    "setfixed" support.function.opcode.vn-ssa
-    "v4" variable.other.value.vn-ssa
-    "[" (none)
-    "0" constant.numeric.vn-ssa
-    "] = " (none)
-    "v3" variable.other.value.vn-ssa
-133:     v5: class = this
-    "v5" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "class" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "this" support.function.opcode.vn-ssa
-134:     v6: int = getfixed v5[0]
-    "v6" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "getfixed" support.function.opcode.vn-ssa
-    "v5" variable.other.value.vn-ssa
-    "[" (none)
-    "0" constant.numeric.vn-ssa
-    "]" (none)
-135:     return v6
-    "return" support.function.opcode.vn-ssa
-    "v6" variable.other.value.vn-ssa
-136: 
-137: fn Counter.constructor:
-    "fn" keyword.declaration.function.vn-ssa
-    "Counter.constructor" entity.name.function.vn-ssa
-    ":" punctuation.separator.vn-ssa
-138:   b0():
-    "b0" entity.name.label.vn-ssa
-    "():" (none)
-139:     v0: int = int 0
-    "v0" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "int" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "int" support.function.opcode.vn-ssa
-    "0" constant.numeric.vn-ssa
-140:     v1: class = this
-    "v1" variable.other.definition.vn-ssa
-    ":" punctuation.separator.type.vn-ssa
-    "class" entity.name.type.vn-ssa
-    "=" keyword.operator.assignment.vn-ssa
-    "this" support.function.opcode.vn-ssa
-141:     setfixed v1[0] = v0
-    "setfixed" support.function.opcode.vn-ssa
-    "v1" variable.other.value.vn-ssa
-    "[" (none)
-    "0" constant.numeric.vn-ssa
-    "] = " (none)
-    "v0" variable.other.value.vn-ssa
-142:     return
-    "return" support.function.opcode.vn-ssa
-143: 
-144: 
+18: 
+19: 
+20: 

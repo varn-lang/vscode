@@ -1,6 +1,6 @@
 import * as vscode from "vscode";
 import { describeOperation } from "./opcodes.js";
-import { escapeRegExp, functionAt, functionForClosure, parseIr, tokenAt, type IrFunction, type IrKind } from "./model.js";
+import { escapeRegExp, functionAt, functionForClosure, kindOfLanguage, LANGUAGES, parseIr, tokenAt, type IrFunction, type IrKind } from "./model.js";
 
 interface Found {
     line: number;
@@ -14,8 +14,10 @@ interface Parsed {
     functions: IrFunction[];
 }
 
+const NAVIGABLE = /^(tir#\d+|[vbr]\d+|#\d+|block\d+|(?:sig|fn|gv|ss)\d+|0x[0-9a-fA-F]+)$/;
+
 function parse(document: vscode.TextDocument): Parsed {
-    const kind: IrKind = document.languageId === "vn-ssa" ? "ssa" : "bytecode";
+    const kind = kindOfLanguage(document.languageId) ?? "bytecode";
     const lines = Array.from({ length: document.lineCount }, (_, index) => document.lineAt(index).text);
     return { kind, lines, functions: parseIr(kind, lines) };
 }
@@ -53,6 +55,20 @@ function headerName(parsed: Parsed, fn: IrFunction): Found {
     return { line: fn.line, start, end: start + fn.name.length };
 }
 
+function clifValueDefinition(lines: readonly string[], fn: IrFunction, token: string): Found | undefined {
+    const escaped = escapeRegExp(token);
+    const assigned = new RegExp(`^\\s*(?:@[0-9a-fA-F]+\\s+)?(?:v\\d+\\s*,\\s*)*(${escaped})\\b(?:\\s*,\\s*v\\d+)*\\s*=`);
+    const parameter = new RegExp(`^\\s*block\\d+\\([^)]*\\b(${escaped})\\s*:`);
+    for (let line = fn.line; line <= fn.endLine; line++) {
+        const match = assigned.exec(lines[line]) ?? parameter.exec(lines[line]);
+        if (match) {
+            const start = lines[line].indexOf(token, match.index);
+            return { line, start, end: start + token.length };
+        }
+    }
+    return undefined;
+}
+
 function definitionOf(parsed: Parsed, token: string, atLine: number): Found | undefined {
     const { kind, lines, functions } = parsed;
     const closure = /^tir#(\d+)$/.exec(token);
@@ -66,6 +82,22 @@ function definitionOf(parsed: Parsed, token: string, atLine: number): Found | un
     if (kind === "ssa") {
         if (/^v\d+$/.test(token)) return search(lines, fn.line, fn.endLine, new RegExp(`\\b(${escaped})\\b(?=\\s*[:=])`));
         if (/^b\d+$/.test(token)) return search(lines, fn.line, fn.endLine, new RegExp(`^\\s*(${escaped})\\(`));
+        return undefined;
+    }
+    if (kind === "clif") {
+        if (/^v\d+$/.test(token)) return clifValueDefinition(lines, fn, token);
+        if (/^block\d+$/.test(token)) return search(lines, fn.line, fn.endLine, new RegExp(`^\\s*(?:@[0-9a-fA-F]+\\s+)?(${escaped})\\b(?=\\(|:)`));
+        if (/^(sig|fn|gv|ss)\d+$/.test(token)) return search(lines, fn.line, fn.endLine, new RegExp(`^\\s*(${escaped})\\s*=`));
+        return undefined;
+    }
+    if (kind === "machine") {
+        const target = /^0x([0-9a-fA-F]+)$/.exec(token);
+        if (!target) return undefined;
+        const wanted = parseInt(target[1], 16);
+        for (let line = fn.line; line <= fn.endLine; line++) {
+            const offset = /^\s+([0-9a-f]{4,})\s/.exec(lines[line]);
+            if (offset && parseInt(offset[1], 16) === wanted) return { line, start: lines[line].indexOf(offset[1]), end: lines[line].indexOf(offset[1]) + offset[1].length };
+        }
         return undefined;
     }
     if (/^#\d+$/.test(token)) return search(lines, fn.line, fn.endLine, new RegExp(`^\\s+(${escaped})\\s`));
@@ -88,9 +120,10 @@ function scopeOf(parsed: Parsed, token: string, atLine: number): [number, number
 
 function predecessors(parsed: Parsed, fn: IrFunction, block: string): string[] {
     const sources: string[] = [];
+    const jump = parsed.kind === "ssa" ? /^\s*(branch|jump|switch)\b/ : /\b(brif|jump|br_table)\b/;
     for (const candidate of fn.blocks) {
         for (let line = candidate.line; line <= candidate.endLine; line++) {
-            if (/^\s*(branch|jump|switch)\b/.test(parsed.lines[line]) && new RegExp(`\\b${block}\\b`).test(parsed.lines[line])) {
+            if (jump.test(parsed.lines[line]) && new RegExp(`\\b${block}\\b`).test(parsed.lines[line]) && line !== candidate.line) {
                 sources.push(candidate.id);
                 break;
             }
@@ -98,6 +131,8 @@ function predecessors(parsed: Parsed, fn: IrFunction, block: string): string[] {
     }
     return sources;
 }
+
+const SUBJECT: Record<IrKind, string> = { ssa: "blocks", bytecode: "sections", machine: "sections", clif: "blocks" };
 
 export class IrLanguageFeatures
     implements
@@ -121,11 +156,11 @@ export class IrLanguageFeatures
             );
             symbol.children = fn.blocks.map((block) => {
                 const text = parsed.lines[block.line];
-                const start = text.search(/\S/);
+                const start = Math.max(0, text.indexOf(block.id));
                 return new vscode.DocumentSymbol(
                     block.id,
                     "",
-                    parsed.kind === "ssa" ? vscode.SymbolKind.Namespace : vscode.SymbolKind.Constant,
+                    parsed.kind === "ssa" || parsed.kind === "clif" ? vscode.SymbolKind.Namespace : vscode.SymbolKind.Constant,
                     new vscode.Range(block.line, 0, block.endLine, parsed.lines[block.endLine].length),
                     new vscode.Range(block.line, start, block.line, start + block.id.length),
                 );
@@ -155,7 +190,7 @@ export class IrLanguageFeatures
         const parsed = parse(document);
         const token = tokenAt(document.lineAt(position.line).text, position.character);
         const scope = token && scopeOf(parsed, token.text, position.line);
-        if (!token || !scope || !/^(tir#\d+|[vbr]\d+|#\d+)$/.test(token.text)) return [];
+        if (!token || !scope || !NAVIGABLE.test(token.text)) return [];
         return occurrences(parsed.lines, scope[0], scope[1], token.text).map((found) => new vscode.Location(document.uri, toRange(found)));
     }
 
@@ -163,7 +198,7 @@ export class IrLanguageFeatures
         const parsed = parse(document);
         const token = tokenAt(document.lineAt(position.line).text, position.character);
         const scope = token && scopeOf(parsed, token.text, position.line);
-        if (!token || !scope || !/^(tir#\d+|[vbr]\d+|#\d+)$/.test(token.text)) return [];
+        if (!token || !scope || !NAVIGABLE.test(token.text)) return [];
         const definition = definitionOf(parsed, token.text, position.line);
         return occurrences(parsed.lines, scope[0], scope[1], token.text).map((found) => {
             const isDefinition = definition?.line === found.line && definition.start === found.start;
@@ -188,20 +223,29 @@ export class IrLanguageFeatures
         if (closure) {
             const target = functionForClosure(parsed.functions, Number(closure[1]));
             if (!target) return undefined;
-            markdown.appendMarkdown(`Function **${target.name}**${target.flags ? ` \`[${target.flags}]\`` : ""}  \n${target.blocks.length} ${parsed.kind === "ssa" ? "blocks" : "sections"}, line ${target.line + 1}`);
+            markdown.appendMarkdown(`Function **${target.name}**${target.flags ? ` \`[${target.flags}]\`` : ""}  \n${target.blocks.length} ${SUBJECT[parsed.kind]}, line ${target.line + 1}`);
             return new vscode.Hover(markdown, range);
         }
 
         const fn = functionAt(parsed.functions, position.line);
         if (!fn) return undefined;
         const definition = definitionOf(parsed, token.text, position.line);
-        if (/^b\d+$/.test(token.text) && parsed.kind === "ssa") {
+        const blockPattern = parsed.kind === "ssa" ? /^b\d+$/ : /^block\d+$/;
+        if (blockPattern.test(token.text) && (parsed.kind === "ssa" || parsed.kind === "clif")) {
             const from = predecessors(parsed, fn, token.text);
             markdown.appendMarkdown(`Block **${token.text}**  \n${from.length ? `reached from ${from.join(", ")}` : "entry block or unreachable"}`);
             return new vscode.Hover(markdown, range);
         }
-        if (definition && /^([vr]\d+|#\d+)$/.test(token.text)) {
-            markdown.appendCodeblock(parsed.lines[definition.line].trim(), parsed.kind === "ssa" ? "vn-ssa" : "vn-bytecode");
+        if (parsed.kind === "machine" && /^0x[0-9a-fA-F]+$/.test(token.text)) {
+            if (!definition) {
+                markdown.appendMarkdown(`Offset **${token.text}** is outside this function (a cold path or the shared exit).`);
+                return new vscode.Hover(markdown, range);
+            }
+            markdown.appendCodeblock(parsed.lines[definition.line].trim(), LANGUAGES.machine);
+            return new vscode.Hover(markdown, range);
+        }
+        if (definition && /^([vr]\d+|#\d+|(?:sig|fn|gv|ss)\d+)$/.test(token.text)) {
+            markdown.appendCodeblock(parsed.lines[definition.line].trim(), LANGUAGES[parsed.kind]);
             return new vscode.Hover(markdown, range);
         }
         return undefined;
@@ -211,7 +255,7 @@ export class IrLanguageFeatures
 export function registerIrLanguageFeatures(): vscode.Disposable {
     const features = new IrLanguageFeatures();
     const registrations: vscode.Disposable[] = [];
-    for (const language of ["vn-ssa", "vn-bytecode"]) {
+    for (const language of Object.values(LANGUAGES)) {
         const selector: vscode.DocumentSelector = { language };
         registrations.push(
             vscode.languages.registerDocumentSymbolProvider(selector, features),

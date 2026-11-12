@@ -40,6 +40,14 @@ export interface CfgData {
 /** Maps the lines of an IR document to the source lines (one based) they were made from. */
 export function mapToSource(kind: IrKind, lines: readonly string[], functions: readonly IrFunction[], cfg?: CfgData): Map<number, number> {
     const map = new Map<number, number>();
+    if (kind === "machine" || kind === "clif") {
+        const annotation = kind === "machine" ? /^\s+[0-9a-f]{4,}\s+(\d+)\s{2}/ : /;\s+line\s+(\d+)\s*$/;
+        lines.forEach((text, line) => {
+            const found = annotation.exec(text);
+            if (found) map.set(line, Number(found[1]));
+        });
+        return map;
+    }
     if (kind === "bytecode") {
         lines.forEach((text, line) => {
             const instruction = /^\s+\d{4}\s+(\d+)\s+[A-Z]/.exec(text);

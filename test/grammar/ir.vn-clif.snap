@@ -1,0 +1,1114 @@
+1: ; Varn Cranelift IR; `@NNNN` is the bytecode offset an instruction was made from
+    "; Varn Cranelift IR; `@NNNN` is the bytecode offset an instruction was made from" comment.line.semicolon.vn-clif
+2: ; 2 function(s): 2 native, 0 interpreted
+    "; 2 function(s): 2 native, 0 interpreted" comment.line.semicolon.vn-clif
+3: 
+4: fn <module> [native, frame aware]
+    "fn" keyword.declaration.function.vn-clif
+    "<module>" entity.name.function.vn-clif
+    "[" punctuation.definition.tag.begin.vn-clif
+    "native, frame aware" storage.modifier.vn-clif
+    "]" punctuation.definition.tag.end.vn-clif
+5:   function u0:0(i64, i64, i64, i64) -> i64, i64 tail {
+    "function" keyword.declaration.function.vn-clif
+    "u0:0" entity.name.function.vn-clif
+    "(" (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ") -> " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    "tail" keyword.other.vn-clif
+    " {" (none)
+6:       ss0 = explicit_slot 32, align = 16
+    "ss0" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "explicit_slot" keyword.other.vn-clif
+    "32" constant.numeric.vn-clif
+    ", " (none)
+    "align" keyword.other.vn-clif
+    " = " (none)
+    "16" constant.numeric.vn-clif
+7:       ss1 = explicit_slot 16, align = 8
+    "ss1" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "explicit_slot" keyword.other.vn-clif
+    "16" constant.numeric.vn-clif
+    ", " (none)
+    "align" keyword.other.vn-clif
+    " = " (none)
+    "8" constant.numeric.vn-clif
+8:       ss2 = explicit_slot 16, align = 16
+    "ss2" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "explicit_slot" keyword.other.vn-clif
+    "16" constant.numeric.vn-clif
+    ", " (none)
+    "align" keyword.other.vn-clif
+    " = " (none)
+    "16" constant.numeric.vn-clif
+9:       ss3 = explicit_slot 16, align = 16
+    "ss3" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "explicit_slot" keyword.other.vn-clif
+    "16" constant.numeric.vn-clif
+    ", " (none)
+    "align" keyword.other.vn-clif
+    " = " (none)
+    "16" constant.numeric.vn-clif
+10:       ss4 = explicit_slot 16, align = 16
+    "ss4" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "explicit_slot" keyword.other.vn-clif
+    "16" constant.numeric.vn-clif
+    ", " (none)
+    "align" keyword.other.vn-clif
+    " = " (none)
+    "16" constant.numeric.vn-clif
+11:       gv0 = symbol userextname1
+    "gv0" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "symbol" keyword.other.vn-clif
+    "userextname1" keyword.other.vn-clif
+12:       gv1 = symbol userextname2
+    "gv1" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "symbol" keyword.other.vn-clif
+    "userextname2" keyword.other.vn-clif
+13:       gv2 = symbol userextname2
+    "gv2" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "symbol" keyword.other.vn-clif
+    "userextname2" keyword.other.vn-clif
+14:       gv3 = symbol userextname3
+    "gv3" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "symbol" keyword.other.vn-clif
+    "userextname3" keyword.other.vn-clif
+15:       gv4 = symbol userextname4
+    "gv4" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "symbol" keyword.other.vn-clif
+    "userextname4" keyword.other.vn-clif
+16:       gv5 = symbol userextname5
+    "gv5" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "symbol" keyword.other.vn-clif
+    "userextname5" keyword.other.vn-clif
+17:       gv6 = symbol userextname6
+    "gv6" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "symbol" keyword.other.vn-clif
+    "userextname6" keyword.other.vn-clif
+18:       gv7 = symbol userextname7
+    "gv7" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "symbol" keyword.other.vn-clif
+    "userextname7" keyword.other.vn-clif
+19:       gv8 = symbol userextname8
+    "gv8" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "symbol" keyword.other.vn-clif
+    "userextname8" keyword.other.vn-clif
+20:       gv9 = symbol userextname9
+    "gv9" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "symbol" keyword.other.vn-clif
+    "userextname9" keyword.other.vn-clif
+21:       sig0 = (i64, i64, i64, i64) -> i64, i64 tail
+    "sig0" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    " (" (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ") -> " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    "tail" keyword.other.vn-clif
+22:       sig1 = (i64, i64, i64, i64, i64, i64) windows_fastcall
+    "sig1" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    " (" (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ") " (none)
+    "windows_fastcall" keyword.other.vn-clif
+23:       sig2 = (i64, i64, i64, i64) windows_fastcall
+    "sig2" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    " (" (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ") " (none)
+    "windows_fastcall" keyword.other.vn-clif
+24:       sig3 = (i64, i64, i64, i64) windows_fastcall
+    "sig3" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    " (" (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ") " (none)
+    "windows_fastcall" keyword.other.vn-clif
+25:       sig4 = (i64, i64, i64, i64, i64) windows_fastcall
+    "sig4" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    " (" (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ") " (none)
+    "windows_fastcall" keyword.other.vn-clif
+26:       sig5 = (i64, i64, i64, i64, i64) windows_fastcall
+    "sig5" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    " (" (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ") " (none)
+    "windows_fastcall" keyword.other.vn-clif
+27:       sig6 = (i64, i64) windows_fastcall
+    "sig6" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    " (" (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ") " (none)
+    "windows_fastcall" keyword.other.vn-clif
+28:       sig7 = (i64, i64, i64, i64, i64, i64) -> i64, i64 tail
+    "sig7" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    " (" (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ") -> " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    "tail" keyword.other.vn-clif
+29:       sig8 = (i64) windows_fastcall
+    "sig8" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    " (" (none)
+    "i64" entity.name.type.vn-clif
+    ") " (none)
+    "windows_fastcall" keyword.other.vn-clif
+30:       sig9 = (i64, i64, i64, i64, i64, i64) -> i64 windows_fastcall
+    "sig9" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    " (" (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ") -> " (none)
+    "i64" entity.name.type.vn-clif
+    "windows_fastcall" keyword.other.vn-clif
+31:       sig10 = (i64 sret, i64, i64, i64, i64) windows_fastcall
+    "sig10" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    " (" (none)
+    "i64" entity.name.type.vn-clif
+    "sret" keyword.other.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ") " (none)
+    "windows_fastcall" keyword.other.vn-clif
+32:       sig11 = (i64, i64) windows_fastcall
+    "sig11" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    " (" (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "i64" entity.name.type.vn-clif
+    ") " (none)
+    "windows_fastcall" keyword.other.vn-clif
+33:       fn0 = colocated u0:0 sig0
+    "fn0" variable.other.declaration.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "colocated" keyword.other.vn-clif
+    " u0:" (none)
+    "0" constant.numeric.vn-clif
+    "sig0" variable.other.declaration.vn-clif
+34:   
+35:                                   block0(v0: i64, v1: i64, v2: i64, v3: i64):
+    "block0" entity.name.label.vn-clif
+    "(" (none)
+    "v0" variable.other.value.vn-clif
+    ": " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "v1" variable.other.value.vn-clif
+    ": " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "v2" variable.other.value.vn-clif
+    ": " (none)
+    "i64" entity.name.type.vn-clif
+    ", " (none)
+    "v3" variable.other.value.vn-clif
+    ": " (none)
+    "i64" entity.name.type.vn-clif
+    "):" (none)
+36:                                       v4 = iconcat v2, v3
+    "v4" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconcat" support.function.opcode.vn-clif
+    "v2" variable.other.value.vn-clif
+    ", " (none)
+    "v3" variable.other.value.vn-clif
+37:                                       v5 = stack_addr.i64 ss0
+    "v5" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "stack_addr" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "ss0" variable.other.declaration.vn-clif
+38:                                       v6 = get_stack_pointer.i64 
+    "v6" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "get_stack_pointer" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+39:                                       v7 = get_frame_pointer.i64 
+    "v7" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "get_frame_pointer" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+40:                                       store notrap aligned v6, v0+728
+    "store" support.function.opcode.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v6" variable.other.value.vn-clif
+    ", " (none)
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "728" constant.numeric.vn-clif
+41:                                       store notrap aligned v7, v0+736
+    "store" support.function.opcode.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v7" variable.other.value.vn-clif
+    ", " (none)
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "736" constant.numeric.vn-clif
+42:                                       v8 = iconst.i64 0
+    "v8" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "0" constant.numeric.vn-clif
+43:                                       store notrap aligned v8, v0+704  ; v8 = 0
+    "store" support.function.opcode.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v8" variable.other.value.vn-clif
+    ", " (none)
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "704" constant.numeric.vn-clif
+    "; v8 = 0" comment.line.semicolon.vn-clif
+44:   @0002                               v9 = iconst.i64 0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v9" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "0" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+45:   @0002                               v10 = iconst.i64 0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v10" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "0" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+46:   @0002                               v11 = iconst.i64 0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v11" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "0" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+47:   @0002                               v12 = iconst.i64 0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v12" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "0" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+48:   @0002                               v13 = iconst.i64 2  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v13" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "2" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+49:   @0002                               store notrap aligned v13, v0+144  ; v13 = 2  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "store" support.function.opcode.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v13" variable.other.value.vn-clif
+    ", " (none)
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "144" constant.numeric.vn-clif
+    "; v13 = 2  ; line 1" comment.line.semicolon.vn-clif
+50:   @0002                               v14 = iconst.i64 0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v14" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "0" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+51:   @0002                               store notrap aligned v14, v0+704  ; v14 = 0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "store" support.function.opcode.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v14" variable.other.value.vn-clif
+    ", " (none)
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "704" constant.numeric.vn-clif
+    "; v14 = 0  ; line 1" comment.line.semicolon.vn-clif
+52:   @0002                               v15 = symbol_value.i64 gv0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v15" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "symbol_value" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "gv0" variable.other.declaration.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+53:   @0002                               call_indirect sig1, v15(v0, v1, v10, v11, v9, v12)  ; v10 = 0, v11 = 0, v9 = 0, v12 = 0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "call_indirect" support.function.opcode.vn-clif
+    "sig1" variable.other.declaration.vn-clif
+    ", " (none)
+    "v15" variable.other.value.vn-clif
+    "(" (none)
+    "v0" variable.other.value.vn-clif
+    ", " (none)
+    "v1" variable.other.value.vn-clif
+    ", " (none)
+    "v10" variable.other.value.vn-clif
+    ", " (none)
+    "v11" variable.other.value.vn-clif
+    ", " (none)
+    "v9" variable.other.value.vn-clif
+    ", " (none)
+    "v12" variable.other.value.vn-clif
+    ")  " (none)
+    "; v10 = 0, v11 = 0, v9 = 0, v12 = 0  ; line 1" comment.line.semicolon.vn-clif
+54:   @0002                               v16 = load.i64 notrap aligned v0+704  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v16" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "load" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "704" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+55:   @0002                               brif v16, block1, block2  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "brif" support.function.opcode.vn-clif
+    "v16" variable.other.value.vn-clif
+    ", " (none)
+    "block1" entity.name.label.vn-clif
+    ", " (none)
+    "block2" entity.name.label.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+56:   
+57:                                   block2:
+    "block2" entity.name.label.vn-clif
+    ":" (none)
+58:   @0002                               v17 = load.i128 notrap aligned v0+640  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v17" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "load" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i128" entity.name.type.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "640" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+59:   @0002                               v18, v19 = isplit v17  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v18, v19" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "isplit" support.function.opcode.vn-clif
+    "v17" variable.other.value.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+60:   @0002                               v21 = iconst.i64 255  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v21" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "255" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+61:   @0002                               v22 = band v18, v21  ; v21 = 255  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v22" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "band" support.function.opcode.vn-clif
+    "v18" variable.other.value.vn-clif
+    ", " (none)
+    "v21" variable.other.value.vn-clif
+    "; v21 = 255  ; line 1" comment.line.semicolon.vn-clif
+62:   @0002                               v23 = iconst.i64 0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v23" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "0" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+63:   @0002                               v24 = icmp eq v22, v23  ; v23 = 0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v24" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "icmp" support.function.opcode.vn-clif
+    "eq" constant.language.vn-clif
+    "v22" variable.other.value.vn-clif
+    ", " (none)
+    "v23" variable.other.value.vn-clif
+    "; v23 = 0  ; line 1" comment.line.semicolon.vn-clif
+64:   @0002                               brif v24, block3, block6  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "brif" support.function.opcode.vn-clif
+    "v24" variable.other.value.vn-clif
+    ", " (none)
+    "block3" entity.name.label.vn-clif
+    ", " (none)
+    "block6" entity.name.label.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+65:   
+66:                                   block6:
+    "block6" entity.name.label.vn-clif
+    ":" (none)
+67:   @0002                               v25 = iconst.i64 4  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v25" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "4" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+68:   @0002                               v26 = icmp.i64 eq v22, v25  ; v25 = 4  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v26" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "icmp" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "eq" constant.language.vn-clif
+    "v22" variable.other.value.vn-clif
+    ", " (none)
+    "v25" variable.other.value.vn-clif
+    "; v25 = 4  ; line 1" comment.line.semicolon.vn-clif
+69:   @0002                               brif v26, block3, block4  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "brif" support.function.opcode.vn-clif
+    "v26" variable.other.value.vn-clif
+    ", " (none)
+    "block3" entity.name.label.vn-clif
+    ", " (none)
+    "block4" entity.name.label.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+70:   
+71:                                   block3:
+    "block3" entity.name.label.vn-clif
+    ":" (none)
+72:   @0002                               v27 = iconcat.i64 v18, v19  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v27" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconcat" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "v18" variable.other.value.vn-clif
+    ", " (none)
+    "v19" variable.other.value.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+73:   @0002                               jump block5(v27)  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "jump" support.function.opcode.vn-clif
+    "block5" entity.name.label.vn-clif
+    "(" (none)
+    "v27" variable.other.value.vn-clif
+    ")  " (none)
+    "; line 1" comment.line.semicolon.vn-clif
+74:   
+75:                                   block4 cold:
+    "block4" support.function.opcode.vn-clif
+    " cold:" (none)
+76:   @0002                               v28 = iconst.i64 22  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v28" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "22" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+77:   @0002                               v29 = iconst.i64 2  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v29" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "2" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+78:   @0002                               store notrap aligned v29, v0+144  ; v29 = 2  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "store" support.function.opcode.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v29" variable.other.value.vn-clif
+    ", " (none)
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "144" constant.numeric.vn-clif
+    "; v29 = 2  ; line 1" comment.line.semicolon.vn-clif
+79:   @0002                               v30 = iconst.i64 0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v30" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "0" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+80:   @0002                               store notrap aligned v30, v0+704  ; v30 = 0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "store" support.function.opcode.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v30" variable.other.value.vn-clif
+    ", " (none)
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "704" constant.numeric.vn-clif
+    "; v30 = 0  ; line 1" comment.line.semicolon.vn-clif
+81:   @0002                               v31 = symbol_value.i64 gv1  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v31" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "symbol_value" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "gv1" variable.other.declaration.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+82:   @0002                               call_indirect sig2, v31(v0, v28, v18, v19)  ; v28 = 22  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "call_indirect" support.function.opcode.vn-clif
+    "sig2" variable.other.declaration.vn-clif
+    ", " (none)
+    "v31" variable.other.value.vn-clif
+    "(" (none)
+    "v0" variable.other.value.vn-clif
+    ", " (none)
+    "v28" variable.other.value.vn-clif
+    ", " (none)
+    "v18" variable.other.value.vn-clif
+    ", " (none)
+    "v19" variable.other.value.vn-clif
+    ")  " (none)
+    "; v28 = 22  ; line 1" comment.line.semicolon.vn-clif
+83:   @0002                               v32 = load.i64 notrap aligned v0+704  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v32" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "load" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "704" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+84:   @0002                               brif v32, block1, block7  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "brif" support.function.opcode.vn-clif
+    "v32" variable.other.value.vn-clif
+    ", " (none)
+    "block1" entity.name.label.vn-clif
+    ", " (none)
+    "block7" entity.name.label.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+85:   
+86:                                   block7:
+    "block7" entity.name.label.vn-clif
+    ":" (none)
+87:   @0002                               v33 = load.i128 notrap aligned v0+640  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v33" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "load" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i128" entity.name.type.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "640" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+88:   @0002                               jump block5(v33)  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "jump" support.function.opcode.vn-clif
+    "block5" entity.name.label.vn-clif
+    "(" (none)
+    "v33" variable.other.value.vn-clif
+    ")  " (none)
+    "; line 1" comment.line.semicolon.vn-clif
+89:   
+90:                                   block5(v20: i128):
+    "block5" entity.name.label.vn-clif
+    "(" (none)
+    "v20" variable.other.value.vn-clif
+    ": " (none)
+    "i128" entity.name.type.vn-clif
+    "):" (none)
+91:   @0002                               v34 = iconst.i64 0  ; line 1
+    "@0002" constant.other.srcloc.vn-clif
+    "v34" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "0" constant.numeric.vn-clif
+    "; line 1" comment.line.semicolon.vn-clif
+92:   @0005                               v35 = load.i64 notrap aligned v0+160  ; line 5
+    "@0005" constant.other.srcloc.vn-clif
+    "v35" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "load" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "160" constant.numeric.vn-clif
+    "; line 5" comment.line.semicolon.vn-clif
+93:   @0005                               v36 = load.i64 notrap aligned v35+24  ; line 5
+    "@0005" constant.other.srcloc.vn-clif
+    "v36" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "load" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v35" variable.other.value.vn-clif
+    "+" (none)
+    "24" constant.numeric.vn-clif
+    "; line 5" comment.line.semicolon.vn-clif
+94:   @0005                               v37 = iconst.i64 1  ; line 5
+    "@0005" constant.other.srcloc.vn-clif
+    "v37" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "1" constant.numeric.vn-clif
+    "; line 5" comment.line.semicolon.vn-clif
+95:   @0005                               v38 = load.i32 notrap aligned v1+64  ; line 5
+    "@0005" constant.other.srcloc.vn-clif
+    "v38" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "load" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i32" entity.name.type.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v1" variable.other.value.vn-clif
+    "+" (none)
+    "64" constant.numeric.vn-clif
+    "; line 5" comment.line.semicolon.vn-clif
+96:   @0005                               v39 = uextend.i64 v38  ; line 5
+    "@0005" constant.other.srcloc.vn-clif
+    "v39" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "uextend" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "v38" variable.other.value.vn-clif
+    "; line 5" comment.line.semicolon.vn-clif
+97:   @0005                               v40 = iadd v39, v37  ; v37 = 1  ; line 5
+    "@0005" constant.other.srcloc.vn-clif
+    "v40" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iadd" support.function.opcode.vn-clif
+    "v39" variable.other.value.vn-clif
+    ", " (none)
+    "v37" variable.other.value.vn-clif
+    "; v37 = 1  ; line 5" comment.line.semicolon.vn-clif
+98:   @0005                               v41 = iconst.i64 16  ; line 5
+    "@0005" constant.other.srcloc.vn-clif
+    "v41" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "16" constant.numeric.vn-clif
+    "; line 5" comment.line.semicolon.vn-clif
+99:   @0005                               v42 = imul v40, v41  ; v41 = 16  ; line 5
+    "@0005" constant.other.srcloc.vn-clif
+    "v42" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "imul" support.function.opcode.vn-clif
+    "v40" variable.other.value.vn-clif
+    ", " (none)
+    "v41" variable.other.value.vn-clif
+    "; v41 = 16  ; line 5" comment.line.semicolon.vn-clif
+100:   @0005                               v43 = iadd v36, v42  ; line 5
+    "@0005" constant.other.srcloc.vn-clif
+    "v43" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iadd" support.function.opcode.vn-clif
+    "v36" variable.other.value.vn-clif
+    ", " (none)
+    "v42" variable.other.value.vn-clif
+    "; line 5" comment.line.semicolon.vn-clif
+101:   @0005                               store notrap aligned v20, v43  ; line 5
+    "@0005" constant.other.srcloc.vn-clif
+    "store" support.function.opcode.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v20" variable.other.value.vn-clif
+    ", " (none)
+    "v43" variable.other.value.vn-clif
+    "; line 5" comment.line.semicolon.vn-clif
+102:   @0007                               v44 = load.i64 notrap aligned v0+160  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v44" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "load" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "160" constant.numeric.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+103:   @0007                               v45 = load.i64 notrap aligned v44+24  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v45" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "load" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v44" variable.other.value.vn-clif
+    "+" (none)
+    "24" constant.numeric.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+104:   @0007                               v46 = iconst.i64 0  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v46" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "0" constant.numeric.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+105:   @0007                               v47 = iconst.i64 16  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v47" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "16" constant.numeric.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+106:   @0007                               v48 = imul v46, v47  ; v46 = 0, v47 = 16  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v48" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "imul" support.function.opcode.vn-clif
+    "v46" variable.other.value.vn-clif
+    ", " (none)
+    "v47" variable.other.value.vn-clif
+    "; v46 = 0, v47 = 16  ; line 2" comment.line.semicolon.vn-clif
+107:   @0007                               v49 = iadd v45, v48  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v49" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iadd" support.function.opcode.vn-clif
+    "v45" variable.other.value.vn-clif
+    ", " (none)
+    "v48" variable.other.value.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+108:   @0007                               v50 = load.i128 notrap aligned v49  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v50" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "load" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i128" entity.name.type.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v49" variable.other.value.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+109:   @0007                               v51, v52 = isplit v50  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v51, v52" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "isplit" support.function.opcode.vn-clif
+    "v50" variable.other.value.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+110:   @0007                               v54 = iconst.i64 255  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v54" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "255" constant.numeric.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+111:   @0007                               v55 = band v51, v54  ; v54 = 255  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v55" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "band" support.function.opcode.vn-clif
+    "v51" variable.other.value.vn-clif
+    ", " (none)
+    "v54" variable.other.value.vn-clif
+    "; v54 = 255  ; line 2" comment.line.semicolon.vn-clif
+112:   @0007                               v56 = iconst.i64 0  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v56" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "0" constant.numeric.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+113:   @0007                               v57 = icmp eq v55, v56  ; v56 = 0  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v57" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "icmp" support.function.opcode.vn-clif
+    "eq" constant.language.vn-clif
+    "v55" variable.other.value.vn-clif
+    ", " (none)
+    "v56" variable.other.value.vn-clif
+    "; v56 = 0  ; line 2" comment.line.semicolon.vn-clif
+114:   @0007                               brif v57, block8, block11  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "brif" support.function.opcode.vn-clif
+    "v57" variable.other.value.vn-clif
+    ", " (none)
+    "block8" entity.name.label.vn-clif
+    ", " (none)
+    "block11" entity.name.label.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+115:   
+116:                                   block11:
+    "block11" entity.name.label.vn-clif
+    ":" (none)
+117:   @0007                               v58 = iconst.i64 4  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v58" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "4" constant.numeric.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+118:   @0007                               v59 = icmp.i64 eq v55, v58  ; v58 = 4  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v59" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "icmp" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "eq" constant.language.vn-clif
+    "v55" variable.other.value.vn-clif
+    ", " (none)
+    "v58" variable.other.value.vn-clif
+    "; v58 = 4  ; line 2" comment.line.semicolon.vn-clif
+119:   @0007                               brif v59, block8, block9  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "brif" support.function.opcode.vn-clif
+    "v59" variable.other.value.vn-clif
+    ", " (none)
+    "block8" entity.name.label.vn-clif
+    ", " (none)
+    "block9" entity.name.label.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+120:   
+121:                                   block8:
+    "block8" entity.name.label.vn-clif
+    ":" (none)
+122:   @0007                               v60 = iconcat.i64 v51, v52  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v60" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconcat" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "v51" variable.other.value.vn-clif
+    ", " (none)
+    "v52" variable.other.value.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+123:   @0007                               jump block10(v60)  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "jump" support.function.opcode.vn-clif
+    "block10" entity.name.label.vn-clif
+    "(" (none)
+    "v60" variable.other.value.vn-clif
+    ")  " (none)
+    "; line 2" comment.line.semicolon.vn-clif
+124:   
+125:                                   block9 cold:
+    "block9" support.function.opcode.vn-clif
+    " cold:" (none)
+126:   @0007                               v61 = iconst.i64 22  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v61" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "22" constant.numeric.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+127:   @0007                               v62 = iconst.i64 7  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v62" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "7" constant.numeric.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+128:   @0007                               store notrap aligned v62, v0+144  ; v62 = 7  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "store" support.function.opcode.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v62" variable.other.value.vn-clif
+    ", " (none)
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "144" constant.numeric.vn-clif
+    "; v62 = 7  ; line 2" comment.line.semicolon.vn-clif
+129:   @0007                               v63 = iconst.i64 0  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "v63" variable.other.definition.vn-clif
+    "=" keyword.operator.assignment.vn-clif
+    "iconst" support.function.opcode.vn-clif
+    "." punctuation.separator.vn-clif
+    "i64" entity.name.type.vn-clif
+    "0" constant.numeric.vn-clif
+    "; line 2" comment.line.semicolon.vn-clif
+130:   @0007                               store notrap aligned v63, v0+704  ; v63 = 0  ; line 2
+    "@0007" constant.other.srcloc.vn-clif
+    "store" support.function.opcode.vn-clif
+    "notrap" keyword.other.vn-clif
+    "aligned" keyword.other.vn-clif
+    "v63" variable.other.value.vn-clif
+    ", " (none)
+    "v0" variable.other.value.vn-clif
+    "+" (none)
+    "704" constant.numeric.vn-clif
+    "; v63 = 0  ; line 2" comment.line.semicolon.vn-clif
+131: 

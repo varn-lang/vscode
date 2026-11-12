@@ -302,6 +302,8 @@ export class ExtensionManager {
             registerCmd("vn.buildFile", (uri?: CommandTarget) => runBuild(ctx, uri)),
             registerCmd("vn.showBytecode", (uri?: CommandTarget) => showIr("bytecode", uri)),
             registerCmd("vn.showSSA", (uri?: CommandTarget) => showIr("ssa", uri)),
+            registerCmd("vn.showMachineCode", (uri?: CommandTarget) => showIr("machine", uri)),
+            registerCmd("vn.showClif", (uri?: CommandTarget) => showIr("clif", uri)),
             registerCmd("vn.diffBytecode", (uri?: CommandTarget) => diffBytecode(uri)),
             registerCmd("vn.showAst", (uri?: CommandTarget) => runWithDebugPhase(ctx, uri, ["ast"], "AST")),
             registerCmd("vn.showTokens", (uri?: CommandTarget) => runWithDebugPhase(ctx, uri, ["tokens"], "Tokens")),

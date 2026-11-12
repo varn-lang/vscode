@@ -52,6 +52,8 @@ function listFiles(dir) {
     let aligned = 0;
     let bytecodeLines = 0;
     let bytecodeMapped = 0;
+    const nativeInstructions = { machine: 0, clif: 0 };
+    const nativeMapped = { machine: 0, clif: 0 };
     for (const file of listFiles(corpus).slice(0, limit)) {
         const uri = "file:///" + file.split(path.sep).join("/");
         rpc.notify("textDocument/didOpen", { textDocument: { uri, languageId: "vn", version: 1, text: fs.readFileSync(file, "utf8") } });
@@ -99,11 +101,31 @@ function listFiles(dir) {
         const instructions = bcLines.filter((line) => /^\s+\d{4}\s+\d+\s+[A-Z]/.test(line)).length;
         bytecodeLines += instructions;
         bytecodeMapped += bcMap.size;
+
+        for (const [kind, command] of [["machine", "vn.showMachineCode"], ["clif", "vn.showClif"]]) {
+            const text = (await rpc.request("workspace/executeCommand", { command, arguments: [uri] })).result;
+            if (typeof text !== "string") {
+                problems.push(`${name}: ${command} returned nothing`);
+                continue;
+            }
+            const nativeLines = text.split(/\r?\n/);
+            const nativeFunctions = parseIr(kind, nativeLines);
+            const nativeHeaders = nativeLines.filter((line) => line.startsWith("fn ")).length;
+            if (nativeHeaders !== nativeFunctions.length) problems.push(`${name}: the ${kind} document has ${nativeHeaders} functions, the parser found ${nativeFunctions.length}`);
+            const nativeMap = mapToSource(kind, nativeLines, nativeFunctions);
+            const pattern = kind === "machine" ? /^\s+[0-9a-f]{4,}\s+(\d+|-)\s{2}/ : /^\s*@[0-9a-fA-F]{4}\s/;
+            nativeInstructions[kind] += nativeLines.filter((line) => pattern.test(line)).length;
+            nativeMapped[kind] += nativeMap.size;
+        }
         rpc.notify("textDocument/didClose", { textDocument: { uri } });
     }
     rpc.proc.kill();
     const percent = blocks === 0 ? 0 : (aligned / blocks) * 100;
     console.log(`files=${files} functions=${functions} blocks=${blocks}: ${aligned} aligned with the source (${percent.toFixed(1)}%); bytecode instructions mapped ${bytecodeMapped}/${bytecodeLines}`);
+    for (const kind of ["machine", "clif"]) {
+        const share = nativeInstructions[kind] === 0 ? 0 : (nativeMapped[kind] / nativeInstructions[kind]) * 100;
+        console.log(`${kind}: ${nativeMapped[kind]} of ${nativeInstructions[kind]} instructions carry a source line (${share.toFixed(1)}%)`);
+    }
     for (const problem of problems.slice(0, examples)) console.log("  " + problem);
     if (problems.length > examples) console.log(`  ... ${problems.length - examples} more`);
     if (percent < minimum || bytecodeMapped !== bytecodeLines) process.exit(1);

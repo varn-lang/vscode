@@ -1,0 +1,8 @@
+function pick(n: int): int {
+    if (n < 0) {
+        return 0 - n;
+    }
+    return n;
+}
+
+print(pick(3));

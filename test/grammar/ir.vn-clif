@@ -1,0 +1,130 @@
+; Varn Cranelift IR; `@NNNN` is the bytecode offset an instruction was made from
+; 2 function(s): 2 native, 0 interpreted
+
+fn <module> [native, frame aware]
+  function u0:0(i64, i64, i64, i64) -> i64, i64 tail {
+      ss0 = explicit_slot 32, align = 16
+      ss1 = explicit_slot 16, align = 8
+      ss2 = explicit_slot 16, align = 16
+      ss3 = explicit_slot 16, align = 16
+      ss4 = explicit_slot 16, align = 16
+      gv0 = symbol userextname1
+      gv1 = symbol userextname2
+      gv2 = symbol userextname2
+      gv3 = symbol userextname3
+      gv4 = symbol userextname4
+      gv5 = symbol userextname5
+      gv6 = symbol userextname6
+      gv7 = symbol userextname7
+      gv8 = symbol userextname8
+      gv9 = symbol userextname9
+      sig0 = (i64, i64, i64, i64) -> i64, i64 tail
+      sig1 = (i64, i64, i64, i64, i64, i64) windows_fastcall
+      sig2 = (i64, i64, i64, i64) windows_fastcall
+      sig3 = (i64, i64, i64, i64) windows_fastcall
+      sig4 = (i64, i64, i64, i64, i64) windows_fastcall
+      sig5 = (i64, i64, i64, i64, i64) windows_fastcall
+      sig6 = (i64, i64) windows_fastcall
+      sig7 = (i64, i64, i64, i64, i64, i64) -> i64, i64 tail
+      sig8 = (i64) windows_fastcall
+      sig9 = (i64, i64, i64, i64, i64, i64) -> i64 windows_fastcall
+      sig10 = (i64 sret, i64, i64, i64, i64) windows_fastcall
+      sig11 = (i64, i64) windows_fastcall
+      fn0 = colocated u0:0 sig0
+  
+                                  block0(v0: i64, v1: i64, v2: i64, v3: i64):
+                                      v4 = iconcat v2, v3
+                                      v5 = stack_addr.i64 ss0
+                                      v6 = get_stack_pointer.i64 
+                                      v7 = get_frame_pointer.i64 
+                                      store notrap aligned v6, v0+728
+                                      store notrap aligned v7, v0+736
+                                      v8 = iconst.i64 0
+                                      store notrap aligned v8, v0+704  ; v8 = 0
+  @0002                               v9 = iconst.i64 0  ; line 1
+  @0002                               v10 = iconst.i64 0  ; line 1
+  @0002                               v11 = iconst.i64 0  ; line 1
+  @0002                               v12 = iconst.i64 0  ; line 1
+  @0002                               v13 = iconst.i64 2  ; line 1
+  @0002                               store notrap aligned v13, v0+144  ; v13 = 2  ; line 1
+  @0002                               v14 = iconst.i64 0  ; line 1
+  @0002                               store notrap aligned v14, v0+704  ; v14 = 0  ; line 1
+  @0002                               v15 = symbol_value.i64 gv0  ; line 1
+  @0002                               call_indirect sig1, v15(v0, v1, v10, v11, v9, v12)  ; v10 = 0, v11 = 0, v9 = 0, v12 = 0  ; line 1
+  @0002                               v16 = load.i64 notrap aligned v0+704  ; line 1
+  @0002                               brif v16, block1, block2  ; line 1
+  
+                                  block2:
+  @0002                               v17 = load.i128 notrap aligned v0+640  ; line 1
+  @0002                               v18, v19 = isplit v17  ; line 1
+  @0002                               v21 = iconst.i64 255  ; line 1
+  @0002                               v22 = band v18, v21  ; v21 = 255  ; line 1
+  @0002                               v23 = iconst.i64 0  ; line 1
+  @0002                               v24 = icmp eq v22, v23  ; v23 = 0  ; line 1
+  @0002                               brif v24, block3, block6  ; line 1
+  
+                                  block6:
+  @0002                               v25 = iconst.i64 4  ; line 1
+  @0002                               v26 = icmp.i64 eq v22, v25  ; v25 = 4  ; line 1
+  @0002                               brif v26, block3, block4  ; line 1
+  
+                                  block3:
+  @0002                               v27 = iconcat.i64 v18, v19  ; line 1
+  @0002                               jump block5(v27)  ; line 1
+  
+                                  block4 cold:
+  @0002                               v28 = iconst.i64 22  ; line 1
+  @0002                               v29 = iconst.i64 2  ; line 1
+  @0002                               store notrap aligned v29, v0+144  ; v29 = 2  ; line 1
+  @0002                               v30 = iconst.i64 0  ; line 1
+  @0002                               store notrap aligned v30, v0+704  ; v30 = 0  ; line 1
+  @0002                               v31 = symbol_value.i64 gv1  ; line 1
+  @0002                               call_indirect sig2, v31(v0, v28, v18, v19)  ; v28 = 22  ; line 1
+  @0002                               v32 = load.i64 notrap aligned v0+704  ; line 1
+  @0002                               brif v32, block1, block7  ; line 1
+  
+                                  block7:
+  @0002                               v33 = load.i128 notrap aligned v0+640  ; line 1
+  @0002                               jump block5(v33)  ; line 1
+  
+                                  block5(v20: i128):
+  @0002                               v34 = iconst.i64 0  ; line 1
+  @0005                               v35 = load.i64 notrap aligned v0+160  ; line 5
+  @0005                               v36 = load.i64 notrap aligned v35+24  ; line 5
+  @0005                               v37 = iconst.i64 1  ; line 5
+  @0005                               v38 = load.i32 notrap aligned v1+64  ; line 5
+  @0005                               v39 = uextend.i64 v38  ; line 5
+  @0005                               v40 = iadd v39, v37  ; v37 = 1  ; line 5
+  @0005                               v41 = iconst.i64 16  ; line 5
+  @0005                               v42 = imul v40, v41  ; v41 = 16  ; line 5
+  @0005                               v43 = iadd v36, v42  ; line 5
+  @0005                               store notrap aligned v20, v43  ; line 5
+  @0007                               v44 = load.i64 notrap aligned v0+160  ; line 2
+  @0007                               v45 = load.i64 notrap aligned v44+24  ; line 2
+  @0007                               v46 = iconst.i64 0  ; line 2
+  @0007                               v47 = iconst.i64 16  ; line 2
+  @0007                               v48 = imul v46, v47  ; v46 = 0, v47 = 16  ; line 2
+  @0007                               v49 = iadd v45, v48  ; line 2
+  @0007                               v50 = load.i128 notrap aligned v49  ; line 2
+  @0007                               v51, v52 = isplit v50  ; line 2
+  @0007                               v54 = iconst.i64 255  ; line 2
+  @0007                               v55 = band v51, v54  ; v54 = 255  ; line 2
+  @0007                               v56 = iconst.i64 0  ; line 2
+  @0007                               v57 = icmp eq v55, v56  ; v56 = 0  ; line 2
+  @0007                               brif v57, block8, block11  ; line 2
+  
+                                  block11:
+  @0007                               v58 = iconst.i64 4  ; line 2
+  @0007                               v59 = icmp.i64 eq v55, v58  ; v58 = 4  ; line 2
+  @0007                               brif v59, block8, block9  ; line 2
+  
+                                  block8:
+  @0007                               v60 = iconcat.i64 v51, v52  ; line 2
+  @0007                               jump block10(v60)  ; line 2
+  
+                                  block9 cold:
+  @0007                               v61 = iconst.i64 22  ; line 2
+  @0007                               v62 = iconst.i64 7  ; line 2
+  @0007                               store notrap aligned v62, v0+144  ; v62 = 7  ; line 2
+  @0007                               v63 = iconst.i64 0  ; line 2
+  @0007                               store notrap aligned v63, v0+704  ; v63 = 0  ; line 2

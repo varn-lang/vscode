@@ -1,0 +1,149 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "Varn Cranelift IR",
+	"scopeName": "source.vn-clif",
+	"patterns": [
+		{
+			"include": "#comment"
+		},
+		{
+			"include": "#function-header"
+		},
+		{
+			"include": "#clif-function"
+		},
+		{
+			"include": "#block-label"
+		},
+		{
+			"include": "#declaration"
+		},
+		{
+			"include": "#statement"
+		},
+		{
+			"include": "#expression"
+		}
+	],
+	"repository": {
+		"comment": {
+			"match": ";.*$",
+			"name": "comment.line.semicolon.vn-clif"
+		},
+		"function-header": {
+			"match": "^(fn)\\s+(<[^>]+>|.+?)\\s+(\\[)([^\\]]*)(\\])\\s*$",
+			"captures": {
+				"1": {
+					"name": "keyword.declaration.function.vn-clif"
+				},
+				"2": {
+					"name": "entity.name.function.vn-clif"
+				},
+				"3": {
+					"name": "punctuation.definition.tag.begin.vn-clif"
+				},
+				"4": {
+					"name": "storage.modifier.vn-clif"
+				},
+				"5": {
+					"name": "punctuation.definition.tag.end.vn-clif"
+				}
+			}
+		},
+		"clif-function": {
+			"match": "^\\s*(function)\\s+(u\\d+:\\d+)",
+			"captures": {
+				"1": {
+					"name": "keyword.declaration.function.vn-clif"
+				},
+				"2": {
+					"name": "entity.name.function.vn-clif"
+				}
+			}
+		},
+		"block-label": {
+			"match": "^\\s*(?:(@[0-9a-fA-F]+)\\s+)?(block\\d+)(?=\\(|:)",
+			"captures": {
+				"1": {
+					"name": "constant.other.srcloc.vn-clif"
+				},
+				"2": {
+					"name": "entity.name.label.vn-clif"
+				}
+			}
+		},
+		"declaration": {
+			"match": "^\\s*((?:ss|gv|sig|fn)\\d+)\\s*(=)",
+			"captures": {
+				"1": {
+					"name": "variable.other.declaration.vn-clif"
+				},
+				"2": {
+					"name": "keyword.operator.assignment.vn-clif"
+				}
+			}
+		},
+		"statement": {
+			"match": "^\\s*(?:(@[0-9a-fA-F]+)\\s+)?(?:(v\\d+(?:\\s*,\\s*v\\d+)*)\\s*(=)\\s*)?([a-z_][a-z0-9_]*)(?:(\\.)([if][0-9]+|r[0-9]+))?",
+			"captures": {
+				"1": {
+					"name": "constant.other.srcloc.vn-clif"
+				},
+				"2": {
+					"name": "variable.other.definition.vn-clif"
+				},
+				"3": {
+					"name": "keyword.operator.assignment.vn-clif"
+				},
+				"4": {
+					"name": "support.function.opcode.vn-clif"
+				},
+				"5": {
+					"name": "punctuation.separator.vn-clif"
+				},
+				"6": {
+					"name": "entity.name.type.vn-clif"
+				}
+			}
+		},
+		"expression": {
+			"patterns": [
+				{
+					"include": "#comment"
+				},
+				{
+					"match": "\\b(?:v\\d+)\\b",
+					"name": "variable.other.value.vn-clif"
+				},
+				{
+					"match": "\\b(?:block\\d+)\\b",
+					"name": "entity.name.label.vn-clif"
+				},
+				{
+					"match": "\\b(?:ss|gv|sig|fn)\\d+\\b",
+					"name": "variable.other.declaration.vn-clif"
+				},
+				{
+					"match": "\\b(?:[if](?:8|16|32|64|128)(?:x[0-9]+)?|r64)\\b",
+					"name": "entity.name.type.vn-clif"
+				},
+				{
+					"match": "\\b(?:notrap|aligned|readonly|little|big|trusted|tail|windows_fastcall|system_v|sret|colocated|explicit_slot|align|symbol|userextname\\d+)\\b",
+					"name": "keyword.other.vn-clif"
+				},
+				{
+					"match": "\\b(?:eq|ne|slt|sle|sgt|sge|ult|ule|ugt|uge|ofcond)\\b",
+					"name": "constant.language.vn-clif"
+				},
+				{
+					"match": "-?\\b0x[0-9a-fA-F]+\\b",
+					"name": "constant.numeric.hex.vn-clif"
+				},
+				{
+					"match": "-?\\b\\d+\\b",
+					"name": "constant.numeric.vn-clif"
+				}
+			]
+		}
+	}
+}

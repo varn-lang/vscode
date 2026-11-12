@@ -1,0 +1,1071 @@
+1: ; Varn machine code made by Cranelift for x86-64, Intel syntax
+    "; Varn machine code made by Cranelift for x86-64, Intel syntax" comment.line.semicolon.vn-asm
+2: ; 2 function(s): 2 native, 0 interpreted
+    "; 2 function(s): 2 native, 0 interpreted" comment.line.semicolon.vn-asm
+3: 
+4: fn <module> [native, frame aware]
+    "fn" keyword.declaration.function.vn-asm
+    "<module>" entity.name.function.vn-asm
+    "[" punctuation.definition.tag.begin.vn-asm
+    "native, frame aware" storage.modifier.vn-asm
+    "]" punctuation.definition.tag.end.vn-asm
+5:   ; frame aware: alloc
+    "; frame aware: alloc" comment.line.semicolon.vn-asm
+6:   ; frame aware: boxed
+    "; frame aware: boxed" comment.line.semicolon.vn-asm
+7:   ; function body
+    "; function body" comment.line.semicolon.vn-asm
+8:     0000     -  push rbp
+    "0000" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "push" support.function.mnemonic.vn-asm
+    "rbp" variable.other.register.vn-asm
+9:     0001     -  mov rbp,rsp
+    "0001" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rbp" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rsp" variable.other.register.vn-asm
+10:     0004     -  sub rsp,0xd0
+    "0004" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "sub" support.function.mnemonic.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "0xd0" constant.numeric.hex.vn-asm
+11:     000b     -  mov [rsp+0xa0],rbx
+    "000b" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0xa0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "rbx" variable.other.register.vn-asm
+12:     0013     -  mov [rsp+0xa8],r12
+    "0013" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0xa8" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "r12" variable.other.register.vn-asm
+13:     001b     -  mov [rsp+0xb0],r13
+    "001b" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0xb0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "r13" variable.other.register.vn-asm
+14:     0023     -  mov [rsp+0xb8],r14
+    "0023" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0xb8" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "r14" variable.other.register.vn-asm
+15:     002b     -  mov [rsp+0xc0],r15
+    "002b" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0xc0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "r15" variable.other.register.vn-asm
+16:     0033     -  mov rbx,rsp
+    "0033" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rbx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rsp" variable.other.register.vn-asm
+17:     0036     -  mov [rdi+0x2d8],rbx
+    "0036" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x2d8" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "rbx" variable.other.register.vn-asm
+18:     003d     -  mov r12,rbp
+    "003d" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r12" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rbp" variable.other.register.vn-asm
+19:     0040     -  mov [rdi+0x2e0],r12
+    "0040" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x2e0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "r12" variable.other.register.vn-asm
+20:     0047     -  xor r9,r9
+    "0047" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "xor" support.function.mnemonic.vn-asm
+    "r9" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "r9" variable.other.register.vn-asm
+21:     004a     -  mov qword ptr [rdi+0x2c0],0
+    "004a" constant.numeric.address.vn-asm
+    "-" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "qword ptr" storage.type.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x2c0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "0" constant.numeric.vn-asm
+22:     0055     1  mov qword ptr [rdi+0x90],2
+    "0055" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "qword ptr" storage.type.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x90" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "2" constant.numeric.vn-asm
+23:     0060     1  mov qword ptr [rdi+0x2c0],0
+    "0060" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "qword ptr" storage.type.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x2c0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "0" constant.numeric.vn-asm
+24:     006b     1  mov r10,0
+    "006b" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r10" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "0" constant.numeric.vn-asm
+25:     0075     1  mov [rsp+0x20],r9
+    "0075" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x20" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "r9" variable.other.register.vn-asm
+26:     007a     1  mov [rsp+0x28],r9
+    "007a" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x28" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "r9" variable.other.register.vn-asm
+27:     007f     1  mov rcx,rdi
+    "007f" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rcx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rdi" variable.other.register.vn-asm
+28:     0082     1  mov rdx,rsi
+    "0082" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rdx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rsi" variable.other.register.vn-asm
+29:     0085     1  mov r8,r9
+    "0085" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r8" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "r9" variable.other.register.vn-asm
+30:     0088     1  call r10
+    "0088" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "call" keyword.control.vn-asm
+    "r10" variable.other.register.vn-asm
+31:     008b     1  mov r8,[rdi+0x2c0]
+    "008b" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r8" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x2c0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+32:     0092     1  test r8,r8
+    "0092" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "test" support.function.mnemonic.vn-asm
+    "r8" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "r8" variable.other.register.vn-asm
+33:     0095     1  jne 0x478
+    "0095" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "jne" keyword.control.vn-asm
+    "0x478" constant.numeric.hex.vn-asm
+34:     009b     1  mov r8,[rdi+0x280]
+    "009b" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r8" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x280" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+35:     00a2     1  mov r9,[rdi+0x288]
+    "00a2" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r9" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x288" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+36:     00a9     1  test r8,0xff
+    "00a9" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "test" support.function.mnemonic.vn-asm
+    "r8" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "0xff" constant.numeric.hex.vn-asm
+37:     00b0     1  je 0xdd
+    "00b0" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "je" keyword.control.vn-asm
+    "0xdd" constant.numeric.hex.vn-asm
+38:     00b6     1  mov r11,r8
+    "00b6" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r11" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "r8" variable.other.register.vn-asm
+39:     00b9     1  and r11,0xff
+    "00b9" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "and" support.function.mnemonic.vn-asm
+    "r11" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "0xff" constant.numeric.hex.vn-asm
+40:     00c0     1  cmp r11,4
+    "00c0" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "cmp" support.function.mnemonic.vn-asm
+    "r11" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "4" constant.numeric.vn-asm
+41:     00c4     1  jne 0x4b2
+    "00c4" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "jne" keyword.control.vn-asm
+    "0x4b2" constant.numeric.hex.vn-asm
+42:     00ca     1  jmp 0xdd
+    "00ca" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "jmp" keyword.control.vn-asm
+    "0xdd" constant.numeric.hex.vn-asm
+43:     00cf     1  mov r8,[rdi+0x280]
+    "00cf" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r8" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x280" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+44:     00d6     1  mov r9,[rdi+0x288]
+    "00d6" constant.numeric.address.vn-asm
+    "1" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r9" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x288" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+45:     00dd     5  mov rax,[rdi+0xa0]
+    "00dd" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0xa0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+46:     00e4     5  mov rax,[rax+0x18]
+    "00e4" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rax" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x18" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+47:     00e8     5  mov ecx,[rsi+0x40]
+    "00e8" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "ecx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x40" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+48:     00eb     5  add rcx,1
+    "00eb" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "add" support.function.mnemonic.vn-asm
+    "rcx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "1" constant.numeric.vn-asm
+49:     00f2     5  shl rcx,4
+    "00f2" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "shl" support.function.mnemonic.vn-asm
+    "rcx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "4" constant.numeric.vn-asm
+50:     00f6     5  mov [rax+rcx],r8
+    "00f6" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rax" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "rcx" variable.other.register.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "r8" variable.other.register.vn-asm
+51:     00fa     5  mov [rax+rcx+8],r9
+    "00fa" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rax" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "rcx" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "8" constant.numeric.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "r9" variable.other.register.vn-asm
+52:     00ff     2  mov rax,[rdi+0xa0]
+    "00ff" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0xa0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+53:     0106     2  mov rax,[rax+0x18]
+    "0106" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rax" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x18" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+54:     010a     2  mov r8,[rax]
+    "010a" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r8" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rax" variable.other.register.vn-asm
+    "]" keyword.operator.vn-asm
+55:     010d     2  mov r9,[rax+8]
+    "010d" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r9" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rax" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "8" constant.numeric.vn-asm
+    "]" keyword.operator.vn-asm
+56:     0111     2  mov rax,r8
+    "0111" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "r8" variable.other.register.vn-asm
+57:     0114     2  and rax,0xff
+    "0114" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "and" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "0xff" constant.numeric.hex.vn-asm
+58:     011a     2  test r8,0xff
+    "011a" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "test" support.function.mnemonic.vn-asm
+    "r8" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "0xff" constant.numeric.hex.vn-asm
+59:     0121     2  je 0x144
+    "0121" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "je" keyword.control.vn-asm
+    "0x144" constant.numeric.hex.vn-asm
+60:     0127     2  cmp rax,4
+    "0127" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "cmp" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "4" constant.numeric.vn-asm
+61:     012b     2  jne 0x4f1
+    "012b" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "jne" keyword.control.vn-asm
+    "0x4f1" constant.numeric.hex.vn-asm
+62:     0131     2  jmp 0x144
+    "0131" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "jmp" keyword.control.vn-asm
+    "0x144" constant.numeric.hex.vn-asm
+63:     0136     2  mov r8,[rdi+0x280]
+    "0136" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r8" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x280" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+64:     013d     2  mov r9,[rdi+0x288]
+    "013d" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r9" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x288" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+65:     0144     2  mov [rsp+0x80],r8
+    "0144" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x80" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "r8" variable.other.register.vn-asm
+66:     014c     2  mov [rsp+0x88],r9
+    "014c" constant.numeric.address.vn-asm
+    "2" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x88" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "r9" variable.other.register.vn-asm
+67:     0154     5  mov eax,5
+    "0154" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "eax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "5" constant.numeric.vn-asm
+68:     0159     5  mov ecx,2
+    "0159" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "ecx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "2" constant.numeric.vn-asm
+69:     015e     5  mov [rsp+0x70],rcx
+    "015e" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x70" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "rcx" variable.other.register.vn-asm
+70:     0163     5  mov [rsp+0x78],rax
+    "0163" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x78" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "rax" variable.other.register.vn-asm
+71:     0168     5  mov qword ptr [rdi+0x90],0x11
+    "0168" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "qword ptr" storage.type.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x90" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "0x11" constant.numeric.hex.vn-asm
+72:     0173     5  mov rcx,[rsp+0x80]
+    "0173" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rcx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x80" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+73:     017b     5  mov rax,[rsp+0x88]
+    "017b" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x88" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+74:     0183     5  mov rdx,rcx
+    "0183" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rdx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rcx" variable.other.register.vn-asm
+75:     0186     5  and rdx,0xff
+    "0186" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "and" support.function.mnemonic.vn-asm
+    "rdx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "0xff" constant.numeric.hex.vn-asm
+76:     018d     5  cmp rdx,4
+    "018d" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "cmp" support.function.mnemonic.vn-asm
+    "rdx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "4" constant.numeric.vn-asm
+77:     0191     5  jne 0x530
+    "0191" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "jne" keyword.control.vn-asm
+    "0x530" constant.numeric.hex.vn-asm
+78:     0197     5  movzx rdx,byte ptr [rax+1]
+    "0197" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "movzx" support.function.mnemonic.vn-asm
+    "rdx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "byte ptr" storage.type.vn-asm
+    "[" keyword.operator.vn-asm
+    "rax" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "1" constant.numeric.vn-asm
+    "]" keyword.operator.vn-asm
+79:     019c     5  cmp rdx,7
+    "019c" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "cmp" support.function.mnemonic.vn-asm
+    "rdx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "7" constant.numeric.vn-asm
+80:     01a0     5  jne 0x530
+    "01a0" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "jne" keyword.control.vn-asm
+    "0x530" constant.numeric.hex.vn-asm
+81:     01a6     5  mov rsi,[rax+0x10]
+    "01a6" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rsi" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rax" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x10" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+82:     01aa     5  mov rdx,[rsi+0x10]
+    "01aa" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rdx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x10" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+83:     01ae     5  mov r13,[rdx+0x230]
+    "01ae" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r13" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdx" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x230" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+84:     01b5     5  mov r14,[rdx+0x238]
+    "01b5" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r14" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdx" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x238" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+85:     01bc     5  mov r8,[rdx+0x258]
+    "01bc" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r8" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdx" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x258" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+86:     01c3     5  test r13,r13
+    "01c3" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "test" support.function.mnemonic.vn-asm
+    "r13" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "r13" variable.other.register.vn-asm
+87:     01c6     5  setne dl
+    "01c6" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "setne" support.function.mnemonic.vn-asm
+    "dl" variable.other.register.vn-asm
+88:     01c9     5  mov r9,r14
+    "01c9" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r9" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "r14" variable.other.register.vn-asm
+89:     01cc     5  and r9,[0x638]
+    "01cc" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "and" support.function.mnemonic.vn-asm
+    "r9" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "0x638" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+90:     01d3     5  cmp r9,0x2d15
+    "01d3" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "cmp" support.function.mnemonic.vn-asm
+    "r9" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "0x2d15" constant.numeric.hex.vn-asm
+91:     01da     5  sete r9b
+    "01da" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "sete" support.function.mnemonic.vn-asm
+    "r9b" variable.other.register.vn-asm
+92:     01de     5  mov r10,0
+    "01de" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r10" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "0" constant.numeric.vn-asm
+93:     01e8     5  cmp r8,r10
+    "01e8" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "cmp" support.function.mnemonic.vn-asm
+    "r8" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "r10" variable.other.register.vn-asm
+94:     01eb     5  sete r8b
+    "01eb" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "sete" support.function.mnemonic.vn-asm
+    "r8b" variable.other.register.vn-asm
+95:     01ef     5  and r9d,r8d
+    "01ef" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "and" support.function.mnemonic.vn-asm
+    "r9d" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "r8d" variable.other.register.vn-asm
+96:     01f2     5  test r9b,dl
+    "01f2" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "test" support.function.mnemonic.vn-asm
+    "r9b" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "dl" variable.other.register.vn-asm
+97:     01f5     5  jne 0x2a0
+    "01f5" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "jne" keyword.control.vn-asm
+    "0x2a0" constant.numeric.hex.vn-asm
+98:     01fb     5  jmp 0x530
+    "01fb" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "jmp" keyword.control.vn-asm
+    "0x530" constant.numeric.hex.vn-asm
+99:     0200     5  mov rax,[rdi+0x2c0]
+    "0200" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x2c0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+100:     0207     5  test rax,rax
+    "0207" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "test" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rax" variable.other.register.vn-asm
+101:     020a     5  jne 0x478
+    "020a" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "jne" keyword.control.vn-asm
+    "0x478" constant.numeric.hex.vn-asm
+102:     0210     5  mov rax,[rdi+0x280]
+    "0210" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x280" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+103:     0217     5  mov rcx,[rdi+0x288]
+    "0217" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rcx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x288" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+104:     021e     5  mov r13,rax
+    "021e" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r13" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rax" variable.other.register.vn-asm
+105:     0221     5  mov [rsp+0x90],rcx
+    "0221" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x90" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "rcx" variable.other.register.vn-asm
+106:     0229     5  jmp 0x43e
+    "0229" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "jmp" keyword.control.vn-asm
+    "0x43e" constant.numeric.hex.vn-asm
+107:     022e     5  mov r8,[rsp+0x50]
+    "022e" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r8" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x50" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+108:     0233     5  mov rsi,[rsp+0x58]
+    "0233" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rsi" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x58" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+109:     0238     5  xor rdx,rdx
+    "0238" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "xor" support.function.mnemonic.vn-asm
+    "rdx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rdx" variable.other.register.vn-asm
+110:     023b     5  mov qword ptr [rdi+0x2c0],0
+    "023b" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "qword ptr" storage.type.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x2c0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "0" constant.numeric.vn-asm
+111:     0246     5  lea rcx,[rsp+0x60]
+    "0246" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "lea" support.function.mnemonic.vn-asm
+    "rcx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x60" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+112:     024b     5  mov [rsp+0x20],rdi
+    "024b" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x20" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "rdi" variable.other.register.vn-asm
+113:     0250     5  mov r9,rsi
+    "0250" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r9" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rsi" variable.other.register.vn-asm
+114:     0253     5  call rax
+    "0253" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "call" keyword.control.vn-asm
+    "rax" variable.other.register.vn-asm
+115:     0255     5  mov rax,[rsp+0x60]
+    "0255" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x60" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+116:     025a     5  mov r13,rax
+    "025a" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r13" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rax" variable.other.register.vn-asm
+117:     025d     5  mov rcx,[rsp+0x68]
+    "025d" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rcx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x68" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+118:     0262     5  mov [rsp+0x90],rcx
+    "0262" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rsp" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x90" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "rcx" variable.other.register.vn-asm
+119:     026a     5  mov [rdi+0x2d8],rbx
+    "026a" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x2d8" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "rbx" variable.other.register.vn-asm
+120:     0271     5  mov [rdi+0x2e0],r12
+    "0271" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x2e0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+    "," punctuation.separator.vn-asm
+    "r12" variable.other.register.vn-asm
+121:     0278     5  mov r9,0
+    "0278" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r9" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "0" constant.numeric.vn-asm
+122:     0282     5  mov rdx,rsi
+    "0282" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rdx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rsi" variable.other.register.vn-asm
+123:     0285     5  mov rcx,rdi
+    "0285" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rcx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rdi" variable.other.register.vn-asm
+124:     0288     5  call r9
+    "0288" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "call" keyword.control.vn-asm
+    "r9" variable.other.register.vn-asm
+125:     028b     5  mov r10,[rdi+0x2c0]
+    "028b" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "r10" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x2c0" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+126:     0292     5  test r10,r10
+    "0292" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "test" support.function.mnemonic.vn-asm
+    "r10" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "r10" variable.other.register.vn-asm
+127:     0295     5  jne 0x478
+    "0295" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "jne" keyword.control.vn-asm
+    "0x478" constant.numeric.hex.vn-asm
+128:     029b     5  jmp 0x43e
+    "029b" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "jmp" keyword.control.vn-asm
+    "0x43e" constant.numeric.hex.vn-asm
+129:     02a0     5  mov rax,[rdi+0x2c8]
+    "02a0" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "mov" support.function.mnemonic.vn-asm
+    "rax" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "[" keyword.operator.vn-asm
+    "rdi" variable.other.register.vn-asm
+    "+" keyword.operator.vn-asm
+    "0x2c8" constant.numeric.hex.vn-asm
+    "]" keyword.operator.vn-asm
+130:     02a7     5  cmp rbx,rax
+    "02a7" constant.numeric.address.vn-asm
+    "5" constant.numeric.line.vn-asm
+    "cmp" support.function.mnemonic.vn-asm
+    "rbx" variable.other.register.vn-asm
+    "," punctuation.separator.vn-asm
+    "rax" variable.other.register.vn-asm
+131: 

@@ -120,6 +120,28 @@
           ".vn-bc"
         ],
         "configuration": "./language-configuration-ir.json"
+      },
+      {
+        "id": "vn-asm",
+        "aliases": [
+          "Varn Machine Code",
+          "vn-asm"
+        ],
+        "extensions": [
+          ".vn-asm"
+        ],
+        "configuration": "./language-configuration-ir.json"
+      },
+      {
+        "id": "vn-clif",
+        "aliases": [
+          "Varn Cranelift IR",
+          "vn-clif"
+        ],
+        "extensions": [
+          ".vn-clif"
+        ],
+        "configuration": "./language-configuration-ir.json"
       }
     ],
     "grammars": [
@@ -137,6 +159,16 @@
         "language": "vn-bytecode",
         "scopeName": "source.vn-bytecode",
         "path": "./syntaxes/vn-bytecode.tmLanguage.json"
+      },
+      {
+        "language": "vn-asm",
+        "scopeName": "source.vn-asm",
+        "path": "./syntaxes/vn-asm.tmLanguage.json"
+      },
+      {
+        "language": "vn-clif",
+        "scopeName": "source.vn-clif",
+        "path": "./syntaxes/vn-clif.tmLanguage.json"
       }
     ],
     "semanticTokenScopes": [
@@ -352,6 +384,18 @@
         "title": "Show SSA",
         "category": "Varn",
         "icon": "$(symbol-structure)"
+      },
+      {
+        "command": "vn.showMachineCode",
+        "title": "Show Machine Code (Cranelift)",
+        "category": "Varn",
+        "icon": "$(chip)"
+      },
+      {
+        "command": "vn.showClif",
+        "title": "Show Cranelift IR",
+        "category": "Varn",
+        "icon": "$(circuit-board)"
       },
       {
         "command": "vn.showCompilerIR",
@@ -612,6 +656,11 @@
           "command": "vn.showSSA",
           "when": "resourceLangId == vn",
           "group": "vn@8"
+        },
+        {
+          "command": "vn.showMachineCode",
+          "when": "resourceLangId == vn",
+          "group": "vn@9"
         }
       ],
       "editor/title": [
@@ -712,6 +761,14 @@
         {
           "command": "vn.showCompilerIR",
           "when": "true"
+        },
+        {
+          "command": "vn.showMachineCode",
+          "when": "editorLangId == vn"
+        },
+        {
+          "command": "vn.showClif",
+          "when": "editorLangId == vn"
         }
       ]
     },

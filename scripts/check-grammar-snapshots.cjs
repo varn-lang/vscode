@@ -8,6 +8,8 @@ const GRAMMARS = {
     ".vn": { scope: "source.vn", file: "vn.tmLanguage.json" },
     ".vn-ssa": { scope: "source.vn-ssa", file: "vn-ssa.tmLanguage.json" },
     ".vn-bc": { scope: "source.vn-bytecode", file: "vn-bytecode.tmLanguage.json" },
+    ".vn-asm": { scope: "source.vn-asm", file: "vn-asm.tmLanguage.json" },
+    ".vn-clif": { scope: "source.vn-clif", file: "vn-clif.tmLanguage.json" },
 };
 const fixtures = path.join(root, "test", "grammar");
 const update = process.argv.includes("--update");

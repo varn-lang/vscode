@@ -147,12 +147,22 @@ test("the sidebar views open without error", async () => {
     }
 });
 
-async function openIrDocument(command: string): Promise<vscode.TextDocument> {
+const IR_SCHEMES: Record<string, string> = {
+    "vn.showSSA": "vn-ssa",
+    "vn.showBytecode": "vn-bytecode",
+    "vn.showMachineCode": "vn-asm",
+    "vn.showClif": "vn-clif",
+};
+
+async function openIrDocument(command: string, file = "hello.vn"): Promise<vscode.TextDocument> {
     await activate();
-    await vscode.commands.executeCommand(command, workspaceFile("hello.vn"));
-    const scheme = command === "vn.showSSA" ? "vn-ssa" : "vn-bytecode";
-    return until(`the ${scheme} document`, () =>
-        vscode.workspace.textDocuments.find((document) => document.uri.scheme === scheme && document.getText().length > 20),
+    await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(workspaceFile(file)), { viewColumn: vscode.ViewColumn.One });
+    await vscode.commands.executeCommand(command, workspaceFile(file));
+    const scheme = IR_SCHEMES[command];
+    return until(
+        `the ${scheme} document (open: ${vscode.workspace.textDocuments.map((document) => `${document.uri.scheme}:${document.getText().length}`).join(", ")})`,
+        () => vscode.workspace.textDocuments.find((document) => document.uri.scheme === scheme && document.getText().length > 20),
+        60_000,
     );
 }
 
@@ -225,6 +235,104 @@ test("the SSA opens in a native editor with blocks, folding, references and hove
         .map((content) => (typeof content === "string" ? content : content.value))
         .join("\n");
     assert.match(hoverText, /concatenation/i, `the hover explains the operation, got: ${hoverText}`);
+});
+
+test("the machine code opens in a native editor with source lines, jump targets and hovers", async () => {
+    const document = await openIrDocument("vn.showMachineCode", "branches.vn");
+    assert.equal(document.languageId, "vn-asm");
+    const symbols = await symbolsOf(document);
+    const pick = symbols.find((symbol) => symbol.name === "pick");
+    assert.ok(pick, `pick is in the outline: ${symbols.map((symbol) => symbol.name).join(", ")}`);
+    assert.ok(
+        pick.children.some((child) => child.name === "function body"),
+        "the body and the entry wrapper are sections of the function",
+    );
+    const lines = document.getText().split("\n");
+    const start = lines.findIndex((line) => line.startsWith("fn pick"));
+    const end = lines.findIndex((line, index) => index > start && line.startsWith("fn "));
+    const functionLines = lines.slice(start, end < 0 ? undefined : end);
+    const offsets = new Set<number>();
+    for (const line of functionLines) {
+        const offset = /^\s+([0-9a-f]{4,})\s/.exec(line);
+        if (offset) offsets.add(parseInt(offset[1], 16));
+    }
+    const jumpIndex = functionLines.findIndex((line) => {
+        const target = /\bj[a-z]{1,3}\s+0x([0-9a-f]+)/.exec(line);
+        return target !== null && offsets.has(parseInt(target[1], 16));
+    });
+    assert.ok(jumpIndex >= 0, "pick has a jump to an instruction of its own body");
+    const jumpLine = start + jumpIndex;
+    const jump = /\bj[a-z]{1,3}\s+(0x[0-9a-f]+)/.exec(lines[jumpLine]) as RegExpExecArray;
+    const column = lines[jumpLine].indexOf(jump[1]) + 1;
+    const definitions = await vscode.commands.executeCommand<vscode.Location[]>(
+        "vscode.executeDefinitionProvider",
+        document.uri,
+        new vscode.Position(jumpLine, column),
+    );
+    assert.equal(definitions.length, 1, "a jump target has one definition");
+    const targetOffset = /^\s+([0-9a-f]+)/.exec(document.lineAt(definitions[0].range.start.line).text)?.[1] ?? "";
+    assert.equal(parseInt(targetOffset, 16), parseInt(jump[1], 16));
+    const mnemonicColumn = lines[jumpLine].search(/\bj[a-z]{1,3}\s/) + 1;
+    const hovers = await vscode.commands.executeCommand<vscode.Hover[]>(
+        "vscode.executeHoverProvider",
+        document.uri,
+        new vscode.Position(jumpLine, mnemonicColumn),
+    );
+    const text = hovers
+        .flatMap((hover) => hover.contents)
+        .map((content) => (typeof content === "string" ? content : content.value))
+        .join("\n");
+    assert.match(text, /jump/i, `the hover explains the instruction, got: ${text}`);
+});
+
+test("the Cranelift IR opens in a native editor with blocks and values", async () => {
+    const document = await openIrDocument("vn.showClif", "branches.vn");
+    assert.equal(document.languageId, "vn-clif");
+    const symbols = await symbolsOf(document);
+    const pick = symbols.find((symbol) => symbol.name === "pick");
+    assert.ok(pick, "pick is in the outline");
+    assert.ok(
+        pick.children.some((child) => /^block\d+$/.test(child.name)),
+        "its blocks are children in the outline",
+    );
+    const lines = document.getText().split("\n");
+    const start = lines.findIndex((line) => line.startsWith("fn pick"));
+    const useLine = lines.findIndex((line, index) => index > start && /\bbrif v\d+/.test(line));
+    assert.ok(useLine > start, "pick branches on a value");
+    const value = /\bbrif (v\d+)/.exec(lines[useLine]) as RegExpExecArray;
+    const column = lines[useLine].indexOf(value[1]) + 1;
+    const definitions = await vscode.commands.executeCommand<vscode.Location[]>(
+        "vscode.executeDefinitionProvider",
+        document.uri,
+        new vscode.Position(useLine, column),
+    );
+    assert.equal(definitions.length, 1, "a value has one definition");
+    assert.ok(definitions[0].range.start.line < useLine, "the definition comes before the use");
+    assert.match(document.lineAt(definitions[0].range.start.line).text, new RegExp(`\\b${value[1]}\\b[^=]*=`));
+});
+
+test("machine code lines and their source line highlight each other", async () => {
+    const extension = await activate();
+    const api = extension.exports as VnExtensionApi;
+    const document = await openIrDocument("vn.showMachineCode", "branches.vn");
+    const source = await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(workspaceFile("branches.vn")), {
+        viewColumn: vscode.ViewColumn.One,
+    });
+    const toIr = new Promise<number[]>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error("a source selection never reached the machine code editor")), 30_000);
+        const subscription = api.ir.onDidSync((event) => {
+            if (event.direction !== "source-to-ir" || event.lines.length === 0) return;
+            clearTimeout(timer);
+            subscription.dispose();
+            resolve(event.lines);
+        });
+    });
+    source.selection = new vscode.Selection(1, 0, 1, 0);
+    const lines = await toIr;
+    assert.ok(
+        lines.every((line) => /^\s+[0-9a-f]{4,}\s+2\s{2}/.test(document.lineAt(line).text)),
+        "only the machine code of source line 2 is highlighted",
+    );
 });
 
 test("the compiler tree lists the functions of the file", async () => {
