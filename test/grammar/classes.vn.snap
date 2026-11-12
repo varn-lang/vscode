@@ -55,7 +55,7 @@
     ";" meta.class.declaration.vn punctuation.terminator.statement.vn
 8: 
 9:     constructor(label: str, size: int = 1) {
-    "constructor" meta.class.declaration.vn meta.method.declaration.vn storage.type.function.constructor.vn
+    "constructor" meta.class.declaration.vn meta.method.declaration.vn entity.name.function.constructor.vn
     "(" meta.class.declaration.vn meta.method.declaration.vn punctuation.definition.parameters.begin.vn
     "label" meta.class.declaration.vn meta.method.declaration.vn variable.parameter.vn
     ":" meta.class.declaration.vn meta.method.declaration.vn punctuation.separator.annotation.vn

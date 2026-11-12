@@ -79,7 +79,7 @@
     "=" meta.class.declaration.vn keyword.operator.assignment.vn
     "0" meta.class.declaration.vn constant.numeric.decimal.vn
 12:     constructor(value: int, next: Node? = null) { this.value = value }
-    "constructor" meta.class.declaration.vn meta.method.declaration.vn storage.type.function.constructor.vn
+    "constructor" meta.class.declaration.vn meta.method.declaration.vn entity.name.function.constructor.vn
     "(" meta.class.declaration.vn meta.method.declaration.vn punctuation.definition.parameters.begin.vn
     "value" meta.class.declaration.vn meta.method.declaration.vn variable.parameter.vn
     ":" meta.class.declaration.vn meta.method.declaration.vn punctuation.separator.annotation.vn

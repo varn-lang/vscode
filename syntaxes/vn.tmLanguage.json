@@ -231,10 +231,10 @@
 
 		"constructor-declaration": {
 			"name": "meta.method.declaration.vn",
-			"comment": "`constructor(...)` and `destructor()` are keywords, not method names.",
+			"comment": "`constructor(...)` and `destructor()` take the color of a method name, as the semantic tokens give them.",
 			"begin": "(?<![._$[:alnum:]])(constructor|destructor)\\s*(?=[(<])",
 			"beginCaptures": {
-				"1": { "name": "storage.type.function.constructor.vn" }
+				"1": { "name": "entity.name.function.constructor.vn" }
 			},
 			"end": "(?=[{;,}])|(?:(?<=[A-Za-z0-9_$\\]>)}\"'`])|(?<=[A-Za-z0-9_$\\]>)]\\?))(?<!=>)(?=\\s*(?://.*)?$)",
 			"patterns": [
