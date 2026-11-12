@@ -1,0 +1,20 @@
+{
+  "comments": {
+    "lineComment": ";"
+  },
+  "brackets": [
+    ["(", ")"],
+    ["[", "]"],
+    ["{", "}"]
+  ],
+  "autoClosingPairs": [
+    { "open": "(", "close": ")" },
+    { "open": "[", "close": "]" },
+    { "open": "{", "close": "}" },
+    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] }
+  ],
+  "wordPattern": "(?:tir#\\d+|(?:global|native)@\\d+|[#@]?[A-Za-z_<][\\w.<>$]*|#\\d+)",
+  "folding": {
+    "offSide": true
+  }
+}

@@ -1,0 +1,193 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "Varn SSA",
+	"scopeName": "source.vn-ssa",
+	"patterns": [
+		{
+			"include": "#comment"
+		},
+		{
+			"include": "#function-header"
+		},
+		{
+			"include": "#block-label"
+		},
+		{
+			"include": "#value-definition"
+		},
+		{
+			"include": "#statement-opcode"
+		},
+		{
+			"include": "#terminator"
+		},
+		{
+			"include": "#expression"
+		}
+	],
+	"repository": {
+		"comment": {
+			"match": ";.*$",
+			"name": "comment.line.semicolon.vn-ssa"
+		},
+		"function-header": {
+			"match": "^(fn)\\s+(<[^>]+>|[^\\s:]+)(:)(?:\\s+(\\[[^\\]]*\\]))?",
+			"captures": {
+				"1": {
+					"name": "keyword.declaration.function.vn-ssa"
+				},
+				"2": {
+					"name": "entity.name.function.vn-ssa"
+				},
+				"3": {
+					"name": "punctuation.separator.vn-ssa"
+				},
+				"4": {
+					"name": "storage.modifier.vn-ssa"
+				}
+			}
+		},
+		"block-label": {
+			"match": "^\\s*(b\\d+)(?=\\()",
+			"captures": {
+				"1": {
+					"name": "entity.name.label.vn-ssa"
+				}
+			}
+		},
+		"value-definition": {
+			"match": "^\\s*(v\\d+)(?:\\s*(:)\\s*([A-Za-z_][\\w<>\\[\\]?|&, ]*?))?\\s*(=)\\s*(?:(?=\\S)(?:([a-z_][\\w.]*)))?",
+			"captures": {
+				"1": {
+					"name": "variable.other.definition.vn-ssa"
+				},
+				"2": {
+					"name": "punctuation.separator.type.vn-ssa"
+				},
+				"3": {
+					"name": "entity.name.type.vn-ssa"
+				},
+				"4": {
+					"name": "keyword.operator.assignment.vn-ssa"
+				},
+				"5": {
+					"name": "support.function.opcode.vn-ssa"
+				}
+			}
+		},
+		"terminator": {
+			"match": "^\\s*(return|branch|jump|switch|throw|unreachable)\\b",
+			"captures": {
+				"1": {
+					"name": "keyword.control.terminator.vn-ssa"
+				}
+			}
+		},
+		"expression": {
+			"patterns": [
+				{
+					"include": "#comment"
+				},
+				{
+					"include": "#string"
+				},
+				{
+					"include": "#reference"
+				},
+				{
+					"include": "#parameter-type"
+				},
+				{
+					"include": "#value"
+				},
+				{
+					"include": "#property"
+				},
+				{
+					"include": "#block-reference"
+				},
+				{
+					"include": "#global"
+				},
+				{
+					"include": "#number"
+				},
+				{
+					"include": "#constant"
+				},
+				{
+					"include": "#modifier"
+				},
+				{
+					"include": "#opcode"
+				}
+			]
+		},
+		"string": {
+			"match": "\"(?:[^\"\\\\]|\\\\.)*\"",
+			"name": "string.quoted.double.vn-ssa"
+		},
+		"reference": {
+			"match": "\\btir#\\d+",
+			"name": "constant.other.reference.vn-ssa"
+		},
+		"parameter-type": {
+			"match": "\\b(v\\d+)(:)\\s*([A-Za-z_][\\w<>\\[\\]?|&]*)",
+			"captures": {
+				"1": {
+					"name": "variable.other.definition.vn-ssa"
+				},
+				"2": {
+					"name": "punctuation.separator.type.vn-ssa"
+				},
+				"3": {
+					"name": "entity.name.type.vn-ssa"
+				}
+			}
+		},
+		"value": {
+			"match": "\\bv\\d+\\b",
+			"name": "variable.other.value.vn-ssa"
+		},
+		"block-reference": {
+			"match": "\\bb\\d+\\b",
+			"name": "entity.name.label.vn-ssa"
+		},
+		"global": {
+			"match": "@\\d+",
+			"name": "variable.other.global.vn-ssa"
+		},
+		"number": {
+			"match": "-?\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b",
+			"name": "constant.numeric.vn-ssa"
+		},
+		"constant": {
+			"match": "\\b(?:true|false|null|None|Some)\\b",
+			"name": "constant.language.vn-ssa"
+		},
+		"modifier": {
+			"match": "\\b(?:as|super|static|getter|setter|async)\\b(?==)|\\b(?:as|super)\\b",
+			"name": "keyword.other.vn-ssa"
+		},
+		"opcode": {
+			"match": "(?<=\\s)(?:[a-z][a-z0-9_]*(?:\\.[a-z0-9_]+)+)(?=\\s)",
+			"name": "support.function.opcode.vn-ssa"
+		},
+		"statement-opcode": {
+			"match": "^\\s+(?![vb]\\d)([a-z][a-z0-9_]*(?:\\.[a-z0-9_]+)*)\\b",
+			"captures": {
+				"1": {
+					"name": "support.function.opcode.vn-ssa"
+				}
+			}
+		},
+		"property": {
+			"match": "(?<=[\\w)])\\.([A-Za-z_][\\w$]*)",
+			"captures": {
+				"1": {
+					"name": "variable.other.property.vn-ssa"
+				}
+			}
+		}
+	}
+}

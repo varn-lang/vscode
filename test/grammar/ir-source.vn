@@ -1,0 +1,25 @@
+class Counter {
+    total: int = 0;
+    add(step: int): int {
+        this.total = this.total + step;
+        return this.total;
+    }
+}
+
+function classify(n: int): str {
+    if (n < 0) {
+        return "negative";
+    }
+    return n == 0 ? "zero" : "positive";
+}
+
+function sum(items: int[]): int {
+    let acc = 0;
+    for (const item of items) {
+        acc += item;
+    }
+    return acc;
+}
+
+const counter = new Counter();
+print(classify(counter.add(3)), sum([1, 2, 3]));

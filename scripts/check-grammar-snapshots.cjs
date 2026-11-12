@@ -4,22 +4,28 @@ const vt = require("vscode-textmate");
 const onig = require("vscode-oniguruma");
 
 const root = path.resolve(__dirname, "..");
-const grammarPath = path.join(root, "syntaxes", "vn.tmLanguage.json");
+const GRAMMARS = {
+    ".vn": { scope: "source.vn", file: "vn.tmLanguage.json" },
+    ".vn-ssa": { scope: "source.vn-ssa", file: "vn-ssa.tmLanguage.json" },
+    ".vn-bc": { scope: "source.vn-bytecode", file: "vn-bytecode.tmLanguage.json" },
+};
 const fixtures = path.join(root, "test", "grammar");
 const update = process.argv.includes("--update");
 
-async function loadGrammar() {
+async function loadGrammars() {
     const wasm = fs.readFileSync(require.resolve("vscode-oniguruma/release/onig.wasm")).buffer;
     await onig.loadWASM(wasm);
+    const byScope = new Map(Object.values(GRAMMARS).map((g) => [g.scope, path.join(root, "syntaxes", g.file)]));
     const registry = new vt.Registry({
         onigLib: Promise.resolve({
             createOnigScanner: (sources) => new onig.OnigScanner(sources),
             createOnigString: (text) => new onig.OnigString(text),
         }),
-        loadGrammar: async (name) =>
-            name === "source.vn" ? vt.parseRawGrammar(fs.readFileSync(grammarPath, "utf8"), grammarPath) : null,
+        loadGrammar: async (name) => (byScope.has(name) ? vt.parseRawGrammar(fs.readFileSync(byScope.get(name), "utf8"), byScope.get(name)) : null),
     });
-    return registry.loadGrammar("source.vn");
+    const loaded = {};
+    for (const [extension, g] of Object.entries(GRAMMARS)) loaded[extension] = await registry.loadGrammar(g.scope);
+    return loaded;
 }
 
 function snapshot(grammar, text) {
@@ -40,11 +46,15 @@ function snapshot(grammar, text) {
 }
 
 (async () => {
-    const grammar = await loadGrammar();
-    const sources = fs.readdirSync(fixtures).filter((name) => name.endsWith(".vn")).sort();
+    const grammars = await loadGrammars();
+    const sources = fs
+        .readdirSync(fixtures)
+        .filter((name) => Object.keys(GRAMMARS).some((extension) => name.endsWith(extension)))
+        .sort();
     let failed = 0;
     for (const name of sources) {
-        const actual = snapshot(grammar, fs.readFileSync(path.join(fixtures, name), "utf8"));
+        const extension = Object.keys(GRAMMARS).find((candidate) => name.endsWith(candidate));
+        const actual = snapshot(grammars[extension], fs.readFileSync(path.join(fixtures, name), "utf8"));
         const expectedPath = path.join(fixtures, `${name}.snap`);
         if (update || !fs.existsSync(expectedPath)) {
             fs.writeFileSync(expectedPath, actual);

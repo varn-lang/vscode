@@ -1,0 +1,140 @@
+fn <module> (arity 1, registers 14, upvalues 0)
+  constants
+    #0   fn classify
+    #1   fn sum
+    #2   "Counter"
+    #3   layout {total@0}
+    #4   fn Counter.add
+    #5   "add"
+    #6   fn Counter.constructor
+    #7   "constructor"
+    #8   "negative"
+    #9   "zero"
+    #10  "positive"
+  code (137 words)
+    0000     1  LoadStaticFn         r4 = #0  ; fn classify
+    0002     1  DefineGlobalIdx      r4, global@2
+    0005     1  LoadStaticFn         r4 = #1  ; fn sum
+    0007     1  DefineGlobalIdx      r4, global@3
+    0010     1  MakeClass            r4 = #2, r0  ; "Counter"
+    0013     1  DeclareLayout        r4, #3  ; layout {total@0}
+    0016     1  LoadStaticFn         r5 = #4  ; fn Counter.add
+    0018     1  Method               r4, #5, r5  ; "add"
+    0021     1  LoadStaticFn         r5 = #6  ; fn Counter.constructor
+    0023     1  Method               r4, #7, r5  ; "constructor"
+    0026     1  DefineGlobalIdx      r4, global@1
+    0029    24  LoadGlobalIdx        r4 = global@1
+    0031    24  AllocInstance        r5 = r4
+    0033     2  LoadIntZero          r6 = 0
+    0034     2  SetFixedField        r5, r6, field0, +0, :int
+    0038    25  LoadNativeGlobalIdx  r4 = native@0
+    0040     4  GetFixedField        r7 = r5, field0, +0, :int
+    0044     4  AddImm               r8 = r7 + 3
+    0046     4  SetFixedField        r5, r8, field0, +0, :int
+    0050     5  GetFixedField        r9 = r5, field0, +0, :int
+    0054    10  LtInt                r10 = r9 < r6
+    0056    10  JumpIfFalse          r10, → 0064
+    0059    11  LoadConst            r11 = #8  ; "negative"
+    0061    11  Jump                 → 0077
+    0064    13  LoadIntZero          r6 = 0
+    0065    13  EqInt                r10 = r9 == r6
+    0067    13  JumpIfFalse          r10, → 0075
+    0070    13  LoadConst            r11 = #9  ; "zero"
+    0072    13  Jump                 → 0077
+    0075    13  LoadConst            r11 = #10  ; "positive"
+    0077    25  Move                 r12 = r11
+    0079    25  LoadIntOne           r6 = 1
+    0080    25  LoadInt              r9 = 2
+    0082    25  LoadInt              r7 = 3
+    0084    25  Move                 r1 = r6
+    0086    25  Move                 r2 = r9
+    0088    25  Move                 r3 = r7
+    0090    25  BuildArray           r5 = (r1..r3)
+    0093    17  LoadIntZero          r6 = 0
+    0094    18  LoadIntMinusOne      r9 = -1
+    0095    18  Move                 r13 = r9
+    0097    18  Move                 r9 = r6
+    0099    18  Move                 r6 = r13
+    0101    18  AddImm               r8 = r6 + 1
+    0103    18  ArrayLength          r6 = r5
+    0105    18  LtInt                r10 = r8 < r6
+    0107    18  JumpIfFalse          r10, → 0121
+    0110    18  ArrayGetIndex        r6 = r5, r8
+    0112    19  AddInt               r7 = r9 + r6
+    0114    19  Move                 r6 = r8
+    0116    19  Move                 r9 = r7
+    0118    19  Loop                 → 0101
+    0121    25  Move                 r13 = r9
+    0123    25  LoadNull             r1 = null
+    0124    25  Move                 r2 = r12
+    0126    25  Move                 r3 = r13
+    0128    25  Call                 r12 = r4, (r1..r3)
+    0131    25  LoadNull             r1 = null
+    0132    25  Return               r1
+    0134     1  LoadNull             r1 = null
+    0135     1  Return               r1
+
+fn classify (arity 2, registers 6, upvalues 0)
+  constants
+    #0   "negative"
+    #1   "zero"
+    #2   "positive"
+  code (28 words)
+    0000    10  LoadIntZero          r2 = 0
+    0001    10  LtInt                r3 = r1 < r2
+    0003    10  JumpIfFalse          r3, → 0010
+    0006    11  LoadConst            r4 = #0  ; "negative"
+    0008    11  Return               r4
+    0010    13  LoadIntZero          r2 = 0
+    0011    13  EqInt                r3 = r1 == r2
+    0013    13  JumpIfFalse          r3, → 0021
+    0016    13  LoadConst            r4 = #1  ; "zero"
+    0018    13  Jump                 → 0023
+    0021    13  LoadConst            r4 = #2  ; "positive"
+    0023    13  Return               r4
+    0025     1  LoadNull             r5 = null
+    0026     1  Return               r5
+
+fn sum (arity 2, registers 8, upvalues 0)
+  code (33 words)
+    0000    17  LoadIntZero          r2 = 0
+    0001    18  LoadIntMinusOne      r3 = -1
+    0002    18  Move                 r4 = r3
+    0004    18  Move                 r3 = r2
+    0006    18  Move                 r2 = r4
+    0008    18  AddImm               r6 = r2 + 1
+    0010    18  ArrayLength          r2 = r1
+    0012    18  LtInt                r7 = r6 < r2
+    0014    18  JumpIfFalse          r7, → 0028
+    0017    18  ArrayGetIndex        r2 = r1, r6
+    0019    19  AddInt               r5 = r3 + r2
+    0021    19  Move                 r2 = r6
+    0023    19  Move                 r3 = r5
+    0025    19  Loop                 → 0008
+    0028    21  Return               r3
+    0030     1  LoadNull             r4 = null
+    0031     1  Return               r4
+
+fn Counter.add (arity 2, registers 6, upvalues 0) [this]
+  code (25 words)
+    0000     4  Move                 r2 = r0
+    0002     4  GetFixedField        r3 = r2, field0, +0, :int
+    0006     4  AddInt               r4 = r3 + r1
+    0008     4  Move                 r2 = r0
+    0010     4  SetFixedField        r2, r4, field0, +0, :int
+    0014     5  Move                 r2 = r0
+    0016     5  GetFixedField        r3 = r2, field0, +0, :int
+    0020     5  Return               r3
+    0022     1  LoadNull             r5 = null
+    0023     1  Return               r5
+
+fn Counter.constructor (arity 1, registers 4, upvalues 0) [this]
+  code (13 words)
+    0000     2  LoadIntZero          r1 = 0
+    0001     2  Move                 r2 = r0
+    0003     2  SetFixedField        r2, r1, field0, +0, :int
+    0007     2  LoadNull             r3 = null
+    0008     2  Return               r3
+    0010     1  LoadNull             r3 = null
+    0011     1  Return               r3
+

@@ -1,0 +1,164 @@
+1: class Counter {
+    "class" meta.class.declaration.vn storage.type.vn
+    "Counter" meta.class.declaration.vn entity.name.type.vn
+    "{" meta.class.declaration.vn punctuation.section.class-body.begin.vn
+2:     total: int = 0;
+    "total" meta.class.declaration.vn variable.other.property.vn
+    ":" meta.class.declaration.vn punctuation.separator.annotation.vn
+    "int" meta.class.declaration.vn support.type.primitive.vn entity.name.type.primitive.vn
+    "=" meta.class.declaration.vn keyword.operator.assignment.vn
+    "0" meta.class.declaration.vn constant.numeric.decimal.vn
+    ";" meta.class.declaration.vn punctuation.terminator.statement.vn
+3:     add(step: int): int {
+    "add" meta.class.declaration.vn meta.method.declaration.vn entity.name.function.vn
+    "(" meta.class.declaration.vn meta.method.declaration.vn punctuation.definition.parameters.begin.vn
+    "step" meta.class.declaration.vn meta.method.declaration.vn variable.parameter.vn
+    ":" meta.class.declaration.vn meta.method.declaration.vn punctuation.separator.annotation.vn
+    "int" meta.class.declaration.vn meta.method.declaration.vn support.type.primitive.vn entity.name.type.primitive.vn
+    ")" meta.class.declaration.vn meta.method.declaration.vn punctuation.definition.parameters.end.vn
+    ":" meta.class.declaration.vn meta.method.declaration.vn punctuation.separator.annotation.vn
+    "int" meta.class.declaration.vn meta.method.declaration.vn support.type.primitive.vn entity.name.type.primitive.vn
+    "{" meta.class.declaration.vn punctuation.section.block.begin.vn
+4:         this.total = this.total + step;
+    "this" meta.class.declaration.vn variable.language.vn
+    "." meta.class.declaration.vn punctuation.accessor.vn
+    "total" meta.class.declaration.vn variable.other.property.vn
+    "=" meta.class.declaration.vn keyword.operator.assignment.vn
+    "this" meta.class.declaration.vn variable.language.vn
+    "." meta.class.declaration.vn punctuation.accessor.vn
+    "total" meta.class.declaration.vn variable.other.property.vn
+    "+" meta.class.declaration.vn keyword.operator.arithmetic.vn
+    "step" meta.class.declaration.vn variable.other.readwrite.vn
+    ";" meta.class.declaration.vn punctuation.terminator.statement.vn
+5:         return this.total;
+    "return" meta.class.declaration.vn keyword.control.vn
+    "this" meta.class.declaration.vn variable.language.vn
+    "." meta.class.declaration.vn punctuation.accessor.vn
+    "total" meta.class.declaration.vn variable.other.property.vn
+    ";" meta.class.declaration.vn punctuation.terminator.statement.vn
+6:     }
+    "}" meta.class.declaration.vn punctuation.section.block.end.vn
+7: }
+    "}" meta.class.declaration.vn punctuation.section.class-body.end.vn
+8: 
+9: function classify(n: int): str {
+    "function" meta.function.declaration.vn storage.type.function.vn
+    "classify" meta.function.declaration.vn entity.name.function.vn
+    "(" meta.function.declaration.vn punctuation.definition.parameters.begin.vn
+    "n" meta.function.declaration.vn variable.parameter.vn
+    ":" meta.function.declaration.vn punctuation.separator.annotation.vn
+    "int" meta.function.declaration.vn support.type.primitive.vn entity.name.type.primitive.vn
+    ")" meta.function.declaration.vn punctuation.definition.parameters.end.vn
+    ":" meta.function.declaration.vn punctuation.separator.annotation.vn
+    "str" meta.function.declaration.vn support.type.primitive.vn entity.name.type.primitive.vn
+    "{" punctuation.section.braces.vn
+10:     if (n < 0) {
+    "if" keyword.control.vn
+    "(" punctuation.section.parens.vn
+    "n " entity.name.function.call.vn
+    "<" keyword.operator.bitwise.vn
+    "0" constant.numeric.decimal.vn
+    ")" punctuation.section.parens.vn
+    "{" punctuation.section.braces.vn
+11:         return "negative";
+    "return" keyword.control.vn
+    "\"" string.quoted.double.vn
+    "negative" string.quoted.double.vn
+    "\"" string.quoted.double.vn
+    ";" punctuation.terminator.statement.vn
+12:     }
+    "}" punctuation.section.braces.vn
+13:     return n == 0 ? "zero" : "positive";
+    "return" keyword.control.vn
+    "n" variable.other.readwrite.vn
+    "==" keyword.operator.comparison.vn
+    "0" constant.numeric.decimal.vn
+    "?" keyword.operator.ternary.vn
+    "\"" string.quoted.double.vn
+    "zero" string.quoted.double.vn
+    "\"" string.quoted.double.vn
+    ":" punctuation.separator.colon.vn
+    "\"" string.quoted.double.vn
+    "positive" string.quoted.double.vn
+    "\"" string.quoted.double.vn
+    ";" punctuation.terminator.statement.vn
+14: }
+    "}" punctuation.section.braces.vn
+15: 
+16: function sum(items: int[]): int {
+    "function" meta.function.declaration.vn storage.type.function.vn
+    "sum" meta.function.declaration.vn entity.name.function.vn
+    "(" meta.function.declaration.vn punctuation.definition.parameters.begin.vn
+    "items" meta.function.declaration.vn variable.parameter.vn
+    ":" meta.function.declaration.vn punctuation.separator.annotation.vn
+    "int" meta.function.declaration.vn support.type.primitive.vn entity.name.type.primitive.vn
+    "[" meta.function.declaration.vn punctuation.definition.type.brackets.begin.vn
+    "]" meta.function.declaration.vn punctuation.definition.type.brackets.end.vn
+    ")" meta.function.declaration.vn punctuation.definition.parameters.end.vn
+    ":" meta.function.declaration.vn punctuation.separator.annotation.vn
+    "int" meta.function.declaration.vn support.type.primitive.vn entity.name.type.primitive.vn
+    "{" punctuation.section.braces.vn
+17:     let acc = 0;
+    "let" meta.var.expr.mut.vn storage.type.vn
+    "acc" meta.var.expr.mut.vn variable.other.readwrite.vn
+    "=" keyword.operator.assignment.vn
+    "0" constant.numeric.decimal.vn
+    ";" punctuation.terminator.statement.vn
+18:     for (const item of items) {
+    "for" keyword.control.vn
+    "(" punctuation.section.parens.vn
+    "const" meta.var.expr.const.vn storage.type.vn
+    "item" meta.var.expr.const.vn variable.other.constant.vn
+    "of" keyword.operator.expression.vn
+    "items" variable.other.readwrite.vn
+    ")" punctuation.section.parens.vn
+    "{" punctuation.section.braces.vn
+19:         acc += item;
+    "acc" variable.other.readwrite.vn
+    "+=" keyword.operator.assignment.vn
+    "item" variable.other.readwrite.vn
+    ";" punctuation.terminator.statement.vn
+20:     }
+    "}" punctuation.section.braces.vn
+21:     return acc;
+    "return" keyword.control.vn
+    "acc" variable.other.readwrite.vn
+    ";" punctuation.terminator.statement.vn
+22: }
+    "}" punctuation.section.braces.vn
+23: 
+24: const counter = new Counter();
+    "const" meta.var.expr.const.vn storage.type.vn
+    "counter" meta.var.expr.const.vn variable.other.constant.vn
+    "=" keyword.operator.assignment.vn
+    "new" keyword.operator.new.vn
+    "Counter" entity.name.type.vn
+    "(" punctuation.section.parens.vn
+    ")" punctuation.section.parens.vn
+    ";" punctuation.terminator.statement.vn
+25: print(classify(counter.add(3)), sum([1, 2, 3]));
+    "print" entity.name.function.call.vn
+    "(" punctuation.section.parens.vn
+    "classify" entity.name.function.call.vn
+    "(" punctuation.section.parens.vn
+    "counter" variable.other.readwrite.vn
+    "." punctuation.accessor.vn
+    "add" entity.name.function.member.vn
+    "(" punctuation.section.parens.vn
+    "3" constant.numeric.decimal.vn
+    ")" punctuation.section.parens.vn
+    ")" punctuation.section.parens.vn
+    "," punctuation.separator.comma.vn
+    "sum" entity.name.function.call.vn
+    "(" punctuation.section.parens.vn
+    "[" punctuation.section.brackets.vn
+    "1" constant.numeric.decimal.vn
+    "," punctuation.separator.comma.vn
+    "2" constant.numeric.decimal.vn
+    "," punctuation.separator.comma.vn
+    "3" constant.numeric.decimal.vn
+    "]" punctuation.section.brackets.vn
+    ")" punctuation.section.parens.vn
+    ")" punctuation.section.parens.vn
+    ";" punctuation.terminator.statement.vn
+26: 

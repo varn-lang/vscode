@@ -1,0 +1,981 @@
+1: fn <module> (arity 1, registers 14, upvalues 0)
+    "fn" keyword.declaration.function.vn-bytecode
+    "<module>" entity.name.function.vn-bytecode
+    "(" punctuation.definition.parameters.begin.vn-bytecode
+    "arity" variable.parameter.vn-bytecode
+    "1" constant.numeric.vn-bytecode
+    ", " (none)
+    "registers" variable.parameter.vn-bytecode
+    "14" constant.numeric.vn-bytecode
+    ", " (none)
+    "upvalues" variable.parameter.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ")" punctuation.definition.parameters.end.vn-bytecode
+2:   constants
+    "constants" keyword.other.section.vn-bytecode
+3:     #0   fn classify
+    "#0" constant.other.reference.vn-bytecode
+    "fn" keyword.declaration.function.vn-bytecode
+    "classify" entity.name.function.vn-bytecode
+4:     #1   fn sum
+    "#1" constant.other.reference.vn-bytecode
+    "fn" keyword.declaration.function.vn-bytecode
+    "sum" entity.name.function.vn-bytecode
+5:     #2   "Counter"
+    "#2" constant.other.reference.vn-bytecode
+    "\"Counter\"" string.quoted.double.vn-bytecode
+6:     #3   layout {total@0}
+    "#3" constant.other.reference.vn-bytecode
+    "layout" keyword.other.vn-bytecode
+    " {total@" (none)
+    "0" constant.numeric.vn-bytecode
+    "}" (none)
+7:     #4   fn Counter.add
+    "#4" constant.other.reference.vn-bytecode
+    "fn" keyword.declaration.function.vn-bytecode
+    "Counter.add" entity.name.function.vn-bytecode
+8:     #5   "add"
+    "#5" constant.other.reference.vn-bytecode
+    "\"add\"" string.quoted.double.vn-bytecode
+9:     #6   fn Counter.constructor
+    "#6" constant.other.reference.vn-bytecode
+    "fn" keyword.declaration.function.vn-bytecode
+    "Counter.constructor" entity.name.function.vn-bytecode
+10:     #7   "constructor"
+    "#7" constant.other.reference.vn-bytecode
+    "\"constructor\"" string.quoted.double.vn-bytecode
+11:     #8   "negative"
+    "#8" constant.other.reference.vn-bytecode
+    "\"negative\"" string.quoted.double.vn-bytecode
+12:     #9   "zero"
+    "#9" constant.other.reference.vn-bytecode
+    "\"zero\"" string.quoted.double.vn-bytecode
+13:     #10  "positive"
+    "#10" constant.other.reference.vn-bytecode
+    "\"positive\"" string.quoted.double.vn-bytecode
+14:   code (137 words)
+    "code" keyword.other.section.vn-bytecode
+    "(" punctuation.definition.parameters.begin.vn-bytecode
+    "137" constant.numeric.vn-bytecode
+    "words" keyword.other.unit.vn-bytecode
+    ")" punctuation.definition.parameters.end.vn-bytecode
+15:     0000     1  LoadStaticFn         r4 = #0  ; fn classify
+    "0000" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "LoadStaticFn" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "#0" constant.other.reference.vn-bytecode
+    "; fn classify" comment.line.semicolon.vn-bytecode
+16:     0002     1  DefineGlobalIdx      r4, global@2
+    "0002" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "DefineGlobalIdx" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    ", " (none)
+    "global@2" variable.other.global.vn-bytecode
+17:     0005     1  LoadStaticFn         r4 = #1  ; fn sum
+    "0005" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "LoadStaticFn" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "#1" constant.other.reference.vn-bytecode
+    "; fn sum" comment.line.semicolon.vn-bytecode
+18:     0007     1  DefineGlobalIdx      r4, global@3
+    "0007" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "DefineGlobalIdx" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    ", " (none)
+    "global@3" variable.other.global.vn-bytecode
+19:     0010     1  MakeClass            r4 = #2, r0  ; "Counter"
+    "0010" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "MakeClass" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "#2" constant.other.reference.vn-bytecode
+    ", " (none)
+    "r0" variable.other.register.vn-bytecode
+    "; \"Counter\"" comment.line.semicolon.vn-bytecode
+20:     0013     1  DeclareLayout        r4, #3  ; layout {total@0}
+    "0013" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "DeclareLayout" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    ", " (none)
+    "#3" constant.other.reference.vn-bytecode
+    "; layout {total@0}" comment.line.semicolon.vn-bytecode
+21:     0016     1  LoadStaticFn         r5 = #4  ; fn Counter.add
+    "0016" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "LoadStaticFn" support.function.opcode.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "#4" constant.other.reference.vn-bytecode
+    "; fn Counter.add" comment.line.semicolon.vn-bytecode
+22:     0018     1  Method               r4, #5, r5  ; "add"
+    "0018" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "Method" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    ", " (none)
+    "#5" constant.other.reference.vn-bytecode
+    ", " (none)
+    "r5" variable.other.register.vn-bytecode
+    "; \"add\"" comment.line.semicolon.vn-bytecode
+23:     0021     1  LoadStaticFn         r5 = #6  ; fn Counter.constructor
+    "0021" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "LoadStaticFn" support.function.opcode.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "#6" constant.other.reference.vn-bytecode
+    "; fn Counter.constructor" comment.line.semicolon.vn-bytecode
+24:     0023     1  Method               r4, #7, r5  ; "constructor"
+    "0023" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "Method" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    ", " (none)
+    "#7" constant.other.reference.vn-bytecode
+    ", " (none)
+    "r5" variable.other.register.vn-bytecode
+    "; \"constructor\"" comment.line.semicolon.vn-bytecode
+25:     0026     1  DefineGlobalIdx      r4, global@1
+    "0026" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "DefineGlobalIdx" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    ", " (none)
+    "global@1" variable.other.global.vn-bytecode
+26:     0029    24  LoadGlobalIdx        r4 = global@1
+    "0029" constant.numeric.address.vn-bytecode
+    "24" constant.numeric.line.vn-bytecode
+    "LoadGlobalIdx" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "global@1" variable.other.global.vn-bytecode
+27:     0031    24  AllocInstance        r5 = r4
+    "0031" constant.numeric.address.vn-bytecode
+    "24" constant.numeric.line.vn-bytecode
+    "AllocInstance" support.function.opcode.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+28:     0033     2  LoadIntZero          r6 = 0
+    "0033" constant.numeric.address.vn-bytecode
+    "2" constant.numeric.line.vn-bytecode
+    "LoadIntZero" support.function.opcode.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+29:     0034     2  SetFixedField        r5, r6, field0, +0, :int
+    "0034" constant.numeric.address.vn-bytecode
+    "2" constant.numeric.line.vn-bytecode
+    "SetFixedField" support.function.opcode.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+    ", " (none)
+    "r6" variable.other.register.vn-bytecode
+    ", field0, " (none)
+    "+" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ", :int" (none)
+30:     0038    25  LoadNativeGlobalIdx  r4 = native@0
+    "0038" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "LoadNativeGlobalIdx" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "native@0" variable.other.global.vn-bytecode
+31:     0040     4  GetFixedField        r7 = r5, field0, +0, :int
+    "0040" constant.numeric.address.vn-bytecode
+    "4" constant.numeric.line.vn-bytecode
+    "GetFixedField" support.function.opcode.vn-bytecode
+    "r7" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+    ", field0, " (none)
+    "+" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ", :int" (none)
+32:     0044     4  AddImm               r8 = r7 + 3
+    "0044" constant.numeric.address.vn-bytecode
+    "4" constant.numeric.line.vn-bytecode
+    "AddImm" support.function.opcode.vn-bytecode
+    "r8" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r7" variable.other.register.vn-bytecode
+    "+" keyword.operator.vn-bytecode
+    "3" constant.numeric.vn-bytecode
+33:     0046     4  SetFixedField        r5, r8, field0, +0, :int
+    "0046" constant.numeric.address.vn-bytecode
+    "4" constant.numeric.line.vn-bytecode
+    "SetFixedField" support.function.opcode.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+    ", " (none)
+    "r8" variable.other.register.vn-bytecode
+    ", field0, " (none)
+    "+" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ", :int" (none)
+34:     0050     5  GetFixedField        r9 = r5, field0, +0, :int
+    "0050" constant.numeric.address.vn-bytecode
+    "5" constant.numeric.line.vn-bytecode
+    "GetFixedField" support.function.opcode.vn-bytecode
+    "r9" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+    ", field0, " (none)
+    "+" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ", :int" (none)
+35:     0054    10  LtInt                r10 = r9 < r6
+    "0054" constant.numeric.address.vn-bytecode
+    "10" constant.numeric.line.vn-bytecode
+    "LtInt" support.function.opcode.vn-bytecode
+    "r10" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r9" variable.other.register.vn-bytecode
+    "<" keyword.operator.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+36:     0056    10  JumpIfFalse          r10, → 0064
+    "0056" constant.numeric.address.vn-bytecode
+    "10" constant.numeric.line.vn-bytecode
+    "JumpIfFalse" support.function.opcode.vn-bytecode
+    "r10" variable.other.register.vn-bytecode
+    ", → " (none)
+    "0064" constant.numeric.vn-bytecode
+37:     0059    11  LoadConst            r11 = #8  ; "negative"
+    "0059" constant.numeric.address.vn-bytecode
+    "11" constant.numeric.line.vn-bytecode
+    "LoadConst" support.function.opcode.vn-bytecode
+    "r11" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "#8" constant.other.reference.vn-bytecode
+    "; \"negative\"" comment.line.semicolon.vn-bytecode
+38:     0061    11  Jump                 → 0077
+    "0061" constant.numeric.address.vn-bytecode
+    "11" constant.numeric.line.vn-bytecode
+    "Jump" support.function.opcode.vn-bytecode
+    "                 → " (none)
+    "0077" constant.numeric.vn-bytecode
+39:     0064    13  LoadIntZero          r6 = 0
+    "0064" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "LoadIntZero" support.function.opcode.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+40:     0065    13  EqInt                r10 = r9 == r6
+    "0065" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "EqInt" support.function.opcode.vn-bytecode
+    "r10" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r9" variable.other.register.vn-bytecode
+    "==" keyword.operator.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+41:     0067    13  JumpIfFalse          r10, → 0075
+    "0067" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "JumpIfFalse" support.function.opcode.vn-bytecode
+    "r10" variable.other.register.vn-bytecode
+    ", → " (none)
+    "0075" constant.numeric.vn-bytecode
+42:     0070    13  LoadConst            r11 = #9  ; "zero"
+    "0070" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "LoadConst" support.function.opcode.vn-bytecode
+    "r11" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "#9" constant.other.reference.vn-bytecode
+    "; \"zero\"" comment.line.semicolon.vn-bytecode
+43:     0072    13  Jump                 → 0077
+    "0072" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "Jump" support.function.opcode.vn-bytecode
+    "                 → " (none)
+    "0077" constant.numeric.vn-bytecode
+44:     0075    13  LoadConst            r11 = #10  ; "positive"
+    "0075" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "LoadConst" support.function.opcode.vn-bytecode
+    "r11" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "#10" constant.other.reference.vn-bytecode
+    "; \"positive\"" comment.line.semicolon.vn-bytecode
+45:     0077    25  Move                 r12 = r11
+    "0077" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r12" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r11" variable.other.register.vn-bytecode
+46:     0079    25  LoadIntOne           r6 = 1
+    "0079" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "LoadIntOne" support.function.opcode.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "1" constant.numeric.vn-bytecode
+47:     0080    25  LoadInt              r9 = 2
+    "0080" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "LoadInt" support.function.opcode.vn-bytecode
+    "r9" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "2" constant.numeric.vn-bytecode
+48:     0082    25  LoadInt              r7 = 3
+    "0082" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "LoadInt" support.function.opcode.vn-bytecode
+    "r7" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "3" constant.numeric.vn-bytecode
+49:     0084    25  Move                 r1 = r6
+    "0084" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r1" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+50:     0086    25  Move                 r2 = r9
+    "0086" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r9" variable.other.register.vn-bytecode
+51:     0088    25  Move                 r3 = r7
+    "0088" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r7" variable.other.register.vn-bytecode
+52:     0090    25  BuildArray           r5 = (r1..r3)
+    "0090" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "BuildArray" support.function.opcode.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    " (" (none)
+    "r1" variable.other.register.vn-bytecode
+    ".." keyword.operator.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    ")" (none)
+53:     0093    17  LoadIntZero          r6 = 0
+    "0093" constant.numeric.address.vn-bytecode
+    "17" constant.numeric.line.vn-bytecode
+    "LoadIntZero" support.function.opcode.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+54:     0094    18  LoadIntMinusOne      r9 = -1
+    "0094" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "LoadIntMinusOne" support.function.opcode.vn-bytecode
+    "r9" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "-1" constant.numeric.vn-bytecode
+55:     0095    18  Move                 r13 = r9
+    "0095" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r13" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r9" variable.other.register.vn-bytecode
+56:     0097    18  Move                 r9 = r6
+    "0097" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r9" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+57:     0099    18  Move                 r6 = r13
+    "0099" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r13" variable.other.register.vn-bytecode
+58:     0101    18  AddImm               r8 = r6 + 1
+    "0101" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "AddImm" support.function.opcode.vn-bytecode
+    "r8" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+    "+" keyword.operator.vn-bytecode
+    "1" constant.numeric.vn-bytecode
+59:     0103    18  ArrayLength          r6 = r5
+    "0103" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "ArrayLength" support.function.opcode.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+60:     0105    18  LtInt                r10 = r8 < r6
+    "0105" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "LtInt" support.function.opcode.vn-bytecode
+    "r10" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r8" variable.other.register.vn-bytecode
+    "<" keyword.operator.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+61:     0107    18  JumpIfFalse          r10, → 0121
+    "0107" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "JumpIfFalse" support.function.opcode.vn-bytecode
+    "r10" variable.other.register.vn-bytecode
+    ", → " (none)
+    "0121" constant.numeric.vn-bytecode
+62:     0110    18  ArrayGetIndex        r6 = r5, r8
+    "0110" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "ArrayGetIndex" support.function.opcode.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+    ", " (none)
+    "r8" variable.other.register.vn-bytecode
+63:     0112    19  AddInt               r7 = r9 + r6
+    "0112" constant.numeric.address.vn-bytecode
+    "19" constant.numeric.line.vn-bytecode
+    "AddInt" support.function.opcode.vn-bytecode
+    "r7" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r9" variable.other.register.vn-bytecode
+    "+" keyword.operator.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+64:     0114    19  Move                 r6 = r8
+    "0114" constant.numeric.address.vn-bytecode
+    "19" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r8" variable.other.register.vn-bytecode
+65:     0116    19  Move                 r9 = r7
+    "0116" constant.numeric.address.vn-bytecode
+    "19" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r9" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r7" variable.other.register.vn-bytecode
+66:     0118    19  Loop                 → 0101
+    "0118" constant.numeric.address.vn-bytecode
+    "19" constant.numeric.line.vn-bytecode
+    "Loop" support.function.opcode.vn-bytecode
+    "                 → " (none)
+    "0101" constant.numeric.vn-bytecode
+67:     0121    25  Move                 r13 = r9
+    "0121" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r13" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r9" variable.other.register.vn-bytecode
+68:     0123    25  LoadNull             r1 = null
+    "0123" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "LoadNull" support.function.opcode.vn-bytecode
+    "r1" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "null" constant.language.vn-bytecode
+69:     0124    25  Move                 r2 = r12
+    "0124" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r12" variable.other.register.vn-bytecode
+70:     0126    25  Move                 r3 = r13
+    "0126" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r13" variable.other.register.vn-bytecode
+71:     0128    25  Call                 r12 = r4, (r1..r3)
+    "0128" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "Call" support.function.opcode.vn-bytecode
+    "r12" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    ", (" (none)
+    "r1" variable.other.register.vn-bytecode
+    ".." keyword.operator.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    ")" (none)
+72:     0131    25  LoadNull             r1 = null
+    "0131" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "LoadNull" support.function.opcode.vn-bytecode
+    "r1" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "null" constant.language.vn-bytecode
+73:     0132    25  Return               r1
+    "0132" constant.numeric.address.vn-bytecode
+    "25" constant.numeric.line.vn-bytecode
+    "Return" support.function.opcode.vn-bytecode
+    "r1" variable.other.register.vn-bytecode
+74:     0134     1  LoadNull             r1 = null
+    "0134" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "LoadNull" support.function.opcode.vn-bytecode
+    "r1" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "null" constant.language.vn-bytecode
+75:     0135     1  Return               r1
+    "0135" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "Return" support.function.opcode.vn-bytecode
+    "r1" variable.other.register.vn-bytecode
+76: 
+77: fn classify (arity 2, registers 6, upvalues 0)
+    "fn" keyword.declaration.function.vn-bytecode
+    "classify" entity.name.function.vn-bytecode
+    "(" punctuation.definition.parameters.begin.vn-bytecode
+    "arity" variable.parameter.vn-bytecode
+    "2" constant.numeric.vn-bytecode
+    ", " (none)
+    "registers" variable.parameter.vn-bytecode
+    "6" constant.numeric.vn-bytecode
+    ", " (none)
+    "upvalues" variable.parameter.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ")" punctuation.definition.parameters.end.vn-bytecode
+78:   constants
+    "constants" keyword.other.section.vn-bytecode
+79:     #0   "negative"
+    "#0" constant.other.reference.vn-bytecode
+    "\"negative\"" string.quoted.double.vn-bytecode
+80:     #1   "zero"
+    "#1" constant.other.reference.vn-bytecode
+    "\"zero\"" string.quoted.double.vn-bytecode
+81:     #2   "positive"
+    "#2" constant.other.reference.vn-bytecode
+    "\"positive\"" string.quoted.double.vn-bytecode
+82:   code (28 words)
+    "code" keyword.other.section.vn-bytecode
+    "(" punctuation.definition.parameters.begin.vn-bytecode
+    "28" constant.numeric.vn-bytecode
+    "words" keyword.other.unit.vn-bytecode
+    ")" punctuation.definition.parameters.end.vn-bytecode
+83:     0000    10  LoadIntZero          r2 = 0
+    "0000" constant.numeric.address.vn-bytecode
+    "10" constant.numeric.line.vn-bytecode
+    "LoadIntZero" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+84:     0001    10  LtInt                r3 = r1 < r2
+    "0001" constant.numeric.address.vn-bytecode
+    "10" constant.numeric.line.vn-bytecode
+    "LtInt" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r1" variable.other.register.vn-bytecode
+    "<" keyword.operator.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+85:     0003    10  JumpIfFalse          r3, → 0010
+    "0003" constant.numeric.address.vn-bytecode
+    "10" constant.numeric.line.vn-bytecode
+    "JumpIfFalse" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    ", → " (none)
+    "0010" constant.numeric.vn-bytecode
+86:     0006    11  LoadConst            r4 = #0  ; "negative"
+    "0006" constant.numeric.address.vn-bytecode
+    "11" constant.numeric.line.vn-bytecode
+    "LoadConst" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "#0" constant.other.reference.vn-bytecode
+    "; \"negative\"" comment.line.semicolon.vn-bytecode
+87:     0008    11  Return               r4
+    "0008" constant.numeric.address.vn-bytecode
+    "11" constant.numeric.line.vn-bytecode
+    "Return" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+88:     0010    13  LoadIntZero          r2 = 0
+    "0010" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "LoadIntZero" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+89:     0011    13  EqInt                r3 = r1 == r2
+    "0011" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "EqInt" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r1" variable.other.register.vn-bytecode
+    "==" keyword.operator.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+90:     0013    13  JumpIfFalse          r3, → 0021
+    "0013" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "JumpIfFalse" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    ", → " (none)
+    "0021" constant.numeric.vn-bytecode
+91:     0016    13  LoadConst            r4 = #1  ; "zero"
+    "0016" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "LoadConst" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "#1" constant.other.reference.vn-bytecode
+    "; \"zero\"" comment.line.semicolon.vn-bytecode
+92:     0018    13  Jump                 → 0023
+    "0018" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "Jump" support.function.opcode.vn-bytecode
+    "                 → " (none)
+    "0023" constant.numeric.vn-bytecode
+93:     0021    13  LoadConst            r4 = #2  ; "positive"
+    "0021" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "LoadConst" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "#2" constant.other.reference.vn-bytecode
+    "; \"positive\"" comment.line.semicolon.vn-bytecode
+94:     0023    13  Return               r4
+    "0023" constant.numeric.address.vn-bytecode
+    "13" constant.numeric.line.vn-bytecode
+    "Return" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+95:     0025     1  LoadNull             r5 = null
+    "0025" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "LoadNull" support.function.opcode.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "null" constant.language.vn-bytecode
+96:     0026     1  Return               r5
+    "0026" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "Return" support.function.opcode.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+97: 
+98: fn sum (arity 2, registers 8, upvalues 0)
+    "fn" keyword.declaration.function.vn-bytecode
+    "sum" entity.name.function.vn-bytecode
+    "(" punctuation.definition.parameters.begin.vn-bytecode
+    "arity" variable.parameter.vn-bytecode
+    "2" constant.numeric.vn-bytecode
+    ", " (none)
+    "registers" variable.parameter.vn-bytecode
+    "8" constant.numeric.vn-bytecode
+    ", " (none)
+    "upvalues" variable.parameter.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ")" punctuation.definition.parameters.end.vn-bytecode
+99:   code (33 words)
+    "code" keyword.other.section.vn-bytecode
+    "(" punctuation.definition.parameters.begin.vn-bytecode
+    "33" constant.numeric.vn-bytecode
+    "words" keyword.other.unit.vn-bytecode
+    ")" punctuation.definition.parameters.end.vn-bytecode
+100:     0000    17  LoadIntZero          r2 = 0
+    "0000" constant.numeric.address.vn-bytecode
+    "17" constant.numeric.line.vn-bytecode
+    "LoadIntZero" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+101:     0001    18  LoadIntMinusOne      r3 = -1
+    "0001" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "LoadIntMinusOne" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "-1" constant.numeric.vn-bytecode
+102:     0002    18  Move                 r4 = r3
+    "0002" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+103:     0004    18  Move                 r3 = r2
+    "0004" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+104:     0006    18  Move                 r2 = r4
+    "0006" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+105:     0008    18  AddImm               r6 = r2 + 1
+    "0008" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "AddImm" support.function.opcode.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "+" keyword.operator.vn-bytecode
+    "1" constant.numeric.vn-bytecode
+106:     0010    18  ArrayLength          r2 = r1
+    "0010" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "ArrayLength" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r1" variable.other.register.vn-bytecode
+107:     0012    18  LtInt                r7 = r6 < r2
+    "0012" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "LtInt" support.function.opcode.vn-bytecode
+    "r7" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+    "<" keyword.operator.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+108:     0014    18  JumpIfFalse          r7, → 0028
+    "0014" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "JumpIfFalse" support.function.opcode.vn-bytecode
+    "r7" variable.other.register.vn-bytecode
+    ", → " (none)
+    "0028" constant.numeric.vn-bytecode
+109:     0017    18  ArrayGetIndex        r2 = r1, r6
+    "0017" constant.numeric.address.vn-bytecode
+    "18" constant.numeric.line.vn-bytecode
+    "ArrayGetIndex" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r1" variable.other.register.vn-bytecode
+    ", " (none)
+    "r6" variable.other.register.vn-bytecode
+110:     0019    19  AddInt               r5 = r3 + r2
+    "0019" constant.numeric.address.vn-bytecode
+    "19" constant.numeric.line.vn-bytecode
+    "AddInt" support.function.opcode.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "+" keyword.operator.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+111:     0021    19  Move                 r2 = r6
+    "0021" constant.numeric.address.vn-bytecode
+    "19" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r6" variable.other.register.vn-bytecode
+112:     0023    19  Move                 r3 = r5
+    "0023" constant.numeric.address.vn-bytecode
+    "19" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+113:     0025    19  Loop                 → 0008
+    "0025" constant.numeric.address.vn-bytecode
+    "19" constant.numeric.line.vn-bytecode
+    "Loop" support.function.opcode.vn-bytecode
+    "                 → " (none)
+    "0008" constant.numeric.vn-bytecode
+114:     0028    21  Return               r3
+    "0028" constant.numeric.address.vn-bytecode
+    "21" constant.numeric.line.vn-bytecode
+    "Return" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+115:     0030     1  LoadNull             r4 = null
+    "0030" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "LoadNull" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "null" constant.language.vn-bytecode
+116:     0031     1  Return               r4
+    "0031" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "Return" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+117: 
+118: fn Counter.add (arity 2, registers 6, upvalues 0) [this]
+    "fn" keyword.declaration.function.vn-bytecode
+    "Counter.add" entity.name.function.vn-bytecode
+    "(" punctuation.definition.parameters.begin.vn-bytecode
+    "arity" variable.parameter.vn-bytecode
+    "2" constant.numeric.vn-bytecode
+    ", " (none)
+    "registers" variable.parameter.vn-bytecode
+    "6" constant.numeric.vn-bytecode
+    ", " (none)
+    "upvalues" variable.parameter.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ")" punctuation.definition.parameters.end.vn-bytecode
+    "[this]" storage.modifier.vn-bytecode
+119:   code (25 words)
+    "code" keyword.other.section.vn-bytecode
+    "(" punctuation.definition.parameters.begin.vn-bytecode
+    "25" constant.numeric.vn-bytecode
+    "words" keyword.other.unit.vn-bytecode
+    ")" punctuation.definition.parameters.end.vn-bytecode
+120:     0000     4  Move                 r2 = r0
+    "0000" constant.numeric.address.vn-bytecode
+    "4" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r0" variable.other.register.vn-bytecode
+121:     0002     4  GetFixedField        r3 = r2, field0, +0, :int
+    "0002" constant.numeric.address.vn-bytecode
+    "4" constant.numeric.line.vn-bytecode
+    "GetFixedField" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    ", field0, " (none)
+    "+" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ", :int" (none)
+122:     0006     4  AddInt               r4 = r3 + r1
+    "0006" constant.numeric.address.vn-bytecode
+    "4" constant.numeric.line.vn-bytecode
+    "AddInt" support.function.opcode.vn-bytecode
+    "r4" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "+" keyword.operator.vn-bytecode
+    "r1" variable.other.register.vn-bytecode
+123:     0008     4  Move                 r2 = r0
+    "0008" constant.numeric.address.vn-bytecode
+    "4" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r0" variable.other.register.vn-bytecode
+124:     0010     4  SetFixedField        r2, r4, field0, +0, :int
+    "0010" constant.numeric.address.vn-bytecode
+    "4" constant.numeric.line.vn-bytecode
+    "SetFixedField" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    ", " (none)
+    "r4" variable.other.register.vn-bytecode
+    ", field0, " (none)
+    "+" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ", :int" (none)
+125:     0014     5  Move                 r2 = r0
+    "0014" constant.numeric.address.vn-bytecode
+    "5" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r0" variable.other.register.vn-bytecode
+126:     0016     5  GetFixedField        r3 = r2, field0, +0, :int
+    "0016" constant.numeric.address.vn-bytecode
+    "5" constant.numeric.line.vn-bytecode
+    "GetFixedField" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    ", field0, " (none)
+    "+" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ", :int" (none)
+127:     0020     5  Return               r3
+    "0020" constant.numeric.address.vn-bytecode
+    "5" constant.numeric.line.vn-bytecode
+    "Return" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+128:     0022     1  LoadNull             r5 = null
+    "0022" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "LoadNull" support.function.opcode.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "null" constant.language.vn-bytecode
+129:     0023     1  Return               r5
+    "0023" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "Return" support.function.opcode.vn-bytecode
+    "r5" variable.other.register.vn-bytecode
+130: 
+131: fn Counter.constructor (arity 1, registers 4, upvalues 0) [this]
+    "fn" keyword.declaration.function.vn-bytecode
+    "Counter.constructor" entity.name.function.vn-bytecode
+    "(" punctuation.definition.parameters.begin.vn-bytecode
+    "arity" variable.parameter.vn-bytecode
+    "1" constant.numeric.vn-bytecode
+    ", " (none)
+    "registers" variable.parameter.vn-bytecode
+    "4" constant.numeric.vn-bytecode
+    ", " (none)
+    "upvalues" variable.parameter.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ")" punctuation.definition.parameters.end.vn-bytecode
+    "[this]" storage.modifier.vn-bytecode
+132:   code (13 words)
+    "code" keyword.other.section.vn-bytecode
+    "(" punctuation.definition.parameters.begin.vn-bytecode
+    "13" constant.numeric.vn-bytecode
+    "words" keyword.other.unit.vn-bytecode
+    ")" punctuation.definition.parameters.end.vn-bytecode
+133:     0000     2  LoadIntZero          r1 = 0
+    "0000" constant.numeric.address.vn-bytecode
+    "2" constant.numeric.line.vn-bytecode
+    "LoadIntZero" support.function.opcode.vn-bytecode
+    "r1" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+134:     0001     2  Move                 r2 = r0
+    "0001" constant.numeric.address.vn-bytecode
+    "2" constant.numeric.line.vn-bytecode
+    "Move" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "r0" variable.other.register.vn-bytecode
+135:     0003     2  SetFixedField        r2, r1, field0, +0, :int
+    "0003" constant.numeric.address.vn-bytecode
+    "2" constant.numeric.line.vn-bytecode
+    "SetFixedField" support.function.opcode.vn-bytecode
+    "r2" variable.other.register.vn-bytecode
+    ", " (none)
+    "r1" variable.other.register.vn-bytecode
+    ", field0, " (none)
+    "+" keyword.operator.vn-bytecode
+    "0" constant.numeric.vn-bytecode
+    ", :int" (none)
+136:     0007     2  LoadNull             r3 = null
+    "0007" constant.numeric.address.vn-bytecode
+    "2" constant.numeric.line.vn-bytecode
+    "LoadNull" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "null" constant.language.vn-bytecode
+137:     0008     2  Return               r3
+    "0008" constant.numeric.address.vn-bytecode
+    "2" constant.numeric.line.vn-bytecode
+    "Return" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+138:     0010     1  LoadNull             r3 = null
+    "0010" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "LoadNull" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+    "=" keyword.operator.vn-bytecode
+    "null" constant.language.vn-bytecode
+139:     0011     1  Return               r3
+    "0011" constant.numeric.address.vn-bytecode
+    "1" constant.numeric.line.vn-bytecode
+    "Return" support.function.opcode.vn-bytecode
+    "r3" variable.other.register.vn-bytecode
+140: 
+141: 
