@@ -360,7 +360,10 @@ test("semantic tokens carry declaration, static and readonly modifiers", async (
     assert.ok(!tokenAt(tokens, 32, "print").modifiers.includes("declaration"), "a call is not a declaration");
     assert.ok(tokenAt(tokens, 37, "size").modifiers.includes("readonly"), "a readonly field declaration is readonly");
     assert.ok(tokenAt(tokens, 38, "size").modifiers.includes("readonly"), "a reference to a readonly field is readonly");
-    assert.ok(tokenAt(tokens, 44, "describe").modifiers.includes("defaultLibrary"), "a std symbol is defaultLibrary");
+    assert.ok(!tokenAt(tokens, 44, "describe").modifiers.includes("defaultLibrary"), "an explicitly imported function is not defaultLibrary");
+    assert.ok(tokenAt(tokens, 32, "print").modifiers.includes("defaultLibrary"), "a global std function is defaultLibrary");
+    assert.ok(!tokenAt(tokens, 52, "MarkdownNodeKind").modifiers.includes("defaultLibrary"), "an imported type is not defaultLibrary");
+    assert.ok(tokenAt(tokens, 53, "Heading").modifiers.includes("defaultLibrary"), "a std enum member is defaultLibrary");
 });
 
 export async function run(): Promise<void> {
