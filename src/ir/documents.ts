@@ -1,7 +1,8 @@
 import * as path from "node:path";
 import * as vscode from "vscode";
 import { errorMessage } from "../utils.js";
-import { fetchCfg, fetchIrText, invert, mapToSource } from "./data.js";
+import { fetchCfg, fetchIrText } from "./data.js";
+import { invert, mapToSource } from "./linemap.js";
 import { EXTENSIONS, SCHEMES, parseIr, sourceOf, type IrFunction, type IrKind } from "./model.js";
 
 export interface IrDocument {

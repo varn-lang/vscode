@@ -109,3 +109,11 @@ jobs:
           pnpm run audit:completion:corpus ../varn-lang/tests -- --limit 150 --per-file 6 --min 99
           pnpm run audit:completion:corpus ../varn-lang/tests -- --identifiers --limit 100 --per-file 8 --min 97
           pnpm run audit:completion:corpus ../varn-lang/std -- --identifiers --limit 100 --per-file 8 --min 97
+
+      - name: The SSA and the bytecode map to the source on the whole corpus
+        working-directory: varn-extension
+        env:
+          VN_CLI_PATH: ${{ github.workspace }}/varn-lang/target/quick/vn
+        run: |
+          pnpm run audit:ir ../varn-lang/std -- --limit 150 --min 99.9
+          pnpm run audit:ir ../varn-lang/tests -- --limit 150 --min 99.9

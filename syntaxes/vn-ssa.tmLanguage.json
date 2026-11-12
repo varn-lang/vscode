@@ -31,7 +31,7 @@
 			"name": "comment.line.semicolon.vn-ssa"
 		},
 		"function-header": {
-			"match": "^(fn)\\s+(<[^>]+>|[^\\s:]+)(:)(?:\\s+(\\[[^\\]]*\\]))?",
+			"match": "^(fn)\\s+(<[^>]+>|.+?)(:)(?:\\s+(\\[[^\\]]*\\]))?\\s*$",
 			"captures": {
 				"1": {
 					"name": "keyword.declaration.function.vn-ssa"

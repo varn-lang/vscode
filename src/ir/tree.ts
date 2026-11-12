@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
-import { fetchCfg, type CfgBlock, type CfgData, type CfgFunction } from "./data.js";
+import { fetchCfg } from "./data.js";
+import { type CfgBlock, type CfgData, type CfgFunction } from "./linemap.js";
 
 export interface IrReveal {
     sourceUri: string;

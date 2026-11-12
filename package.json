@@ -2,7 +2,7 @@
   "name": "vn-language",
   "displayName": "Varn Language Support",
   "description": "Syntax highlighting, diagnostics, hover, go-to-definition, completions, rename, run and debug for the Varn language.",
-  "version": "0.3.11",
+  "version": "0.4.0",
   "publisher": "Varn",
   "license": "Apache-2.0",
   "repository": {
@@ -23,7 +23,8 @@
     "grammar:lexer": "node scripts/check-grammar-lexer.cjs",
     "semantic:coverage": "node scripts/check-semantic-coverage.cjs",
     "audit:completion": "node scripts/audit-completion.cjs",
-    "audit:completion:corpus": "node scripts/audit-completion-corpus.cjs"
+    "audit:completion:corpus": "node scripts/audit-completion-corpus.cjs",
+    "audit:ir": "node scripts/audit-ir.cjs"
   },
   "icon": "icon.png",
   "engines": {

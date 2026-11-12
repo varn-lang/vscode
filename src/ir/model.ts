@@ -19,8 +19,8 @@ export const SCHEMES: Record<IrKind, string> = { ssa: "vn-ssa", bytecode: "vn-by
 export const EXTENSIONS: Record<IrKind, string> = { ssa: "vn-ssa", bytecode: "vn-bc" };
 export const LANGUAGES: Record<IrKind, string> = { ssa: "vn-ssa", bytecode: "vn-bytecode" };
 
-const SSA_FUNCTION = /^fn\s+(<[^>]+>|[^\s:]+):(?:\s+\[([^\]]*)\])?/;
-const BYTECODE_FUNCTION = /^fn\s+(<[^>]+>|\S+)\s+\(arity \d+, registers \d+, upvalues \d+\)(?:\s+\[([^\]]*)\])?/;
+const SSA_FUNCTION = /^fn\s+(<[^>]+>|.+?):(?:\s+\[([^\]]*)\])?\s*$/;
+const BYTECODE_FUNCTION = /^fn\s+(<[^>]+>|.+?)\s+\(arity \d+, registers \d+, upvalues \d+\)(?:\s+\[([^\]]*)\])?/;
 const SSA_BLOCK = /^\s*(b\d+)\(/;
 const BYTECODE_SECTION = /^\s+(constants|code)\b/;
 
