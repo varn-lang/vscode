@@ -1,16 +1,18 @@
+import * as vscode from "vscode";
 import { getClient } from "../client.js";
 import { type CfgData } from "./linemap.js";
 import { type IrKind } from "./model.js";
 
-export async function executeServerCommand(command: string, sourceUri: string): Promise<unknown> {
+export async function executeServerCommand(command: string, sourceUri: string, ...extra: unknown[]): Promise<unknown> {
     const client = getClient();
     if (!client) throw new Error("the Varn language server is not running");
-    return client.sendRequest("workspace/executeCommand", { command, arguments: [sourceUri] });
+    return client.sendRequest("workspace/executeCommand", { command, arguments: [sourceUri, ...extra] });
 }
 
 export async function fetchIrText(kind: IrKind, sourceUri: string): Promise<string> {
     const commands: Record<IrKind, string> = { ssa: "vn.showSSA", bytecode: "vn.showBytecode", machine: "vn.showMachineCode", clif: "vn.showClif" };
-    const result = await executeServerCommand(commands[kind], sourceUri);
+    const withWrapper = vscode.workspace.getConfiguration("vn").get<boolean>("ir.machineCodeWrapper", false);
+    const result = kind === "machine" ? await executeServerCommand(commands[kind], sourceUri, withWrapper) : await executeServerCommand(commands[kind], sourceUri);
     if (typeof result !== "string") throw new Error("the language server returned nothing: open the file and fix its errors first");
     return result;
 }

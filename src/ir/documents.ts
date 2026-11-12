@@ -48,6 +48,12 @@ export class IrDocumentStore implements vscode.TextDocumentContentProvider, vsco
         this.subscriptions.push(
             this.changed,
             this.storeChanged,
+            vscode.workspace.onDidChangeConfiguration((event) => {
+                if (!event.affectsConfiguration("vn.ir.machineCodeWrapper")) return;
+                for (const document of vscode.workspace.textDocuments) {
+                    if (sourceOf(document.uri)?.kind === "machine") this.changed.fire(document.uri);
+                }
+            }),
             vscode.workspace.onDidSaveTextDocument((document) => schedule(document, true)),
             vscode.workspace.onDidChangeTextDocument((event) => schedule(event.document, false)),
         );
