@@ -55,3 +55,4 @@ const kindOfNode = MarkdownNodeKind.Heading;
 const limitless = Infinity;
 const notNumber = NaN;
 const off = false;
+const nothing = null;

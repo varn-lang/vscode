@@ -289,6 +289,7 @@ test("semantic tokens classify declarations and references", async () => {
     assert.equal(tokenAt(tokens, 54, "Infinity").type, "number");
     assert.equal(tokenAt(tokens, 55, "NaN").type, "number");
     assert.equal(tokenAt(tokens, 56, "false").type, "number");
+    assert.equal(tokenAt(tokens, 57, "null").type, "number");
     assert.equal(tokenAt(tokens, 4, "Color").type, "enum");
     assert.equal(tokenAt(tokens, 16, "area").type, "method");
     assert.equal(tokenAt(tokens, 30, "unit").type, "method");
