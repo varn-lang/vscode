@@ -241,8 +241,7 @@
             "entity.name.type.vn"
           ],
           "decorator": [
-            "entity.name.function.decorator.vn",
-            "meta.decorator.vn"
+            "variable.other.enummember.vn"
           ],
           "regexp": [
             "string.regexp.vn"
@@ -801,6 +800,11 @@
           "type": "boolean",
           "default": true,
           "description": "Show Varn CodeLens actions (Run, Bench, Disasm, AST) at the top of .vn files."
+        },
+        "vn.codeLens.referencesEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show reference counts (1 reference, N references) above functions, classes and interfaces. Disabled by default to keep declare files readable."
         },
         "vn.hotReload.watchBinary": {
           "type": "boolean",

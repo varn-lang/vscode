@@ -35,7 +35,10 @@ export function createClient(
         initializationOptions: {
             vn: {
                 inlayHints: { enabled: vnCfg.get("inlayHints.enabled", true) },
-                codeLens: { enabled: vnCfg.get("codeLens.enabled", true) },
+                codeLens: {
+                    enabled: vnCfg.get("codeLens.enabled", true),
+                    referencesEnabled: vnCfg.get("codeLens.referencesEnabled", false),
+                },
             },
         },
         errorHandler: {

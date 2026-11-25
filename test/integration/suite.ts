@@ -505,7 +505,7 @@ test("semantic tokens classify declarations and references", async () => {
     assert.equal(tokenAt(tokens, 16, "area").type, "method");
     assert.equal(tokenAt(tokens, 30, "unit").type, "method");
     assert.equal(tokenAt(tokens, 34, "/ab+c/i").type, "regexp");
-    assert.equal(tokenAt(tokens, 35, "sealed").type, "decorator");
+    assert.equal(tokenAt(tokens, 35, "sealed").type, "enumMember");
     assert.equal(tokenAt(tokens, 40, "Tools").type, "class");
     assert.equal(tokenAt(tokens, 5, "Red").type, "enumMember");
     assert.equal(tokenAt(tokens, 45, "label").type, "property");

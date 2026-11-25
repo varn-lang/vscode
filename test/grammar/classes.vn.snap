@@ -4,7 +4,7 @@
     "*/" comment.block.documentation.vn
 2: @sealed
     "@" punctuation.decorator.vn
-    "sealed" entity.name.function.decorator.vn
+    "sealed" variable.other.enummember.vn
 3: abstract class Shape<T extends Numeric = int> implements Printable {
     "abstract" meta.class.declaration.vn storage.modifier.vn
     "class" meta.class.declaration.vn storage.type.vn

@@ -94,7 +94,7 @@
 			"match": "(@)([_$[:alpha:]][_$[:alnum:]]*)",
 			"captures": {
 				"1": { "name": "punctuation.decorator.vn" },
-				"2": { "name": "entity.name.function.decorator.vn" }
+				"2": { "name": "variable.other.enummember.vn" }
 			}
 		},
 
