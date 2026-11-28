@@ -1,0 +1,11 @@
+function compute(): int {
+    let answer = 42;
+    try {
+        print("working");
+    } catch (e) {
+        return 0;
+    }
+    return answer;
+}
+
+print(compute());

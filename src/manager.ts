@@ -34,6 +34,8 @@ import { runRepl, runDoctor, runCacheClean, runInitProject, runInstaller } from 
 import { diffBytecode, registerIr, showIr, type VnIrApi } from "./ir/index.js";
 import { registerTaskProvider } from "./tasks.js";
 import { registerTestController } from "./testing/test_controller.js";
+import { registerFormatting } from "./features/format.js";
+import { fixLintProblems } from "./features/lint.js";
 import { VnStdFileSystemProvider, registerStdlibFeatures, openStdModule } from "./features/stdlibFs.js";
 
 type CommandTarget = vscode.Uri | string | undefined;
@@ -246,7 +248,9 @@ export class ExtensionManager {
             taskProvider,
             testController,
             stdlibFeatures,
+            registerFormatting(ctx),
 
+            registerCmd("vn.fixLint", () => fixLintProblems()),
             registerCmd("vn.openStdModule", () => openStdModule()),
             registerCmd("vn.openWalkthrough", () =>
                 vscode.commands.executeCommand("workbench.action.openWalkthrough", `${ctx.extension.id}#vn.getStarted`, false),

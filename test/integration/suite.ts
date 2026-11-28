@@ -99,9 +99,105 @@ test("diagnostics from the server carry the vn source", async () => {
         "the type error is reported as an error",
     );
     assert.ok(
-        diagnostics.every((d) => d.source === "vn"),
-        `every diagnostic has source vn, got ${diagnostics.map((d) => d.source).join(", ")}`,
+        diagnostics.every((d) => d.source === "vn" || d.source === "vn-lint"),
+        `every diagnostic has source vn or vn-lint, got ${diagnostics.map((d) => d.source).join(", ")}`,
     );
+    assert.ok(
+        diagnostics.filter((d) => d.severity === vscode.DiagnosticSeverity.Error).every((d) => d.source === "vn"),
+        "the errors come from the compiler",
+    );
+});
+
+async function applyEdits(document: vscode.TextDocument, edits: vscode.TextEdit[]): Promise<string> {
+    const workspaceEdit = new vscode.WorkspaceEdit();
+    workspaceEdit.set(document.uri, edits);
+    assert.equal(await vscode.workspace.applyEdit(workspaceEdit), true, "the edits apply");
+    return document.getText();
+}
+
+async function openFixture(name: string): Promise<vscode.TextDocument> {
+    await activate();
+    const document = await vscode.workspace.openTextDocument(workspaceFile(name));
+    await vscode.window.showTextDocument(document);
+    return document;
+}
+
+async function revert(): Promise<void> {
+    await vscode.commands.executeCommand("workbench.action.files.revert");
+}
+
+test("document formatting comes from vn fmt and is stable", async () => {
+    const document = await openFixture("unformatted.vn");
+    const options = { tabSize: 4, insertSpaces: true };
+    const edits = await vscode.commands.executeCommand<vscode.TextEdit[]>("vscode.executeFormatDocumentProvider", document.uri, options);
+    assert.ok(edits && edits.length > 0, "the unformatted file produces edits");
+    const text = await applyEdits(document, edits);
+    assert.match(text, /function add\(a: int, b: int\): int \{\n    return a \+ b\n\}/);
+    assert.match(text, /function mul\(a: int, b: int\): int \{/);
+    const again = await vscode.commands.executeCommand<vscode.TextEdit[]>("vscode.executeFormatDocumentProvider", document.uri, options);
+    assert.deepEqual(again ?? [], [], "formatting an already formatted file changes nothing");
+    await revert();
+});
+
+test("range formatting only touches the selected lines", async () => {
+    const document = await openFixture("unformatted.vn");
+    const edits = await vscode.commands.executeCommand<vscode.TextEdit[]>(
+        "vscode.executeFormatRangeProvider",
+        document.uri,
+        new vscode.Range(0, 0, 2, 1),
+        { tabSize: 4, insertSpaces: true },
+    );
+    assert.ok(edits && edits.length > 0, "the selected function produces edits");
+    const text = await applyEdits(document, edits);
+    assert.match(text, /function add\(a: int, b: int\): int \{/, "the selected function is formatted");
+    assert.match(text, /function {3}mul\(a:int,b:int\):int\{/, "the function outside the range is untouched");
+    await revert();
+});
+
+test("the linter findings are published beside the compiler diagnostics", async () => {
+    const document = await openFixture("lint.vn");
+    const diagnostics = await until("lint diagnostics for lint.vn", () => {
+        const found = vscode.languages.getDiagnostics(document.uri).filter((d) => d.source === "vn-lint");
+        return found.length >= 2 ? found : undefined;
+    });
+    const codes = diagnostics.map((d) => String((d.code as { value?: unknown } | string | number | undefined) instanceof Object ? (d.code as { value: unknown }).value : d.code));
+    assert.ok(codes.includes("VN6002"), `prefer-const is reported, got ${codes.join(", ")}`);
+    assert.ok(codes.includes("VN6001"), `the unused catch binding is reported, got ${codes.join(", ")}`);
+});
+
+test("each lint fix is offered as a quick fix", async () => {
+    const document = await openFixture("lint.vn");
+    const diagnostics = await until("lint diagnostics for lint.vn", () => {
+        const found = vscode.languages.getDiagnostics(document.uri).filter((d) => d.source === "vn-lint");
+        return found.length >= 2 ? found : undefined;
+    });
+    const letLine = diagnostics.find((d) => d.range.start.line === 1);
+    assert.ok(letLine, "prefer-const sits on the let");
+    const actions = await vscode.commands.executeCommand<vscode.CodeAction[]>(
+        "vscode.executeCodeActionProvider",
+        document.uri,
+        letLine.range,
+        vscode.CodeActionKind.QuickFix.value,
+    );
+    const fix = actions.find((action) => action.title.includes("const"));
+    assert.ok(fix?.edit, `a const quick fix with an edit, got ${actions.map((action) => action.title).join(", ")}`);
+    assert.equal(await vscode.workspace.applyEdit(fix.edit), true);
+    assert.match(document.getText(), /const answer = 42;/);
+    await revert();
+});
+
+test("Varn: Fix Lint Problems applies every auto-fixable finding", async () => {
+    const document = await openFixture("lint.vn");
+    await until("lint diagnostics for lint.vn", () => {
+        const found = vscode.languages.getDiagnostics(document.uri).filter((d) => d.source === "vn-lint");
+        return found.length >= 2 ? found : undefined;
+    });
+    await vscode.commands.executeCommand("vn.fixLint");
+    await until("the fixes in the buffer", () => (document.getText().includes("const answer") ? true : undefined), 20_000);
+    const text = document.getText();
+    assert.match(text, /const answer = 42;/);
+    assert.match(text, /\} catch \{/, "the unused catch binding is gone");
+    await revert();
 });
 
 test("the stdlib is browsable through the vn-std file system", async () => {

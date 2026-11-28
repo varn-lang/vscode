@@ -49,7 +49,19 @@ export function createClient(
 
     client = new LanguageClient("vn", "Varn Language Server", serverOptions, clientOptions);
     registerCommandsIndividually(client);
+    leaveFormattingToVnFmt(client);
     return client;
+}
+
+/**
+ * Formatting comes from `vn fmt` through the extension's own providers (src/features/format.ts), so the
+ * server's formatting registrations are not forwarded to the editor and there is one formatter, not two.
+ */
+function leaveFormattingToVnFmt(languageClient: LanguageClient): void {
+    const document = languageClient.getFeature("textDocument/formatting");
+    if (document) document.register = () => undefined;
+    const range = languageClient.getFeature("textDocument/rangeFormatting");
+    if (range) range.register = () => undefined;
 }
 
 /**

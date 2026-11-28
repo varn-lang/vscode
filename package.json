@@ -349,6 +349,11 @@
         "category": "Varn"
       },
       {
+        "command": "vn.fixLint",
+        "title": "Fix Lint Problems",
+        "category": "Varn"
+      },
+      {
         "command": "vn.runFile",
         "title": "Run File",
         "category": "Varn",
