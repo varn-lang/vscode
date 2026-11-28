@@ -13,8 +13,18 @@ export async function fixLintProblems(): Promise<void> {
         void vscode.window.showInformationMessage("Open a Varn file to fix its lint problems.");
         return;
     }
-    await vscode.commands.executeCommand("editor.action.sourceAction", {
-        kind: FIX_ALL_KIND,
-        apply: "first",
-    });
+    const document = editor.document;
+    const whole = new vscode.Range(0, 0, document.lineCount, 0);
+    const actions = await vscode.commands.executeCommand<vscode.CodeAction[]>(
+        "vscode.executeCodeActionProvider",
+        document.uri,
+        whole,
+        FIX_ALL_KIND,
+    );
+    const fixAll = actions?.find((action) => action.kind?.value === FIX_ALL_KIND && action.edit);
+    if (!fixAll?.edit) {
+        void vscode.window.showInformationMessage("There is nothing to fix automatically.");
+        return;
+    }
+    await vscode.workspace.applyEdit(fixAll.edit);
 }
