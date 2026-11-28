@@ -5,6 +5,7 @@ import { SCHEMES, type IrKind } from "./model.js";
 import { registerIrLanguageFeatures } from "./providers.js";
 import { IrSync, type IrSyncEvent } from "./sync.js";
 import { IrTreeProvider, type IrReveal } from "./tree.js";
+import { bindViewContext } from "./view.js";
 
 type Target = vscode.Uri | string | undefined;
 
@@ -34,7 +35,8 @@ export async function diffBytecode(target: Target): Promise<void> {
     await vscode.commands.executeCommand("vscode.diff", source, irUri("bytecode", source), `${name} (source) <-> bytecode`);
 }
 
-export function registerIr(): { disposable: vscode.Disposable; api: VnIrApi } {
+export function registerIr(context: vscode.ExtensionContext): { disposable: vscode.Disposable; api: VnIrApi } {
+    bindViewContext(context);
     const store = new IrDocumentStore();
     const sync = new IrSync(store);
     const tree = new IrTreeProvider();

@@ -209,7 +209,7 @@ test("the SSA opens in a native editor with blocks, folding, references and hove
     assert.ok(folding.length >= symbols.length, "every function can be folded");
     const lines = document.getText().split("\n");
     const greetStart = lines.findIndex((line) => line.startsWith("fn greet:"));
-    const useLine = lines.findIndex((line, index) => index > greetStart && /add\.str v\d+, v0/.test(line));
+    const useLine = lines.findIndex((line, index) => index > greetStart && /strconcat v\d+, v0/.test(line));
     assert.ok(useLine > greetStart, "greet adds its parameter");
     const column = lines[useLine].lastIndexOf("v0") + 1;
     const definitions = await vscode.commands.executeCommand<vscode.Location[]>(
@@ -224,7 +224,7 @@ test("the SSA opens in a native editor with blocks, folding, references and hove
         new vscode.Position(useLine, column),
     );
     assert.ok(references.length >= 2, "the parameter is declared and used");
-    const operationColumn = lines[useLine].indexOf("add.str") + 1;
+    const operationColumn = lines[useLine].indexOf("strconcat") + 1;
     const hovers = await vscode.commands.executeCommand<vscode.Hover[]>(
         "vscode.executeHoverProvider",
         document.uri,

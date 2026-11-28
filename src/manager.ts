@@ -229,7 +229,7 @@ export class ExtensionManager {
     private startCommands(): void {
         const ctx = this.context;
 
-        const ir = registerIr();
+        const ir = registerIr(ctx);
         this.ir = ir.api;
         const taskProvider = registerTaskProvider(ctx);
         const testController = registerTestController(ctx);
