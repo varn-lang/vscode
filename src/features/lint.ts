@@ -14,17 +14,31 @@ export async function fixLintProblems(): Promise<void> {
         return;
     }
     const document = editor.document;
-    const whole = new vscode.Range(0, 0, document.lineCount, 0);
-    const actions = await vscode.commands.executeCommand<vscode.CodeAction[]>(
-        "vscode.executeCodeActionProvider",
-        document.uri,
-        whole,
-        FIX_ALL_KIND,
-    );
+    const actions = await requestFixAll(document);
     const fixAll = actions?.find((action) => action.kind?.value === FIX_ALL_KIND && action.edit);
     if (!fixAll?.edit) {
         void vscode.window.showInformationMessage("There is nothing to fix automatically.");
         return;
     }
     await vscode.workspace.applyEdit(fixAll.edit);
+}
+
+const MAX_ATTEMPTS = 5;
+
+async function requestFixAll(document: vscode.TextDocument): Promise<vscode.CodeAction[] | undefined> {
+    for (let attempt = 1; ; attempt += 1) {
+        try {
+            return await vscode.commands.executeCommand<vscode.CodeAction[]>(
+                "vscode.executeCodeActionProvider",
+                document.uri,
+                new vscode.Range(0, 0, document.lineCount, 0),
+                FIX_ALL_KIND,
+            );
+        } catch (error) {
+            const contentModified = error instanceof Error && error.name === "Canceled";
+            if (!contentModified || attempt === MAX_ATTEMPTS) {
+                throw error;
+            }
+        }
+    }
 }
