@@ -3,6 +3,7 @@ import * as path from "node:path";
 import * as fs from "node:fs";
 import { runInOutputChannel, resolveCliPath, formatTerminalCommand } from "./base.js";
 import { INSTALL_GUIDE, reportMissingBinary } from "../binary.js";
+import { CLI } from "../cli.js";
 
 function getWorkspaceDir(context: vscode.ExtensionContext): string {
     return vscode.workspace.workspaceFolders?.[0]?.uri.fsPath ?? context.extensionPath;
@@ -21,21 +22,21 @@ function runRepl(context: vscode.ExtensionContext): void {
 
     const terminal = vscode.window.createTerminal({ name: "Varn REPL", cwd: getWorkspaceDir(context) });
     terminal.show(true);
-    terminal.sendText(formatTerminalCommand(cliPath, ["repl"]));
+    terminal.sendText(formatTerminalCommand(cliPath, CLI.repl()));
 }
 
 /** Run diagnostic checks (vn doctor). */
 function runDoctor(context: vscode.ExtensionContext): void {
     const cliPath = requireCli(context);
     if (!cliPath) return;
-    runInOutputChannel(cliPath, ["doctor"], getWorkspaceDir(context), "Varn Doctor");
+    runInOutputChannel(cliPath, CLI.doctor(), getWorkspaceDir(context), "Varn Doctor");
 }
 
 /** Clean the compiler build cache (vn cache clean). */
 function runCacheClean(context: vscode.ExtensionContext): void {
     const cliPath = requireCli(context);
     if (!cliPath) return;
-    runInOutputChannel(cliPath, ["cache", "clean"], getWorkspaceDir(context), "Cache: Clean Cache");
+    runInOutputChannel(cliPath, CLI.cacheClean(), getWorkspaceDir(context), "Cache: Clean Cache");
 }
 
 /** Initialize a new Varn project (vn init [dir] [--name name]). */
@@ -53,9 +54,7 @@ async function runInitProject(context: vscode.ExtensionContext): Promise<void> {
         placeHolder: "my-project",
     });
 
-    const args = ["init"];
-    if (dir?.trim()) args.push(dir.trim());
-    if (name?.trim()) args.push("--name", name.trim());
+    const args = CLI.init(dir?.trim() ?? "", name?.trim() ?? "");
 
     runInOutputChannel(cliPath, args, getWorkspaceDir(context), "Init: New Project");
 }
@@ -81,7 +80,7 @@ async function runInstaller(context: vscode.ExtensionContext): Promise<void> {
 
     const terminal = vscode.window.createTerminal({ name: "Varn Install Runtime", cwd: root });
     terminal.show(true);
-    terminal.sendText(`powershell -ExecutionPolicy Bypass -File "${script}"`);
+    terminal.sendText(`pwsh -NoProfile -ExecutionPolicy Bypass -File "${script}"`);
 }
 
 export { runRepl, runDoctor, runCacheClean, runInitProject, runInstaller };

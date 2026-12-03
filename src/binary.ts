@@ -121,12 +121,3 @@ function pruneShadowCopies(root: string, keep: string): void {
     }
 }
 
-/**
- * Arguments that turn the Varn CLI into a language server on stdio.
- *
- * The server ships inside `vn` rather than as its own binary: the stdlib
- * bundle is fingerprint-locked to the compiler that built it, so two
- * binaries could disagree about which std is valid. One binary makes that
- * impossible.
- */
-export const LSP_ARGS = ["lsp"];

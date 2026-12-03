@@ -1,6 +1,7 @@
 import * as vscode from "vscode";
 import { runInOutputChannel, resolveCliPath } from "./base.js";
 import { reportMissingBinary } from "../binary.js";
+import { CLI } from "../cli.js";
 
 function getWorkspaceDir(context: vscode.ExtensionContext): string {
     return vscode.workspace.workspaceFolders?.[0]?.uri.fsPath ?? context.extensionPath;
@@ -16,14 +17,14 @@ function requireCli(context: vscode.ExtensionContext): string | undefined {
 function runPkgInstall(context: vscode.ExtensionContext): void {
     const cliPath = requireCli(context);
     if (!cliPath) return;
-    runInOutputChannel(cliPath, ["pkg", "install"], getWorkspaceDir(context), "Pkg: Install Dependencies");
+    runInOutputChannel(cliPath, CLI.pkgInstall(), getWorkspaceDir(context), "Pkg: Install Dependencies");
 }
 
 /** Update project dependencies (vn pkg update). */
 function runPkgUpdate(context: vscode.ExtensionContext): void {
     const cliPath = requireCli(context);
     if (!cliPath) return;
-    runInOutputChannel(cliPath, ["pkg", "update"], getWorkspaceDir(context), "Pkg: Update Dependencies");
+    runInOutputChannel(cliPath, CLI.pkgUpdate(), getWorkspaceDir(context), "Pkg: Update Dependencies");
 }
 
 /** Add a dependency to the project (vn pkg add <alias> <origin>). */
@@ -43,7 +44,7 @@ async function runPkgAdd(context: vscode.ExtensionContext): Promise<void> {
     });
     if (!origin) return;
 
-    runInOutputChannel(cliPath, ["pkg", "add", alias, origin], getWorkspaceDir(context), `Pkg: Add ${alias}`);
+    runInOutputChannel(cliPath, CLI.pkgAdd(alias, origin), getWorkspaceDir(context), `Pkg: Add ${alias}`);
 }
 
 /** Remove a dependency from the project (vn pkg remove <alias>). */
@@ -57,7 +58,7 @@ async function runPkgRemove(context: vscode.ExtensionContext): Promise<void> {
     });
     if (!alias) return;
 
-    runInOutputChannel(cliPath, ["pkg", "remove", alias], getWorkspaceDir(context), `Pkg: Remove ${alias}`);
+    runInOutputChannel(cliPath, CLI.pkgRemove(alias), getWorkspaceDir(context), `Pkg: Remove ${alias}`);
 }
 
 export { runPkgInstall, runPkgUpdate, runPkgAdd, runPkgRemove };

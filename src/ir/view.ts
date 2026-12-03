@@ -2,8 +2,7 @@ import { spawn } from "node:child_process";
 import * as path from "node:path";
 import * as vscode from "vscode";
 import { BINARY_NOT_FOUND, resolveCliPath } from "../binary.js";
-
-export type ViewKind = "machine" | "clif";
+import { CLI, type ViewKind } from "../cli.js";
 
 let extensionContext: vscode.ExtensionContext | undefined;
 
@@ -14,7 +13,7 @@ export function bindViewContext(context: vscode.ExtensionContext): void {
 const ANSI = /\u001b\[[0-9;]*m/g;
 
 /**
- * Machine code and Cranelift IR come from the `vn view` tool, not from the language server:
+ * Machine code and Cranelift IR come from the `vn inspect` tool, not from the language server:
  * they need the JIT backend, which the server deliberately does not link. The open buffer is
  * sent on stdin so the view reflects unsaved edits while imports still resolve from the file.
  */
@@ -26,8 +25,7 @@ export async function fetchViewText(kind: ViewKind, sourceUri: string, withWrapp
 
     const uri = vscode.Uri.parse(sourceUri);
     const document = await vscode.workspace.openTextDocument(uri);
-    const args = ["view", kind, uri.fsPath, "--stdin"];
-    if (withWrapper) args.push("--wrapper");
+    const args = CLI.inspectView(kind, uri.fsPath, withWrapper);
     const cwd = vscode.workspace.getWorkspaceFolder(uri)?.uri.fsPath ?? path.dirname(uri.fsPath);
 
     return new Promise<string>((resolve, reject) => {
@@ -43,7 +41,7 @@ export async function fetchViewText(kind: ViewKind, sourceUri: string, withWrapp
                 return;
             }
             const message = Buffer.concat(stderr).toString("utf8").replace(ANSI, "").trim();
-            reject(new Error(message || `vn view exited with code ${code}`));
+            reject(new Error(message || `vn inspect exited with code ${code}`));
         });
         child.stdin.on("error", () => undefined);
         child.stdin.end(document.getText());

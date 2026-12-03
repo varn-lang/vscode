@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
 import { reportMissingBinary, resolveCliPath, resolveServerPath } from "./binary.js";
+import { CLI } from "./cli.js";
 
 export class VnDebugAdapterFactory implements vscode.DebugAdapterDescriptorFactory {
     constructor(private readonly context: vscode.ExtensionContext) {}
@@ -10,7 +11,7 @@ export class VnDebugAdapterFactory implements vscode.DebugAdapterDescriptorFacto
             void reportMissingBinary();
             return undefined;
         }
-        return new vscode.DebugAdapterExecutable(resolveServerPath(cliPath), ["dap"]);
+        return new vscode.DebugAdapterExecutable(resolveServerPath(cliPath), CLI.debugAdapter());
     }
 }
 

@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { BINARY_NOT_FOUND, resolveCliPath } from "../binary.js";
 import { errorMessage, stripAnsi } from "../utils.js";
 import { getClient } from "../client.js";
+import { CLI } from "../cli.js";
 
 interface AstJsonNode {
     label?: string;
@@ -116,7 +117,7 @@ function getAstForFileCli(context: vscode.ExtensionContext, filePath: string): P
             return;
         }
 
-        const proc = spawn(cliPath, ["debug", filePath, "-p", "ast"], { cwd: path.dirname(filePath) });
+        const proc = spawn(cliPath, CLI.inspectPhases(filePath, ["ast"]), { cwd: path.dirname(filePath) });
         let stdout = "";
         let stderr = "";
 

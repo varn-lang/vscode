@@ -3,7 +3,8 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { State, type LanguageClient } from "vscode-languageclient/node";
 
-import { INSTALL_GUIDE, reportMissingBinary, resolveCliPath, resolveServerPath, LSP_ARGS } from "./binary.js";
+import { CLI } from "./cli.js";
+import { INSTALL_GUIDE, reportMissingBinary, resolveCliPath, resolveServerPath } from "./binary.js";
 import { initStatusBar, setLspStatus, setStatusProvider, disposeStatusBar } from "./status.js";
 import { showActionsHub } from "./commands/hub.js";
 import { createClient, stopClient, getClient } from "./client.js";
@@ -159,7 +160,7 @@ export class ExtensionManager {
 
         const serverPath = resolveServerPath(lspPath);
         log().info(`Language server: ${serverPath}${serverPath === lspPath ? "" : ` (copy of ${lspPath})`}`);
-        this.trackClientState(createClient(serverPath, this.lspOutputChannel, LSP_ARGS));
+        this.trackClientState(createClient(serverPath, this.lspOutputChannel, CLI.languageServer()));
         this.restartWhenRebuilt(lspPath);
     }
 
@@ -273,7 +274,7 @@ export class ExtensionManager {
                 }
                 setLspStatus("starting");
                 const channel = this.lspOutputChannel ?? vscode.window.createOutputChannel("Varn Language Server", { log: true });
-                const client = createClient(resolveServerPath(lspPath), channel, LSP_ARGS);
+                const client = createClient(resolveServerPath(lspPath), channel, CLI.languageServer());
                 this.trackClientState(client);
                 try {
                     await client.start();

@@ -3,25 +3,9 @@ import * as path from "node:path";
 import { resolveTargetFile, runInOutputChannel, resolveCliPath, formatTerminalCommand } from "./base.js";
 import { reportMissingBinary } from "../binary.js";
 import { updateBuildModeStatusBar } from "../status.js";
+import { CLI, INSPECT_PHASES } from "../cli.js";
 
 type TargetUri = vscode.Uri | string | undefined;
-
-const DEBUG_PHASES = [
-    "tokens",
-    "ast",
-    "bytecode",
-    "symbols",
-    "binds",
-    "modules",
-    "types",
-    "expr",
-    "errors",
-    "trace",
-    "calls",
-    "consts",
-    "scope",
-    "graph",
-];
 
 function toUri(target: TargetUri): vscode.Uri | undefined {
     return typeof target === "string" ? vscode.Uri.parse(target) : target;
@@ -56,8 +40,7 @@ function runVnFile(
     if (!run) return;
 
     const verbose = opts.verbose ?? vscode.workspace.getConfiguration("vn").get<boolean>("run.verbose") ?? false;
-    const args = ["run", run.file];
-    if (verbose) args.push("--verbose");
+    const args = CLI.run(run.file, verbose);
 
     if (opts.terminal) {
         const terminal = vscode.window.createTerminal({ name: `Varn Run: ${run.name}`, cwd: run.cwd });
@@ -71,33 +54,33 @@ function runVnFile(
 /** Check types in a Varn file (vn check). */
 function runCheck(context: vscode.ExtensionContext, uri: TargetUri): void {
     const run = prepare(context, uri);
-    if (run) runInOutputChannel(run.cliPath, ["check", run.file], run.cwd, `Check: ${run.name}`);
+    if (run) runInOutputChannel(run.cliPath, CLI.check(run.file), run.cwd, `Check: ${run.name}`);
 }
 
 /** Compile a Varn file (vn build). */
 function runBuild(context: vscode.ExtensionContext, uri: TargetUri): void {
     const run = prepare(context, uri);
-    if (run) runInOutputChannel(run.cliPath, ["build", run.file], run.cwd, `Build: ${run.name}`);
+    if (run) runInOutputChannel(run.cliPath, CLI.build(run.file), run.cwd, `Build: ${run.name}`);
 }
 
-/** Inspect specific debug phases (vn debug -p <phases>). */
+/** Inspect specific debug phases (vn inspect phases -p <phases>). */
 function runWithDebugPhase(context: vscode.ExtensionContext, uri: TargetUri, phases: string[], label: string): void {
     const run = prepare(context, uri);
     if (!run) return;
-    runInOutputChannel(run.cliPath, ["debug", run.file, "-p", phases.join(",")], run.cwd, `${label}: ${run.name}`);
+    runInOutputChannel(run.cliPath, CLI.inspectPhases(run.file, phases), run.cwd, `${label}: ${run.name}`);
 }
 
 /** Benchmark a Varn file (vn bench). */
 function runBench(context: vscode.ExtensionContext, uri: TargetUri): void {
     const run = prepare(context, uri);
-    if (run) runInOutputChannel(run.cliPath, ["bench", run.file], run.cwd, `Bench: ${run.name}`);
+    if (run) runInOutputChannel(run.cliPath, CLI.bench(run.file), run.cwd, `Bench: ${run.name}`);
 }
 
-/** Prompt for debug phases and run the debug tool. */
+/** Prompt for debug phases and inspect them. */
 async function runWithPhases(context: vscode.ExtensionContext, uri: TargetUri): Promise<void> {
     if (!resolveTargetFile(toUri(uri))) return;
 
-    const selected = await vscode.window.showQuickPick(DEBUG_PHASES, {
+    const selected = await vscode.window.showQuickPick(INSPECT_PHASES, {
         canPickMany: true,
         placeHolder: "Select debug phases to enable",
     });
@@ -112,7 +95,7 @@ function runTest(context: vscode.ExtensionContext, uri: TargetUri, testName?: st
     const run = prepare(context, uri);
     if (!run) return;
     const label = testName ? `${testName} (whole file)` : run.name;
-    runInOutputChannel(run.cliPath, ["test", run.file], run.cwd, `Test ${label}`);
+    runInOutputChannel(run.cliPath, CLI.test(run.file), run.cwd, `Test ${label}`);
 }
 
 /**
@@ -123,7 +106,7 @@ function runBenchmark(context: vscode.ExtensionContext, uri: TargetUri, benchNam
     const run = prepare(context, uri);
     if (!run) return;
     const label = benchName ? `${benchName} (whole file)` : run.name;
-    runInOutputChannel(run.cliPath, ["bench", run.file], run.cwd, `Benchmark ${label}`);
+    runInOutputChannel(run.cliPath, CLI.bench(run.file), run.cwd, `Benchmark ${label}`);
 }
 
 /** Toggle the build mode between debug and release. */

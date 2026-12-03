@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { reportMissingBinary, resolveCliPath } from "../binary.js";
 import { stripAnsi } from "../utils.js";
 import { scanTests, type ScannedCase } from "./scan.js";
+import { CLI } from "../cli.js";
 
 interface FileRun {
     code: number | null;
@@ -205,7 +206,7 @@ class VnTestController implements vscode.Disposable {
         const start = Date.now();
 
         return new Promise((resolve) => {
-            const proc = spawn(cliPath, [isBench ? "bench" : "test", filePath], { cwd: path.dirname(filePath) });
+            const proc = spawn(cliPath, isBench ? CLI.bench(filePath) : CLI.test(filePath), { cwd: path.dirname(filePath) });
             let stdout = "";
             let stderr = "";
             let settled = false;

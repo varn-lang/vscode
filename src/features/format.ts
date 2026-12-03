@@ -3,6 +3,7 @@ import * as path from "node:path";
 import * as vscode from "vscode";
 import { BINARY_NOT_FOUND, resolveCliPath } from "../binary.js";
 import { log } from "../log.js";
+import { CLI } from "../cli.js";
 
 const ANSI = /\u001b\[[0-9;]*m/g;
 const LCS_CELL_LIMIT = 4_000_000;
@@ -22,7 +23,7 @@ export async function formatText(context: vscode.ExtensionContext, document: vsc
     const cli = resolveCliPath(context);
     if (!cli) throw new Error(BINARY_NOT_FOUND);
     const cwd = vscode.workspace.getWorkspaceFolder(document.uri)?.uri.fsPath ?? path.dirname(document.uri.fsPath);
-    const args = ["fmt", "--stdin", "--stdin-filename", document.uri.fsPath];
+    const args = CLI.formatStdin(document.uri.fsPath);
 
     return new Promise<string>((resolve, reject) => {
         const child = spawn(cli, args, { cwd, env: { ...process.env, NO_COLOR: "1" } });

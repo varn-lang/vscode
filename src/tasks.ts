@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import { CLI } from "./cli.js";
 import { resolveCliPath } from "./binary.js";
 
 interface VnTaskDefinition extends vscode.TaskDefinition {
@@ -33,7 +34,7 @@ export class VnTaskProvider implements vscode.TaskProvider {
                 rootFolder,
                 name,
                 "Varn",
-                new vscode.ProcessExecution(cliPath, [task]),
+                new vscode.ProcessExecution(cliPath, CLI.task(task)),
                 "$vn",
             );
             built.group = group;
