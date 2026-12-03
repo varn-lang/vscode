@@ -16,6 +16,7 @@
     "smoke": "node scripts/smoke-load.cjs",
     "typecheck": "tsc -p .",
     "check:manifest": "node scripts/check-manifest.cjs",
+    "check:cli": "node scripts/check-cli-contract.cjs",
     "scan:tests": "node scripts/check-test-scan.mjs",
     "check:naming": "node scripts/check-naming.cjs",
     "test:integration": "pnpm run bundle && node scripts/run-integration.mjs",
