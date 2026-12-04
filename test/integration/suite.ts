@@ -524,6 +524,46 @@ test("a vn debug session starts and stops", async () => {
     await vscode.debug.stopDebugging(session);
 });
 
+test("a debugged program reads input from its terminal", async () => {
+    await activate();
+    const folder = vscode.workspace.workspaceFolders?.[0];
+    assert.ok(folder);
+    const program = workspaceFile("debug-input.vn");
+    const breakpoint = new vscode.SourceBreakpoint(new vscode.Location(program, new vscode.Position(2, 0)));
+    vscode.debug.addBreakpoints([breakpoint]);
+    let stopped: vscode.DebugSession | undefined;
+    const tracker = vscode.debug.registerDebugAdapterTrackerFactory("vn", {
+        createDebugAdapterTracker: (session) => ({
+            onDidSendMessage: (message: { type: string; event?: string }) => {
+                if (message.type === "event" && message.event === "stopped") stopped = session;
+            },
+        }),
+    });
+    try {
+        const accepted = await vscode.debug.startDebugging(folder, {
+            type: "vn",
+            request: "launch",
+            name: "Debug debug-input.vn",
+            program: program.fsPath,
+        });
+        assert.equal(accepted, true, "VS Code accepted the vn launch configuration");
+        const terminal = await until("the debug terminal", () => vscode.window.terminals.find((t) => t.name.includes("Debug")));
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        terminal.sendText("ada");
+        const session = await until("a stop at the breakpoint", () => stopped);
+        const { scopes } = await session.customRequest("scopes", { frameId: 0 });
+        const found: { name: string; value: string }[] = [];
+        for (const scope of scopes) {
+            found.push(...(await session.customRequest("variables", { variablesReference: scope.variablesReference })).variables);
+        }
+        assert.match(found.find((v) => v.name === "greeting")?.value ?? "", /hello ada/);
+        await vscode.debug.stopDebugging(session);
+    } finally {
+        tracker.dispose();
+        vscode.debug.removeBreakpoints([breakpoint]);
+    }
+});
+
 interface DecodedToken {
     line: number;
     text: string;

@@ -1,17 +1,22 @@
+import * as path from "node:path";
 import * as vscode from "vscode";
 import { reportMissingBinary, resolveCliPath, resolveServerPath } from "./binary.js";
-import { CLI } from "./cli.js";
+import { TerminalDebugAdapter } from "./debugTerminal.js";
 
 export class VnDebugAdapterFactory implements vscode.DebugAdapterDescriptorFactory {
     constructor(private readonly context: vscode.ExtensionContext) {}
 
-    createDebugAdapterDescriptor(): vscode.DebugAdapterDescriptor | undefined {
+    createDebugAdapterDescriptor(session: vscode.DebugSession): vscode.DebugAdapterDescriptor | undefined {
         const cliPath = resolveCliPath(this.context);
         if (!cliPath) {
             void reportMissingBinary();
             return undefined;
         }
-        return new vscode.DebugAdapterExecutable(resolveServerPath(cliPath), CLI.debugAdapter());
+        const folder = session.workspaceFolder;
+        const cwd = folder?.uri.fsPath ?? path.dirname(session.configuration.program as string);
+        return new vscode.DebugAdapterInlineImplementation(
+            new TerminalDebugAdapter(resolveServerPath(cliPath), cwd, folder ?? vscode.TaskScope.Workspace),
+        );
     }
 }
 

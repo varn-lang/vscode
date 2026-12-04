@@ -47,5 +47,5 @@ export const CLI = {
     pkgRemove: (alias: string) => ["pkg", "remove", alias],
     task: (name: "build" | "check" | "test") => (name === "build" ? [name, "${file}"] : [name]),
     languageServer: () => ["lsp"],
-    debugAdapter: () => ["dap"],
+    debugAdapter: (address: string) => ["dap", "--connect", address],
 };

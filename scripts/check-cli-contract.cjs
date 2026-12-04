@@ -48,7 +48,7 @@ const parsedOnly = {
     pkgAdd: CLI.pkgAdd("alias", "origin"),
     pkgRemove: CLI.pkgRemove("alias"),
     languageServer: CLI.languageServer(),
-    debugAdapter: CLI.debugAdapter(),
+    debugAdapter: CLI.debugAdapter("127.0.0.1:9"),
 };
 
 const failures = [];

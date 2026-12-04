@@ -1,0 +1,3 @@
+const name = input("name? ")
+const greeting = "hello " + name
+print(greeting)
