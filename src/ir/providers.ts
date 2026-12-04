@@ -14,7 +14,7 @@ interface Parsed {
     functions: IrFunction[];
 }
 
-const NAVIGABLE = /^(tir#\d+|[vbr]\d+|#\d+|block\d+|(?:sig|fn|gv|ss)\d+|0x[0-9a-fA-F]+)$/;
+const NAVIGABLE = /^(tir#\d+|[vbr]\d+|#\d+|block\d+|L\d+|(?:sig|fn|gv|ss)\d+|0x[0-9a-fA-F]+)$/;
 
 function parse(document: vscode.TextDocument): Parsed {
     const kind = kindOfLanguage(document.languageId) ?? "bytecode";
@@ -91,6 +91,7 @@ function definitionOf(parsed: Parsed, token: string, atLine: number): Found | un
         return undefined;
     }
     if (kind === "machine") {
+        if (/^L\d+$/.test(token)) return search(lines, fn.line, fn.endLine, new RegExp(`^\\s+(${escaped}):`));
         const target = /^0x([0-9a-fA-F]+)$/.exec(token);
         if (!target) return undefined;
         const wanted = parseInt(target[1], 16);
@@ -234,6 +235,11 @@ export class IrLanguageFeatures
         if (blockPattern.test(token.text) && (parsed.kind === "ssa" || parsed.kind === "clif")) {
             const from = predecessors(parsed, fn, token.text);
             markdown.appendMarkdown(`Block **${token.text}**  \n${from.length ? `reached from ${from.join(", ")}` : "entry block or unreachable"}`);
+            return new vscode.Hover(markdown, range);
+        }
+        if (parsed.kind === "machine" && /^L\d+$/.test(token.text) && definition) {
+            const jumps = occurrences(parsed.lines, fn.line, fn.endLine, token.text).filter((found) => found.line !== definition.line);
+            markdown.appendMarkdown(`Jump target **${token.text}**, reached by ${jumps.length} jump${jumps.length === 1 ? "" : "s"}`);
             return new vscode.Hover(markdown, range);
         }
         if (parsed.kind === "machine" && /^0x[0-9a-fA-F]+$/.test(token.text)) {

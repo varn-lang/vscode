@@ -3,9 +3,21 @@
 	"name": "Varn Machine Code",
 	"scopeName": "source.vn-asm",
 	"patterns": [
-		{ "include": "#comment" },
-		{ "include": "#function-header" },
-		{ "include": "#instruction" }
+		{
+			"include": "#source-line"
+		},
+		{
+			"include": "#label"
+		},
+		{
+			"include": "#comment"
+		},
+		{
+			"include": "#function-header"
+		},
+		{
+			"include": "#instruction"
+		}
 	],
 	"repository": {
 		"comment": {
@@ -15,24 +27,51 @@
 		"function-header": {
 			"match": "^(fn)\\s+(<[^>]+>|.+?)\\s+(\\[)([^\\]]*)(\\])\\s*$",
 			"captures": {
-				"1": { "name": "keyword.declaration.function.vn-asm" },
-				"2": { "name": "entity.name.function.vn-asm" },
-				"3": { "name": "punctuation.definition.tag.begin.vn-asm" },
-				"4": { "name": "storage.modifier.vn-asm" },
-				"5": { "name": "punctuation.definition.tag.end.vn-asm" }
+				"1": {
+					"name": "keyword.declaration.function.vn-asm"
+				},
+				"2": {
+					"name": "entity.name.function.vn-asm"
+				},
+				"3": {
+					"name": "punctuation.definition.tag.begin.vn-asm"
+				},
+				"4": {
+					"name": "storage.modifier.vn-asm"
+				},
+				"5": {
+					"name": "punctuation.definition.tag.end.vn-asm"
+				}
 			}
 		},
 		"instruction": {
 			"begin": "^\\s+([0-9a-f]{4,})\\s+(\\d+|-)\\s{2}",
 			"beginCaptures": {
-				"1": { "name": "constant.numeric.address.vn-asm" },
-				"2": { "name": "constant.numeric.line.vn-asm" }
+				"1": {
+					"name": "constant.numeric.address.vn-asm"
+				},
+				"2": {
+					"name": "constant.numeric.line.vn-asm"
+				}
 			},
 			"end": "$",
 			"patterns": [
-				{ "include": "#control" },
-				{ "include": "#mnemonic" },
-				{ "include": "#operands" }
+				{
+					"include": "#comment"
+				},
+				{
+					"match": "\\bL\\d+\\b",
+					"name": "entity.name.label.vn-asm"
+				},
+				{
+					"include": "#control"
+				},
+				{
+					"include": "#mnemonic"
+				},
+				{
+					"include": "#operands"
+				}
 			]
 		},
 		"control": {
@@ -45,13 +84,68 @@
 		},
 		"operands": {
 			"patterns": [
-				{ "match": "\\b(?:qword|dword|word|byte|xmmword)\\s+ptr\\b", "name": "storage.type.vn-asm" },
-				{ "match": "\\b(?:r(?:[0-9]|1[0-5])[dwb]?|[re]?[abcd]x|[abcd][lh]|[re]?[sd]il?|[re]?[sb]pl?|[re]ip|xmm(?:[0-9]|1[0-5]))\\b", "name": "variable.other.register.vn-asm" },
-				{ "match": "-?\\b0x[0-9a-fA-F]+\\b", "name": "constant.numeric.hex.vn-asm" },
-				{ "match": "-?\\b\\d+\\b", "name": "constant.numeric.vn-asm" },
-				{ "match": "[\\[\\]+*\\-]", "name": "keyword.operator.vn-asm" },
-				{ "match": ",", "name": "punctuation.separator.vn-asm" }
+				{
+					"match": "(?<=,)[a-z]+_[a-z0-9_#]+\\b|(?<=call )self\\b",
+					"name": "entity.name.function.vn-asm"
+				},
+				{
+					"match": "\\b(?:qword|dword|word|byte|xmmword)\\s+ptr\\b",
+					"name": "storage.type.vn-asm"
+				},
+				{
+					"match": "\\b(?:r(?:[0-9]|1[0-5])[dwb]?|[re]?[abcd]x|[abcd][lh]|[re]?[sd]il?|[re]?[sb]pl?|[re]ip|xmm(?:[0-9]|1[0-5]))\\b",
+					"name": "variable.other.register.vn-asm"
+				},
+				{
+					"match": "-?\\b0x[0-9a-fA-F]+\\b",
+					"name": "constant.numeric.hex.vn-asm"
+				},
+				{
+					"match": "-?\\b\\d+\\b",
+					"name": "constant.numeric.vn-asm"
+				},
+				{
+					"match": "[\\[\\]+*\\-]",
+					"name": "keyword.operator.vn-asm"
+				},
+				{
+					"match": ",",
+					"name": "punctuation.separator.vn-asm"
+				}
 			]
+		},
+		"source-line": {
+			"match": "^\\s+(;)\\s+(\\d+)\\s+(\\|)\\s(.*)$",
+			"captures": {
+				"1": {
+					"name": "punctuation.definition.comment.vn-asm"
+				},
+				"2": {
+					"name": "constant.numeric.line.vn-asm"
+				},
+				"3": {
+					"name": "punctuation.separator.vn-asm"
+				},
+				"4": {
+					"name": "meta.embedded.source.vn-asm",
+					"patterns": [
+						{
+							"include": "source.vn"
+						}
+					]
+				}
+			}
+		},
+		"label": {
+			"match": "^\\s+(L\\d+)(:)\\s*$",
+			"captures": {
+				"1": {
+					"name": "entity.name.label.vn-asm"
+				},
+				"2": {
+					"name": "punctuation.separator.vn-asm"
+				}
+			}
 		}
 	}
 }

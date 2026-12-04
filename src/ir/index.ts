@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
 import { resolveTargetFile } from "../commands/base.js";
+import { MachineCost } from "./cost.js";
 import { IrDocumentStore, irUri, openIr } from "./documents.js";
 import { SCHEMES, type IrKind } from "./model.js";
 import { registerIrLanguageFeatures } from "./providers.js";
@@ -59,6 +60,7 @@ export function registerIr(context: vscode.ExtensionContext): { disposable: vsco
         store,
         sync,
         tree,
+        new MachineCost(store),
         ...Object.values(SCHEMES).map((scheme) => vscode.workspace.registerTextDocumentContentProvider(scheme, store)),
         registerIrLanguageFeatures(),
         vscode.commands.registerCommand("vn.ir.reveal", reveal),

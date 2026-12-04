@@ -334,6 +334,9 @@ test("the SSA opens in a native editor with blocks, folding, references and hove
 });
 
 test("the machine code opens in a native editor with source lines, jump targets and hovers", async () => {
+    await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(workspaceFile("branches.vn")), {
+        viewColumn: vscode.ViewColumn.One,
+    });
     const document = await openIrDocument("vn.showMachineCode", "branches.vn");
     assert.equal(document.languageId, "vn-asm");
     const symbols = await symbolsOf(document);
@@ -347,18 +350,10 @@ test("the machine code opens in a native editor with source lines, jump targets 
     const start = lines.findIndex((line) => line.startsWith("fn pick"));
     const end = lines.findIndex((line, index) => index > start && line.startsWith("fn "));
     const functionLines = lines.slice(start, end < 0 ? undefined : end);
-    const offsets = new Set<number>();
-    for (const line of functionLines) {
-        const offset = /^\s+([0-9a-f]{4,})\s/.exec(line);
-        if (offset) offsets.add(parseInt(offset[1], 16));
-    }
-    const jumpIndex = functionLines.findIndex((line) => {
-        const target = /\bj[a-z]{1,3}\s+0x([0-9a-f]+)/.exec(line);
-        return target !== null && offsets.has(parseInt(target[1], 16));
-    });
-    assert.ok(jumpIndex >= 0, "pick has a jump to an instruction of its own body");
+    const jumpIndex = functionLines.findIndex((line) => /\bj[a-z]{1,3}\s+L\d+/.test(line));
+    assert.ok(jumpIndex >= 0, "pick has a jump to a label of its own body");
     const jumpLine = start + jumpIndex;
-    const jump = /\bj[a-z]{1,3}\s+(0x[0-9a-f]+)/.exec(lines[jumpLine]) as RegExpExecArray;
+    const jump = /\bj[a-z]{1,3}\s+(L\d+)/.exec(lines[jumpLine]) as RegExpExecArray;
     const column = lines[jumpLine].indexOf(jump[1]) + 1;
     const definitions = await vscode.commands.executeCommand<vscode.Location[]>(
         "vscode.executeDefinitionProvider",
@@ -366,8 +361,19 @@ test("the machine code opens in a native editor with source lines, jump targets 
         new vscode.Position(jumpLine, column),
     );
     assert.equal(definitions.length, 1, "a jump target has one definition");
-    const targetOffset = /^\s+([0-9a-f]+)/.exec(document.lineAt(definitions[0].range.start.line).text)?.[1] ?? "";
-    assert.equal(parseInt(targetOffset, 16), parseInt(jump[1], 16));
+    assert.equal(document.lineAt(definitions[0].range.start.line).text.trim(), `${jump[1]}:`);
+    assert.ok(functionLines.some((line) => /^\s+; \d+ \| /.test(line)), "the source lines are interleaved");
+    assert.ok(functionLines.some((line) => /^\s+; size: \d+ bytes/.test(line)), "the function says its size");
+    const lenses = await until("a cost lens on the source function", async () => {
+        const found = await vscode.commands.executeCommand<vscode.CodeLens[]>(
+            "vscode.executeCodeLensProvider",
+            workspaceFile("branches.vn"),
+            50,
+        );
+        const costs = found.filter((lens) => /bytes/.test(lens.command?.title ?? ""));
+        return costs.length > 0 ? costs : undefined;
+    });
+    assert.ok(lenses.every((lens) => /native|interpreted/.test(lens.command?.title ?? "")));
     const mnemonicColumn = lines[jumpLine].search(/\bj[a-z]{1,3}\s/) + 1;
     const hovers = await vscode.commands.executeCommand<vscode.Hover[]>(
         "vscode.executeHoverProvider",

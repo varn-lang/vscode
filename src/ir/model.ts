@@ -81,7 +81,7 @@ export interface IrToken {
     end: number;
 }
 
-const TOKEN = /tir#\d+|#\d+|0x[0-9a-fA-F]+|\b(?:global|native)@\d+|@\d+|\bic\d+\b|\b(?:block|sig|fn|gv|ss)\d+\b|\b[vbr]\d+\b|[A-Za-z_][\w.]*/g;
+const TOKEN = /\bL\d+\b|tir#\d+|#\d+|0x[0-9a-fA-F]+|\b(?:global|native)@\d+|@\d+|\bic\d+\b|\b(?:block|sig|fn|gv|ss)\d+\b|\b[vbr]\d+\b|[A-Za-z_][\w.]*/g;
 
 export function tokenAt(text: string, character: number): IrToken | undefined {
     for (const match of text.matchAll(TOKEN)) {
