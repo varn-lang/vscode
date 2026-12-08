@@ -83,8 +83,7 @@ const SHADOW_DIR = ".vn-shadow";
 /**
  * Windows locks a running executable, which blocks `cargo build` from replacing
  * `vn.exe` while the language server runs. The server therefore runs from a copy.
- * The copy lives beside the original, as vn-shadow does, because the standard
- * library of a development checkout is found by walking up from the executable.
+ * vn-mcp uses the same layout and both share the copies.
  */
 export function resolveServerPath(cliPath: string): string {
     if (process.platform !== "win32") return cliPath;
@@ -94,13 +93,25 @@ export function resolveServerPath(cliPath: string): string {
         const root = path.join(path.dirname(cliPath), SHADOW_DIR);
         const image = path.join(root, key, path.basename(cliPath));
         if (!fs.existsSync(image)) {
-            fs.mkdirSync(path.dirname(image), { recursive: true });
-            fs.copyFileSync(cliPath, image);
+            publishCopy(cliPath, image);
             pruneShadowCopies(root, key);
         }
         return image;
-    } catch {
+    } catch (error) {
+        log().warn(`Cannot copy ${cliPath} (${String(error)}); running it in place, which locks it`);
         return cliPath;
+    }
+}
+
+function publishCopy(source: string, image: string): void {
+    const staged = `${image}.${process.pid}`;
+    fs.mkdirSync(path.dirname(image), { recursive: true });
+    try {
+        fs.copyFileSync(source, staged);
+        fs.renameSync(staged, image);
+    } catch (error) {
+        fs.rmSync(staged, { force: true });
+        if (!fs.existsSync(image)) throw error;
     }
 }
 
