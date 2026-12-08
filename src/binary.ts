@@ -83,7 +83,6 @@ const SHADOW_DIR = ".vn-shadow";
 /**
  * Windows locks a running executable, which blocks `cargo build` from replacing
  * `vn.exe` while the language server runs. The server therefore runs from a copy.
- * vn-mcp uses the same layout and both share the copies.
  */
 export function resolveServerPath(cliPath: string): string {
     if (process.platform !== "win32") return cliPath;
