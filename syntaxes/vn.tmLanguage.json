@@ -4,6 +4,8 @@
 	"patterns": [
 		{ "include": "#comment" },
 		{ "include": "#shebang" },
+		{ "include": "#hover-parameter-callable" },
+		{ "include": "#hover-parameter" },
 		{ "include": "#hover-label" },
 		{ "include": "#import-declaration" },
 		{ "include": "#export-modifier" },
@@ -60,6 +62,40 @@
 				"2": { "name": "comment.label.hover.vn" },
 				"3": { "name": "punctuation.definition.label.vn" }
 			}
+		},
+
+		"hover-parameter-callable": {
+			"comment": "LSP hover of a parameter whose type is a function type: `(param) cb: (x: T) => void`.",
+			"begin": "^\\s*(\\()(param)(\\))\\s+([_$[:alpha:]][_$[:alnum:]]*)(\\?)?(?=\\s*:\\s*\\((?:[^()]|\\([^()]*\\))*\\)\\s*=>)",
+			"beginCaptures": {
+				"1": { "name": "punctuation.definition.label.vn" },
+				"2": { "name": "comment.label.hover.vn" },
+				"3": { "name": "punctuation.definition.label.vn" },
+				"4": { "name": "entity.name.function.vn" },
+				"5": { "name": "keyword.operator.optional.vn" }
+			},
+			"end": "$",
+			"patterns": [
+				{ "match": ":", "name": "punctuation.separator.annotation.vn" },
+				{ "include": "#type" }
+			]
+		},
+
+		"hover-parameter": {
+			"comment": "LSP hover of a parameter: `(param) count: int`.",
+			"begin": "^\\s*(\\()(param)(\\))\\s+([_$[:alpha:]][_$[:alnum:]]*)(\\?)?(?=\\s*:)",
+			"beginCaptures": {
+				"1": { "name": "punctuation.definition.label.vn" },
+				"2": { "name": "comment.label.hover.vn" },
+				"3": { "name": "punctuation.definition.label.vn" },
+				"4": { "name": "variable.parameter.vn" },
+				"5": { "name": "keyword.operator.optional.vn" }
+			},
+			"end": "$",
+			"patterns": [
+				{ "match": ":", "name": "punctuation.separator.annotation.vn" },
+				{ "include": "#type" }
+			]
 		},
 
 		"___________________IMPORTS___________________": { "comment": "section marker" },
