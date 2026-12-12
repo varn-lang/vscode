@@ -157,10 +157,10 @@
     "function" meta.function.declaration.vn storage.type.function.vn
     "read" meta.function.declaration.vn entity.name.function.vn
     "(" meta.function.declaration.vn punctuation.definition.parameters.begin.vn
-    "cb" meta.function.declaration.vn variable.parameter.vn
+    "cb" meta.function.declaration.vn entity.name.function.vn
     ":" meta.function.declaration.vn punctuation.separator.annotation.vn
     "(" meta.function.declaration.vn punctuation.definition.type.parens.begin.vn
-    "x" meta.function.declaration.vn variable.other.property.vn
+    "x" meta.function.declaration.vn variable.parameter.vn
     ":" meta.function.declaration.vn punctuation.separator.annotation.vn
     "int" meta.function.declaration.vn support.type.primitive.vn entity.name.type.primitive.vn
     ")" meta.function.declaration.vn punctuation.definition.type.parens.end.vn
