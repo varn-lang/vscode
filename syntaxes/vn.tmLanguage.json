@@ -354,6 +354,12 @@
 			]
 		},
 
+		"callable-binding-name": {
+			"comment": "The name of a binding whose annotation is a function type: `let cb: (x: T) => void`.",
+			"match": "([_$[:alpha:]][_$[:alnum:]]*)(?=\\s*:\\s*\\((?:[^()]|\\([^()]*\\))*\\)\\s*=>)",
+			"name": "entity.name.function.vn"
+		},
+
 		"variable-declaration": {
 			"patterns": [
 				{
@@ -365,6 +371,7 @@
 					"end": "(?=[;=},)]|\\b(of|in)\\b)",
 					"patterns": [
 						{ "include": "#comment" },
+						{ "include": "#callable-binding-name" },
 						{ "include": "#variable-type-annotation" },
 						{
 							"match": "([_$[:alpha:]][_$[:alnum:]]*)",
@@ -381,6 +388,7 @@
 					"end": "(?=[;=},)]|\\b(of|in)\\b)",
 					"patterns": [
 						{ "include": "#comment" },
+						{ "include": "#callable-binding-name" },
 						{ "include": "#variable-type-annotation" },
 						{
 							"match": "([_$[:alpha:]][_$[:alnum:]]*)",
