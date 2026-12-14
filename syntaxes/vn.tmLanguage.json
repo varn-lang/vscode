@@ -522,7 +522,7 @@
 				{ "include": "#builtin-type-primitive" },
 				{ "include": "#builtin-type-object" },
 				{
-					"match": "(?<![._$[:alnum:]])(extends|keyof|infer|typeof|readonly|in|is)(?![_$[:alnum:]])",
+					"match": "(?<![._$[:alnum:]])(extends|keyof|infer|unique|readonly|in|is)(?![_$[:alnum:]])",
 					"name": "keyword.operator.type.vn"
 				},
 				{ "include": "#string" },
@@ -679,7 +679,7 @@
 		"storage-modifier": {
 			"comment": "keyword_kind modifiers usable on declarations and members.",
 			"name": "storage.modifier.vn",
-			"match": "(?<![._$[:alnum:]])(public|private|protected|static|abstract|override|readonly|declare|native|async|get|set)(?![_$[:alnum:]])"
+			"match": "(?<![._$[:alnum:]])(public|private|protected|static|abstract|override|readonly|declare|native|mut|out|async|get|set)(?![_$[:alnum:]])"
 		},
 
 		"new-expression": {
@@ -693,7 +693,7 @@
 		"word-operator": {
 			"comment": "keyword_kind operator-like keywords used in expressions.",
 			"name": "keyword.operator.expression.vn",
-			"match": "(?<![._$[:alnum:]])(typeof|instanceof|delete|is|in|of|as)(?![_$[:alnum:]])(?!\\s*\\??:(?!:))"
+			"match": "(?<![._$[:alnum:]])(satisfies|delete|is|in|of|as)(?![_$[:alnum:]])(?!\\s*\\??:(?!:))"
 		},
 
 		"variable-language": {
@@ -772,7 +772,7 @@
 
 		"regex": {
 			"comment": "Regex literal. The lexer allows it unless the previous token is an identifier, literal, `)`, `]`, `}`, `++` or `--`; `/=` is never a regex.",
-			"match": "(?<=^|[=(,:\\[&|?{;]|=>|\\breturn|\\btypeof|\\bcase)\\s*(/)(?![/*=])((?:\\\\.|\\[(?:\\\\.|[^\\]\\\\])*\\]|[^/\\\\\\[\\n])+)(/)([a-z]*)",
+			"match": "(?<=^|[=(,:\\[&|?{;]|=>|\\breturn|\\bcase)\\s*(/)(?![/*=])((?:\\\\.|\\[(?:\\\\.|[^\\]\\\\])*\\]|[^/\\\\\\[\\n])+)(/)([a-z]*)",
 			"captures": {
 				"1": { "name": "punctuation.definition.string.begin.vn" },
 				"2": { "name": "string.regexp.vn" },

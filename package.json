@@ -11,7 +11,7 @@
   },
   "scripts": {
     "bundle": "node scripts/bundle.mjs",
-    "build": "pnpm run typecheck && pnpm run check:manifest && pnpm run check:naming && pnpm run grammar:snapshot && pnpm run bundle && vsce package --no-dependencies --allow-missing-repository",
+    "build": "pnpm run typecheck && pnpm run check:manifest && pnpm run check:naming && pnpm run check:syntax && pnpm run grammar:snapshot && pnpm run bundle && vsce package --no-dependencies --allow-missing-repository",
     "grammar:scan": "node scripts/scan-grammar.cjs",
     "smoke": "node scripts/smoke-load.cjs",
     "typecheck": "tsc -p .",
@@ -19,6 +19,7 @@
     "check:cli": "node scripts/check-cli-contract.cjs",
     "scan:tests": "node scripts/check-test-scan.mjs",
     "check:naming": "node scripts/check-naming.cjs",
+    "check:syntax": "node scripts/check-syntax.cjs",
     "test:integration": "pnpm run bundle && node scripts/run-integration.mjs",
     "grammar:snapshot": "node scripts/check-grammar-snapshots.cjs",
     "grammar:lexer": "node scripts/check-grammar-lexer.cjs",
